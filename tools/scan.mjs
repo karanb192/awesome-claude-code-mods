@@ -45,6 +45,7 @@ const listed = mergeRepos(readRepos(REPOS))
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')).mods : []
 if (!Array.isArray(previous)) throw new Error(`invalid previous inventory: ${OUT}`)
 const checkedRepos = new Map()
+const foldedIds = new Set()
 const pluginTrees = new Map()
 const catalogs = readCatalogs()
 const fixtureExceptions = readFixtureExceptions()
@@ -112,6 +113,7 @@ function records(repo, found, m) {
   if (settled(found)) findings[key] = found
   if (m.fullName) currentName.set(key, m.fullName)
   if (found.complete) checkedRepos.set(key, found.revision)
+  for (const id of found.foldedIds) foldedIds.add(id)
   if (found.pluginTrees) pluginTrees.set(key, new Map(Object.entries(found.pluginTrees)))
   return found.plugins.map(p => ({
     id: `${repo}:${p.rel}`, repo, path: p.rel, sourceCommit: found.revision, sourceTree: p.sourceTree ?? null,
@@ -167,7 +169,7 @@ if (args.required) {
   for (const id of checkRequired(readRepos(args.required), mods, checkedRepos)) console.log(`new seed accepted with unknown access: ${id}: the validator shortened its output, so the footprint is incomplete`)
 }
 const freshIds = new Set(mods.map(mod => mod.id))
-const inventory = reconcile(previous, mods, checkedRepos, args.retire)
+const inventory = reconcile(previous, mods, checkedRepos, args.retire, foldedIds)
 mods = inventory.mods
 if (args.retire) {
   const seeded = new Set(readRepos('data/seeds.txt').map(repo => repo.toLowerCase()))

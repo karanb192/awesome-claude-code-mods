@@ -82,6 +82,7 @@ function* pluginFiles(dir) {
 
 export async function inspect(repo, dir, clones, claudeVersion) {
   const plugins = []
+  const foldedIds = []
   const seen = new Set()
   const marketplaceResults = new Map()
   const revision = (await spawnAsync('git', ['-C', dir, 'rev-parse', 'HEAD'])).stdout.trim()
@@ -120,7 +121,11 @@ export async function inspect(repo, dir, clones, claudeVersion) {
     const footprint = footprintStatus(parsed, modules)
     const dupKey = `${repo}:${manifest?.name}:${JSON.stringify(allHooks)}:${allCalls.join()}`
     if (footprint.status === 'reported') {
-      if (seen.has(dupKey)) { console.log(`skip     duplicate ${id}`); continue }
+      if (seen.has(dupKey)) {
+        foldedIds.push(id)
+        console.log(`skip     duplicate ${id}`)
+        continue
+      }
       seen.add(dupKey)
     }
     const marketplaces = []
@@ -151,5 +156,5 @@ export async function inspect(repo, dir, clones, claudeVersion) {
       warnings,
     })
   }
-  return { revision, complete, plugins, pluginTrees: Object.fromEntries(pluginTrees), ...(unsettled ? { unsettled } : {}) }
+  return { revision, complete, plugins, foldedIds, pluginTrees: Object.fromEntries(pluginTrees), ...(unsettled ? { unsettled } : {}) }
 }

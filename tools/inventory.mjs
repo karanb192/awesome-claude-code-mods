@@ -5,13 +5,14 @@ import { hasFootprint, truncatedFootprint } from './grade.mjs'
 // and its imports.
 export const SCANNER_INPUTS = ['tools/scan.mjs', 'tools/inspect.mjs', 'tools/parse.mjs', 'tools/validate.mjs', 'tools/compatibility.mjs', 'tools/hooks-files.mjs', 'tools/grade.mjs', 'tools/dedupe.mjs', 'tools/kind.mjs', 'tools/inventory.mjs', 'tools/meta.mjs', 'tools/directory.mjs', 'tools/candidates.mjs', 'tools/discover.mjs', 'tools/recent.mjs', 'tools/github-search.mjs', 'tools/revalidate-publication.mjs', 'package.json', 'package-lock.json', 'data/duplicates.txt', 'data/catalogs.txt', 'data/fixture-exceptions.txt']
 
-export function reconcile(previous, current, checkedRepos, retire = false) {
+export function reconcile(previous, current, checkedRepos, retire = false, foldedIds = new Set()) {
   const ids = new Set(current.map(mod => mod.id))
   const kept = [...current], retired = []
   for (const mod of previous) {
     if (ids.has(mod.id)) continue
     const revision = checkedRepos.get(mod.repo.toLowerCase())
-    if (retire && revision) {
+    const folded = foldedIds.has(mod.id)
+    if (retire && revision && !folded) {
       retired.push({ id: mod.id, repo: mod.repo, revision, reason: 'hook module no longer present in a fresh checkout' })
       continue
     }
@@ -20,7 +21,8 @@ export function reconcile(previous, current, checkedRepos, retire = false) {
       lastKnownValidate: mod.lastKnownValidate ?? mod.validate,
       validate: {
         status: 'unknown', claudeVersion: mod.validate.claudeVersion,
-        errors: [revision ? 'Not found in this scan; retained pending weekly retirement review.' : 'Repository could not be scanned; showing the last known footprint.'],
+        errors: [folded ? 'Hook module still present with the same footprint as another path; showing its last recorded result.'
+          : revision ? 'Not found in this scan; retained pending weekly retirement review.' : 'Repository could not be scanned; showing the last known footprint.'],
       },
     })
   }
