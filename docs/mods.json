@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-24T23:34:10.303Z",
   "claudeVersion": "2.1.331",
-  "repos": 4842,
+  "repos": 4846,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1191781,6 +1191781,349 @@
       "stars": 1,
       "pushedAt": "2026-11-25T08:07:26Z",
       "createdAt": "2026-11-08T20:42:18Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "shaasa/agent-sidebar:.",
+      "repo": "shaasa/agent-sidebar",
+      "path": ".",
+      "sourceCommit": "9914c421feb3ea7e8d286e6879ad501ad0a579d4",
+      "sourceTree": "7d7414efa5c641c44c5855146e6b67ca3b3466e0",
+      "name": "agent-sidebar",
+      "description": "A tmux-style side pane that shows every subagent and teammate of the session as its own colored card: status, elapsed time, tokens and cost",
+      "author": "shaasa",
+      "homepage": "https://github.com/shaasa/agent-sidebar",
+      "url": "https://github.com/shaasa/agent-sidebar",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AgentRow"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "agent-sidebar"
+          }
+        },
+        {
+          "event": "ui.scroll",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "agents"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "agents"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.toast",
+        "$.ui.view"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.331",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agent-sidebar",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AgentRow",
+        "Pane"
+      ],
+      "stars": 2,
+      "pushedAt": "2026-11-28T23:38:40Z",
+      "createdAt": "2026-11-23T16:24:05Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "EzequielLech/paygate-usdt:.",
+      "repo": "EzequielLech/paygate-usdt",
+      "path": ".",
+      "sourceCommit": "546067ca8f8b53f0c0c6a1f817c546d3e1bfe4da",
+      "sourceTree": "ba2db4b03dc896f6610ffb9719960aacf2af3716",
+      "name": "paygate-x402-guard",
+      "description": "Zero-network L0 payment config guard for Claude Code: blocks accidental 64-hex private keys in merchant/payTo fields and prevents routing x402 or crypto checkouts to EVM burn addresses.",
+      "author": "Ezequiel Lech",
+      "homepage": "https://github.com/EzequielLech/paygate-usdt",
+      "url": "https://github.com/EzequielLech/paygate-usdt",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Bash"
+          }
+        }
+      ],
+      "calls": [
+        "$.ui.log"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.331",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "draws"
+        ]
+      },
+      "sees": [
+        "Bash calls"
+      ],
+      "draws": [],
+      "stars": 1,
+      "pushedAt": "2026-11-28T23:38:42Z",
+      "createdAt": "2026-11-23T20:16:54Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "EzequielLech/chainguard-mcp:.",
+      "repo": "EzequielLech/chainguard-mcp",
+      "path": ".",
+      "sourceCommit": "86f0accd5f9e50a4937dc9df26453ef428661fc5",
+      "sourceTree": "248e2c8c834b4dc121e9560b0748add341a31a5b",
+      "name": "chainguard-web3-firewall",
+      "description": "Zero-network L0 Web3 and MCP security firewall for Claude Code: blocks raw EVM private key exfiltration, unlimited ERC-20 max approvals, and hidden Trojan-Source Unicode in Bash and tool calls.",
+      "author": "Ezequiel Lech",
+      "homepage": "https://github.com/EzequielLech/chainguard-mcp",
+      "url": "https://github.com/EzequielLech/chainguard-mcp",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Bash"
+          }
+        }
+      ],
+      "calls": [
+        "$.ui.log"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.331",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "draws"
+        ]
+      },
+      "sees": [
+        "Bash calls"
+      ],
+      "draws": [],
+      "stars": 0,
+      "pushedAt": "2026-11-27T11:21:41Z",
+      "createdAt": "2026-11-24T07:25:12Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "JCK-Sabords/token-maxxing:.",
+      "repo": "JCK-Sabords/token-maxxing",
+      "path": ".",
+      "sourceCommit": "188d4885873c717a96fa352da601708f21628524",
+      "sourceTree": "ccc4bb0f25afa1f8ad6cddc6309df317efa85fa0",
+      "name": "token-maxxing",
+      "description": "Looksmaxxing is over. See your Claude Code tokens per model, this month and all time, what they'd have cost on the API (BYOK), and your subscription ROI.",
+      "author": "JCK",
+      "homepage": "https://github.com/JCK-Sabords/token-maxxing",
+      "url": "https://github.com/JCK-Sabords/token-maxxing",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "tokens"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "token-maxxing"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.now",
+        "$.command.register",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.process.run",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.331",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "token-maxxing",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "reads files",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-28T13:56:52Z",
+      "createdAt": "2026-11-25T20:59:53Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
