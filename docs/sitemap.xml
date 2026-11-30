@@ -1295,6 +1295,9 @@
 <url><loc>https://mods.aidojo.si/mods/anthropics--claude-code--privacy/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/anthropics--claude-code--sec-default/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/anthropics--claude-code--telemetry/</loc></url>
+<url><loc>https://mods.aidojo.si/mods/anthropics--claude-plugins-official--claude-security/</loc></url>
+<url><loc>https://mods.aidojo.si/mods/anthropics--claude-plugins-official--code-modernization/</loc></url>
+<url><loc>https://mods.aidojo.si/mods/anthropics--claude-plugins-official--theme-examples/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/appsec-foundry--appsec-advisor--appsec-advisor/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/arasovic--claude-code-mods--cache-timer/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/arasovic--claude-code-mods--change-ledger/</loc></url>
@@ -2801,7 +2804,6 @@
 <url><loc>https://mods.aidojo.si/mods/takahirom--takahirom-claude-code-marketplace--idle-compact/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/tamaratran--jev-pruner--fast-jev-output/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/tamaratran--jev-pruner--jev-eval-observer/</loc></url>
-<url><loc>https://mods.aidojo.si/mods/tatimblin--sub-human--rec/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/tatimblin--sub-human--sub-human/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/tc3oliver--claude-team-kit--ctk/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/tdimino--claude-code-minoan--jev-compact-gate/</loc></url>
@@ -2827,9 +2829,6 @@
 <url><loc>https://mods.aidojo.si/mods/theonly1me--claude-code-mods--unslop/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/therahul-yo--clawdman--clawdman/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/thespacecarlos--claude-code-matrix-mode--matrix-mode/</loc></url>
-<url><loc>https://mods.aidojo.si/mods/thevibeworks--claude-code-docs--claude-security/</loc></url>
-<url><loc>https://mods.aidojo.si/mods/thevibeworks--claude-code-docs--code-modernization/</loc></url>
-<url><loc>https://mods.aidojo.si/mods/thevibeworks--claude-code-docs--theme-examples/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/thkt--dotclaude--redact/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/thnk2wn--trail--trail/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/tiger42--claude-mods--color-chooser/</loc></url>
@@ -3011,7 +3010,6 @@
 <url><loc>https://mods.aidojo.si/mods/xsyetopz--claudetto--claudetto-spec/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/xsyetopz--claudetto--claudetto-you-should-know/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/xsyetopz--claudetto--claudetto/</loc></url>
-<url><loc>https://mods.aidojo.si/mods/xsyetopz--claudetto--reloadprobe/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/xtrm-dev--specialists--specialists-ui/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/xtrm-dev--specialists--specialists/</loc></url>
 <url><loc>https://mods.aidojo.si/mods/xuanji86--claude-agentpane--agentpane/</loc></url>
