@@ -595044,7 +595044,7 @@
       "author": "void2610",
       "homepage": "https://github.com/void2610/dotfiles",
       "url": "https://github.com/void2610/dotfiles/tree/main/.claude/mods/ship-hud",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./index.tsx"
@@ -595137,7 +595137,8 @@
         "status": "passed",
         "claudeVersion": "2.1.330",
         "errors": []
-      }
+      },
+      "duplicateOf": "void2610/dotfiles:.claude/mods/flow-hud"
     },
     {
       "id": "void2610/dotfiles:.claude/mods/turn-timer",

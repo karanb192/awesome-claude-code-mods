@@ -9312,7 +9312,7 @@
   "void2610--dotfiles--nvim-title-state": {"id":"void2610/dotfiles:.claude/mods/nvim-title-state"},
   "void2610--dotfiles--pr-watch": {"id":"void2610/dotfiles:.claude/mods/pr-watch"},
   "void2610--dotfiles--scratchpad-open": {"id":"void2610/dotfiles:.claude/mods/scratchpad-open"},
-  "void2610--dotfiles--ship-hud": {"id":"void2610/dotfiles:.claude/mods/ship-hud"},
+  "void2610--dotfiles--ship-hud": {"id":"void2610/dotfiles:.claude/mods/ship-hud","to":"void2610--dotfiles--flow-hud"},
   "void2610--dotfiles--turn-timer": {"id":"void2610/dotfiles:.claude/mods/turn-timer"},
   "voitta-ai--mods--cw-chart": {"id":"voitta-ai/mods:cw-chart"},
   "voitta-ai--mods--image-mirror": {"id":"voitta-ai/mods:image-mirror"},
