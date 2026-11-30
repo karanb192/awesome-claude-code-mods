@@ -8,19 +8,7 @@
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "drobins25/craft:.",
-      "repo": "drobins25/craft",
-      "revision": "8bf96d6ec59ac504a3f67b3add900ee0e4bf3110",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
       "id": "saadshahd/moo.md:hold",
-      "repo": "saadshahd/moo.md",
-      "revision": "9af4ad740f0260272673bcd5dd159bddd5101b44",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "saadshahd/moo.md:hum",
       "repo": "saadshahd/moo.md",
       "revision": "9af4ad740f0260272673bcd5dd159bddd5101b44",
       "reason": "hook module no longer present in a fresh checkout"
@@ -47,18 +35,6 @@
       "id": "jmgirard/cairn:.",
       "repo": "jmgirard/cairn",
       "revision": "67ea80c9f5be47cc6f63ac437e5e9e8d1ed720a4",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "leeovery/portal:.claude/skills/workflow-gates",
-      "repo": "leeovery/portal",
-      "revision": "da00e1c589dadfc58a11492bcaf29dc045db525e",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "leeovery/portal:.claude/skills/workflow-gates-rows",
-      "repo": "leeovery/portal",
-      "revision": "da00e1c589dadfc58a11492bcaf29dc045db525e",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
@@ -101,12 +77,6 @@
       "id": "dayfinggg/anthropic-claude-code-agent-skills:plugins/concise",
       "repo": "dayfinggg/anthropic-claude-code-agent-skills",
       "revision": "d6a7da34dbd30c9c7e90af6b035af939e68fe8f5",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "kuehn-lars/cc-graph:fixtures/sessions/wide-probe",
-      "repo": "kuehn-lars/cc-graph",
-      "revision": "92830d5c31337fa699a656a2465deda7243ff06d",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
@@ -158,21 +128,9 @@
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "void2610/dotfiles:.claude/mods/ship-hud",
-      "repo": "void2610/dotfiles",
-      "revision": "4a8784e1aeb2ab752c09927e4344ff913733abe5",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
       "id": "alanrsoares/claude-mods:ste100",
       "repo": "alanrsoares/claude-mods",
       "revision": "d6c6bff307aee2b7f8c5619fc194573baed46b8c",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "Black-coffe/litopys:.claude/mods/vulyk-pulse",
-      "repo": "Black-coffe/litopys",
-      "revision": "91ab6544dee0526898532e48eb94990780d98102",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
@@ -185,12 +143,6 @@
       "id": "Gagaismo/orca-stack:mods/puente-gentle",
       "repo": "Gagaismo/orca-stack",
       "revision": "d8a6eaa4cddd1682f6f8cd857e10bef73ce0c384",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "MarcusJellinghaus/claude-mode-gate:.",
-      "repo": "MarcusJellinghaus/claude-mode-gate",
-      "revision": "4bff2e97bc3edbc6c6c17eae65a58d5daf8f2c5a",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
@@ -212,18 +164,6 @@
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "nonbiri1004/baibai-mods:puppy-console",
-      "repo": "nonbiri1004/baibai-mods",
-      "revision": "953f74a1b61eecf05227a55c9379f33958d5452a",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
-      "id": "nonbiri1004/puppy-mods:puppy-console",
-      "repo": "nonbiri1004/puppy-mods",
-      "revision": "953f74a1b61eecf05227a55c9379f33958d5452a",
-      "reason": "hook module no longer present in a fresh checkout"
-    },
-    {
       "id": "ubunatic/harnez:canary/646-session-compact",
       "repo": "ubunatic/harnez",
       "revision": "4f435e87a779ad6a06af12c4e206254536e7e8f7",
@@ -239,11 +179,6 @@
     {
       "repo": "badaniya/.stowed",
       "revision": "443546497a2cca761c3de1777f81db98b1947411",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "Black-coffe/litopys",
-      "revision": "91ab6544dee0526898532e48eb94990780d98102",
       "reason": "no hook modules in a fresh checkout"
     },
     {
@@ -268,11 +203,6 @@
     },
     {
       "repo": "hsuanshao/AgentMemory",
-      "revision": "ef0cf52e2c39367f2ebbe1f7efc08115b2d6ff20",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "hsuanshao/TeamAgentMemory",
       "revision": "ef0cf52e2c39367f2ebbe1f7efc08115b2d6ff20",
       "reason": "no hook modules in a fresh checkout"
     },

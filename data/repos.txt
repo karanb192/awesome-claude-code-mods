@@ -35,7 +35,6 @@
 1619supply-sudo/token-meter
 177cubicube-star/claude-code-mods
 1cookstar2-web/prompt-polish
-1dohn/claude-code-mods
 1kaliel/claude-cockpit
 1upcreative/ooze-o-meter
 20alexl/windvane
@@ -553,6 +552,7 @@ bassic-nerd/cc-mod-input-reset-repro
 bassic-nerd/cc-mod-input-wrap-repro
 bastianfuchs/claude-code-cache-warm
 BastienTeissier/watch-tower
+batanus/lip-dictation
 BattleSheep85/godmode
 BatuhanCakmakk/wavy-usage
 BBAAMM/claude-chiikawa
@@ -607,6 +607,7 @@ bitranox/bitranox-skills
 biwbass/ai-usage-census
 bixxter/adlib-lyrics
 BjoernSchotte/ccmod-amp
+Black-coffe/litopys
 blackironj/claude-mods
 blackmath88/routing-mod-claude
 Bleach-Mods/bleach-mods
@@ -1349,6 +1350,8 @@ exsec-dev/skills-used
 ExtReMLapin/tqdm-claude
 ezekohon/context-meter
 ezequielcutin/claude-hud-plugin
+EzequielLech/chainguard-mcp
+EzequielLech/paygate-usdt
 ezoushen/claude-mods
 f64991144/claude-image-preview
 fabandrade88/tamagoxtix
@@ -1991,6 +1994,7 @@ jayyyyqwq/inline-images-for-claude
 jbauman-26/aeo-audit-mod
 jBeyondstars/ultracode-models
 jbug0x/credits-bar
+JCK-Sabords/token-maxxing
 JCKodel/slot-guard
 JCPetrelli/tab-tag
 jduerrmann/agent-crew
@@ -2527,7 +2531,6 @@ loucimj/turn-chime
 LouiSvon/claude-code-mods
 Loup0007A/claude-mods
 lover40x/claude-browser-comment-mod
-lover40x/claude-mod-local-comment
 lperezmo/cache-caffeine
 lperezmo/caffeine
 lperezmo/session-nametag
@@ -3810,10 +3813,8 @@ sarthakkhandelwal1999/claude-activity-line
 SashimmyUni/polis
 SatanshuMishra/spindle
 satiricalguru/Fast-Jev-Agents
-satoramoto-labs/awesome-claude
 satoramoto/awesome-claude
 sattva2020/keystone
-sattva2020/sattva-plugin
 Saturonky/riga-di-stato
 satviksinha/jev-model-router
 satyamk4517/claude-mods
@@ -3891,6 +3892,7 @@ sftinc/claude-code-model-router
 sgmonda/statusbar
 sgript-labs/claude-mods
 Sh0ckWaveZero/claude-mods
+shaasa/agent-sidebar
 shabier/claude-plugins
 Shaderzx/tps-meter
 ShadowDog007/claude-mods
@@ -4487,6 +4489,7 @@ Vibe-Commit/claude-context-mods
 VibeMage/claude-mod-glance
 VibeMage/claude-mod-pet
 VibeMage/claude-mod-waypoint
+vibesenpai/vibesenpai
 Vic-Chen-160/claude-code-CLI-Mods
 vic0919/claude-task-hud
 vicmaster/skill-atlas
