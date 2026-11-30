@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-24T23:34:10.303Z",
   "claudeVersion": "2.1.331",
-  "repos": 4840,
+  "repos": 4842,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1191558,6 +1191558,231 @@
       "stars": 0,
       "pushedAt": "2026-10-17T02:40:48Z",
       "createdAt": "2026-09-21T03:30:37Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "batanus/lip-dictation:.",
+      "repo": "batanus/lip-dictation",
+      "path": ".",
+      "sourceCommit": "2813cbdf41395b30fce90107fcc425ed99c148e0",
+      "sourceTree": "bdecabded1ad4e884be3405aaa12caa4df310d7d",
+      "name": "lip-dictation",
+      "description": "Silent dictation for Claude Code: mouth English words at your webcam and a local lip-reading model types them into the prompt.",
+      "author": "batanus",
+      "homepage": "https://github.com/batanus/lip-dictation",
+      "url": "https://github.com/batanus/lip-dictation",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "lip"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "lip-setup"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "lip-train"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "lip-dictation-history"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.fs.read",
+        "$.fs.write",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.fill",
+        "$.prompt.read",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.ask",
+        "$.ui.copy",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.331",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "lip-dictation",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "writes the prompt box",
+          "writes the clipboard",
+          "reads files",
+          "reads the prompt box",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every prompt"
+      ],
+      "draws": [
+        "Pane",
+        "AbovePrompt"
+      ],
+      "stars": 35,
+      "pushedAt": "2026-11-27T12:47:01Z",
+      "createdAt": "2026-11-26T12:37:45Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "vibesenpai/vibesenpai:.",
+      "repo": "vibesenpai/vibesenpai",
+      "path": ".",
+      "sourceCommit": "e63edcab95a5456f1898f047e5d903c115b466f7",
+      "sourceTree": "12378929a536513c2dccc76337c7185bd42ae60c",
+      "name": "vibesenpai",
+      "description": "Discover how your agents failed you. vibesenpai reads the sessions already on your disk and shows you where they went wrong: the exact turns, in your own words, and a fix you can apply.",
+      "author": "vibesenpai contributors",
+      "homepage": "https://github.com/vibesenpai/vibesenpai#readme",
+      "url": "https://github.com/vibesenpai/vibesenpai",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./pane.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "vibesenpai:insights"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "insights"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.env.get",
+        "$.fs.stat",
+        "$.process.run",
+        "$.prompt.fill",
+        "$.prompt.read",
+        "$.session.usage",
+        "$.session.version",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.copy",
+        "$.ui.focus",
+        "$.ui.open",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.331",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes the prompt box",
+          "writes the clipboard",
+          "reads files",
+          "reads env vars",
+          "reads the prompt box",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every prompt"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-11-25T08:07:26Z",
+      "createdAt": "2026-11-08T20:42:18Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
