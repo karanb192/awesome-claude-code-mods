@@ -25,6 +25,9 @@ ucsandman/claude-harness:labs/claude-mods/prototypes/prodguard ucsandman/Agnosti
 ucsandman/claude-harness:labs/claude-mods/prototypes/supervisor ucsandman/Agnostic-AI:labs/claude-mods/prototypes/supervisor
 leeovery/tick:.claude/skills/workflow-gates leeovery/portal:.claude/skills/workflow-gates
 leeovery/tick:.claude/skills/workflow-gates-rows leeovery/portal:.claude/skills/workflow-gates-rows
+leeovery/portal:.claude/skills/ledger-gates-rows leeovery/tick:.claude/skills/ledger-gates-rows
+drobins25/craft:. drobins25/craft:plugins/craft
+MarcusJellinghaus/claude-mode-gate:. MarcusJellinghaus/claude-mode-gate:plugin
 0xGondarxyz/claudeMods:dashless 0xGondarxyz/claude-code-mods:dashless
 0xGondarxyz/output-ladder:. 0xGondarxyz/claude-code-mods:output-ladder
 0xGondarxyz/secret-guard:. 0xGondarxyz/claude-code-mods:secret-guard

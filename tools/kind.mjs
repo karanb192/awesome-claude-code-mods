@@ -29,6 +29,7 @@ const REPO_FIXTURES = new Map([
   ['partalemre/modz', /^tools\/kit-gallery(?:\/|$)/],
   ['partalemre/transceiver', /^spike\/tx-probe(?:\/|$)/],
   ['peterting/claude-mod', /^spikes\/crew(?:\/|$)/],
+  ['reesmehorst/claude-mods', /^theme-builder\/skills\/theme-builder\/template-live(?:\/|$)/],
   ['robgruhl/claude-mod-learnings', /^experiments\/(?:e[1-7]-[^/]+|claude-lookalike|latency|live-probe)(?:\/|$)/],
   ['ruesato/claude-mods-fathom-progress', /^plugins\/fathom-probe(?:\/|$)/],
   ['tatimblin/sub-human', /^scripts\/record-fixtures(?:\/|$)/],
