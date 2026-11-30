@@ -506,11 +506,21 @@ test('kindOf files built-ins, fixtures, mirrors and catalogue copies, and counts
   assert.equal(kindOf('cat/templates', 'components/mods/games/tetris', { name: 'tetris' }, catalogs), 'catalog')
   assert.equal(kindOf('cat/templates', 'tests/fixtures/x', { name: 'x' }, catalogs), 'fixture')
   assert.equal(kindOf('a/b', 'plugins/x', { name: 'x' }, catalogs), 'mod')
-  assert.deepEqual([...readCatalogs('data/catalogs.txt')], ['Dandeppert/Claude-mods', 'davila7/claude-code-templates', 'DrishtantKaushal/AwesomeClaudeCodeMods', 'hyonnie-t/claude-mods'])
+  assert.deepEqual([...readCatalogs('data/catalogs.txt')], [
+    'Dandeppert/Claude-mods', 'davila7/claude-code-templates', 'DrishtantKaushal/AwesomeClaudeCodeMods',
+    'hyonnie-t/claude-mods', 'lhernandez2025/claude-code-mods-collection', 'woolleymusic/claude-mods',
+  ])
   assert.deepEqual([...readCatalogs('data/no-such-file.txt')], [])
   const after = clone()
   after.mods.push({ ...clone().mods[0], id: 'cat/templates:mods/x', repo: 'cat/templates', kind: 'catalog' })
   assert.deepEqual(describeChange(base, after), ['new: cat/templates:mods/x (catalog, not counted)'])
+})
+
+test('the live theme template is a fixture and Theme Builder still counts', () => {
+  const repo = 'ReesMehorst/claude-mods'
+  assert.equal(kindOf(repo, 'theme-builder/skills/theme-builder/template-live', {}), 'fixture')
+  assert.equal(kindOf(repo, 'theme-builder', {}), 'mod')
+  assert.equal(kindOf('other/repo', 'theme-builder/skills/theme-builder/template-live', {}), 'mod')
 })
 
 test('fixtures never count', () => {
