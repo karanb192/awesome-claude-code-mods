@@ -192,3 +192,5 @@ thevibeworks/claude-code-docs:content/github/claude-plugins-official/plugins/cla
 thevibeworks/claude-code-docs:content/github/claude-plugins-official/plugins/code-modernization anthropics/claude-plugins-official:plugins/code-modernization
 thevibeworks/claude-code-docs:content/github/claude-plugins-official/plugins/theme-examples anthropics/claude-plugins-official:plugins/theme-examples
 GT1ONE/claude-mods:cache-tax karanb192/cache-tax:.
+void2610/dotfiles:.claude/mods/ship-hud void2610/dotfiles:.claude/mods/flow-hud
+nonbiri1004/puppy-mods:puppy-console nonbiri1004/puppy-mods:puppy-status
