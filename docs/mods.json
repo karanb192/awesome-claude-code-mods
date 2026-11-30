@@ -26317,7 +26317,7 @@
       "author": "Anthropic",
       "homepage": "https://github.com/thevibeworks/claude-code-docs",
       "url": "https://github.com/thevibeworks/claude-code-docs/tree/main/content/github/claude-plugins-official/plugins/claude-security",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./live/register.js"
@@ -26364,7 +26364,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "anthropics/claude-plugins-official:plugins/claude-security"
     },
     {
       "id": "thevibeworks/claude-code-docs:content/github/claude-plugins-official/plugins/code-modernization",
@@ -26377,7 +26378,7 @@
       "author": "Anthropic",
       "homepage": "https://github.com/thevibeworks/claude-code-docs",
       "url": "https://github.com/thevibeworks/claude-code-docs/tree/main/content/github/claude-plugins-official/plugins/code-modernization",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -26423,7 +26424,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "anthropics/claude-plugins-official:plugins/code-modernization"
     },
     {
       "id": "thevibeworks/claude-code-docs:content/github/claude-plugins-official/plugins/theme-examples",
@@ -26436,7 +26438,7 @@
       "author": "Anthropic",
       "homepage": "https://github.com/thevibeworks/claude-code-docs",
       "url": "https://github.com/thevibeworks/claude-code-docs/tree/main/content/github/claude-plugins-official/plugins/theme-examples",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -26483,7 +26485,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "anthropics/claude-plugins-official:plugins/theme-examples"
     },
     {
       "id": "localixai/tokendoctor:.",
@@ -229233,7 +229236,7 @@
       "author": "sub-human",
       "homepage": "https://github.com/tatimblin/sub-human",
       "url": "https://github.com/tatimblin/sub-human/tree/master/scripts/record-fixtures/plugin",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "../module/log.ts"
@@ -294392,7 +294395,7 @@
       "author": null,
       "homepage": "https://github.com/xsyetopz/claudetto",
       "url": "https://github.com/xsyetopz/claudetto/tree/main/reports/2026-11-18-research/handover-probes/probe-a/p",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.js"
@@ -294481,7 +294484,7 @@
       "author": null,
       "homepage": "https://github.com/xsyetopz/claudetto",
       "url": "https://github.com/xsyetopz/claudetto/tree/main/reports/2026-11-18-research/handover-probes/probe-j/p",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.js"
@@ -294554,7 +294557,7 @@
       "author": null,
       "homepage": "https://github.com/xsyetopz/claudetto",
       "url": "https://github.com/xsyetopz/claudetto/tree/main/reports/2026-11-24-research/pin-2-1-329/reload/plugin",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -295295,7 +295298,7 @@
       "author": null,
       "homepage": "https://github.com/xsyetopz/dotclaude",
       "url": "https://github.com/xsyetopz/dotclaude/tree/main/reports/2026-11-18-research/handover-probes/probe-a/p",
-      "kind": "duplicate",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.js"
@@ -295371,7 +295374,6 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "duplicateOf": "xsyetopz/claudetto:reports/2026-11-18-research/handover-probes/probe-a/p",
       "directory": null
     },
     {
@@ -295385,7 +295387,7 @@
       "author": null,
       "homepage": "https://github.com/xsyetopz/dotclaude",
       "url": "https://github.com/xsyetopz/dotclaude/tree/main/reports/2026-11-18-research/handover-probes/probe-j/p",
-      "kind": "duplicate",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.js"
@@ -295445,7 +295447,6 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "duplicateOf": "xsyetopz/claudetto:reports/2026-11-18-research/handover-probes/probe-j/p",
       "directory": null
     },
     {
@@ -295459,7 +295460,7 @@
       "author": null,
       "homepage": "https://github.com/xsyetopz/dotclaude",
       "url": "https://github.com/xsyetopz/dotclaude/tree/main/reports/2026-11-24-research/pin-2-1-329/reload/plugin",
-      "kind": "duplicate",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -295510,7 +295511,6 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "duplicateOf": "xsyetopz/claudetto:reports/2026-11-24-research/pin-2-1-329/reload/plugin",
       "directory": null
     },
     {
@@ -798090,7 +798090,7 @@
       "author": "Karan Bansal",
       "homepage": "https://github.com/GT1ONE/claude-mods",
       "url": "https://github.com/GT1ONE/claude-mods/tree/main/cache-tax",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -798217,7 +798217,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "karanb192/cache-tax:."
     },
     {
       "id": "Gu1llaum-3/claude-mods-cockpit:.",
@@ -977031,7 +977032,7 @@
       "author": "Michalis Dobekidis",
       "homepage": "https://github.com/netgfx/claude-clipboard-mod",
       "url": "https://github.com/netgfx/claude-clipboard-mod/tree/main/plugins/clipboard-paste",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.js"
@@ -977122,7 +977123,8 @@
         "status": "passed",
         "claudeVersion": "2.1.331",
         "errors": []
-      }
+      },
+      "duplicateOf": "netgfx/claude-clipboard-mod:."
     },
     {
       "id": "netgfx/claude-flow-explainer:.",
