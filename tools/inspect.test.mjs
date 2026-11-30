@@ -5,6 +5,7 @@ import { chmodSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, w
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { inspect } from './inspect.mjs'
+import { reconcile } from './inventory.mjs'
 import { declaredHooksFiles } from './hooks-files.mjs'
 
 test('plugin.json hooks paths resolve inside the plugin root; inline objects, escaping paths and other plugins\' hooks/hooks.json are left out', () => {
@@ -141,4 +142,13 @@ test('identical trees filtered by footprint deduplication remain in the move evi
   assert.equal(found.plugins.length, 1)
   assert.deepEqual(Object.keys(found.pluginTrees).sort(), ['one', 'two'])
   assert.equal(found.pluginTrees.one, found.pluginTrees.two)
+  const fresh = 'o/repo:' + found.plugins[0].rel
+  const [folded] = found.foldedIds
+  assert.deepEqual([fresh, ...found.foldedIds].sort(), ['o/repo:one', 'o/repo:two'])
+  const known = id => ({ id, repo: 'o/repo', validate: { status: 'passed', claudeVersion: 'test' } })
+  const result = reconcile([known(folded), known('o/repo:gone')], [known(fresh)],
+    new Map([['o/repo', found.revision]]), true, new Set(found.foldedIds))
+  assert.deepEqual(result.retired.map(row => row.id), ['o/repo:gone'])
+  assert.deepEqual(result.mods.map(row => row.id), [fresh, folded])
+  assert.match(result.mods[1].validate.errors[0], /still present/)
 })
