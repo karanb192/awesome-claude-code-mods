@@ -269886,7 +269886,7 @@
       "author": "llkhacquan",
       "homepage": "https://github.com/llkhacquan/claude-mods",
       "url": "https://github.com/llkhacquan/claude-mods/tree/master/plugins/auto-approve",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -270011,7 +270011,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.331",
         "errors": []
-      }
+      },
+      "duplicateOf": "llkhacquan/qflow-kit:claude/mods/auto-approve"
     },
     {
       "id": "llkhacquan/claude-mods:plugins/qboard",
@@ -270024,7 +270025,7 @@
       "author": "llkhacquan",
       "homepage": "https://github.com/llkhacquan/claude-mods",
       "url": "https://github.com/llkhacquan/claude-mods/tree/master/plugins/qboard",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -270183,7 +270184,8 @@
         "status": "passed",
         "claudeVersion": "2.1.331",
         "errors": []
-      }
+      },
+      "duplicateOf": "llkhacquan/qflow-kit:claude/mods/qboard"
     },
     {
       "id": "llkhacquan/claude-mods:plugins/session-memory",
@@ -270196,7 +270198,7 @@
       "author": "llkhacquan",
       "homepage": "https://github.com/llkhacquan/claude-mods",
       "url": "https://github.com/llkhacquan/claude-mods/tree/master/plugins/session-memory",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -270322,7 +270324,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.331",
         "errors": []
-      }
+      },
+      "duplicateOf": "llkhacquan/qflow-kit:claude/mods/session-memory"
     },
     {
       "id": "llkhacquan/claude-mods:plugins/sidebar",
@@ -270335,7 +270338,7 @@
       "author": "llkhacquan",
       "homepage": "https://github.com/llkhacquan/claude-mods",
       "url": "https://github.com/llkhacquan/claude-mods/tree/master/plugins/sidebar",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -270492,7 +270495,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.331",
         "errors": []
-      }
+      },
+      "duplicateOf": "llkhacquan/qflow-kit:claude/mods/sidebar"
     },
     {
       "id": "llkhacquan/qflow-kit:claude/mods/auto-approve",
@@ -800256,7 +800260,7 @@
       "author": "claude-code-templates",
       "homepage": "https://github.com/GambetaClub/claude-mods",
       "url": "https://github.com/GambetaClub/claude-mods",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./model-router.ts"
@@ -800366,7 +800370,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.331",
         "errors": []
-      }
+      },
+      "duplicateOf": "GambetaClub/claude-plugins:mods/model-router-slim"
     },
     {
       "id": "GambetaClub/claude-mods:mods/cache-tax-slim",
