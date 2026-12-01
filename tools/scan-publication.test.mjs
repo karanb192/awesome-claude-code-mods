@@ -67,6 +67,71 @@ test('broken duplicate targets still require a fresh scan', () => {
   assert.throws(() => merge(before, scan, inventory([])), /Duplicate keeper changed/)
 })
 
+const timeout = record => ({
+  ...record, calls: [], reach: { level: null }, footprint: { status: 'unavailable' },
+  validate: { status: 'unknown', claudeVersion: '2.1.332', errors: ['ETIMEDOUT'] },
+})
+
+test('retries only validator timeouts that would erase published access, at the proposed source and validator', () => {
+  const prior = mod('o/known', { sourceCommit: 'a'.repeat(40), calls: ['$.http.fetch'], reach: { level: 3 } })
+  const changed = mod('o/changed', { sourceCommit: 'b'.repeat(40) })
+  const missing = mod('o/gone')
+  const truncated = mod('o/truncated')
+  const unknown = timeout(mod('o/unknown'))
+  const before = inventory([prior, changed, missing, truncated, unknown])
+  const proposed = [
+    timeout(prior), timeout({ ...changed, sourceCommit: 'c'.repeat(40) }), unknown, timeout(mod('o/new')),
+    { ...timeout(truncated), validate: { status: 'warnings', errors: [], claudeVersion: '2.1.332' } },
+    ...reconcile([missing], [], new Map()).mods,
+  ]
+  const scanned = { ...inventory(proposed), claudeVersion: '2.1.332' }
+  const checked = [], cache = {}
+  const deps = {
+    ensureVersion: version => assert.equal(version, scanned.claudeVersion),
+    checkout: (repo, revision, dir) => { checked.push([repo, revision]); writeHooks(dir) },
+    validate: () => parseValidateOutput('  ❯ ./register.ts hooks: nothing\n  ❯ ./register.ts calls: $.fs.read\n✔ Validation passed'),
+  }
+  const publish = () => reconcileScan(before, scanned, before, repos(before), repos(scanned), repos(before), [],
+    (records, version) => revalidatePublished(records, version, cache, deps)).inventory.mods
+  const result = publish()
+  assert.deepEqual(publish(), result, 'reconciling the same saved result reuses completed retries')
+  assert.deepEqual(checked, [['o/known', prior.sourceCommit], ['o/changed', 'c'.repeat(40)]])
+  for (const mod of result.filter(mod => ['o/known', 'o/changed'].includes(mod.repo))) {
+    assert.equal(mod.validate.status, 'passed')
+    assert.equal(mod.reach.level, 1)
+    assert.deepEqual(mod.calls, ['$.fs.read'])
+  }
+  assert.deepEqual(result.find(mod => mod.repo === 'o/new'), proposed[3])
+  assert.deepEqual(result.find(mod => mod.repo === 'o/unknown'), unknown)
+  assert.deepEqual(result.find(mod => mod.repo === 'o/truncated'), proposed[4])
+})
+
+test('an exhausted access retry stops publication without restoring a rating from another revision', () => {
+  const prior = mod('o/mod', { sourceCommit: 'a'.repeat(40) })
+  const candidate = timeout({ ...prior, sourceCommit: 'b'.repeat(40) })
+  const before = inventory([prior])
+  const scanned = { ...inventory([candidate]), claudeVersion: candidate.validate.claudeVersion }
+  const run = retry => reconcileScan(before, scanned, before, repos(before), repos(scanned), repos(before), [], retry)
+  let attempts = 0
+  assert.throws(() => run(records => { attempts++; return records }), /timeout retry did not recover published access for o\/mod/)
+  assert.equal(attempts, 1)
+  assert.throws(() => run(() => []), /did not verify the pinned revision/)
+  assert.throws(() => run(() => [{ ...prior, validate: { ...candidate.validate, status: 'passed' } }]), /did not verify the pinned revision/)
+  assert.throws(() => run(() => [{ ...candidate, validate: prior.validate }]), /did not verify the pinned revision/)
+  assert.equal(candidate.reach.level, null)
+})
+
+test('a saved timeout superseded by a concurrent publication never replaces or retries that publication', () => {
+  const prior = mod('o/mod', { sourceCommit: 'a'.repeat(40) })
+  const candidate = timeout(prior)
+  const before = inventory([prior])
+  const scanned = { ...inventory([candidate]), claudeVersion: candidate.validate.claudeVersion }
+  const current = { ...prior, sourceCommit: 'b'.repeat(40), validate: { ...prior.validate, claudeVersion: scanned.claudeVersion } }
+  const latest = inventory([current])
+  const result = reconcileScan(before, scanned, latest, repos(before), repos(scanned), repos(latest), [], () => assert.fail('unexpected retry'))
+  assert.deepEqual(result.inventory.mods, [current])
+})
+
 test('revalidation refreshes marketplace evidence, caches exact records and rejects incomplete results', () => {
   const record = mod('o/new', { sourceCommit: 'a'.repeat(40), kind: 'duplicate', duplicateOf: 'o/keeper:.' })
   const cache = {}, versions = [], paths = [], validations = []

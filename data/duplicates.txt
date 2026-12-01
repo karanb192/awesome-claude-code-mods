@@ -197,3 +197,10 @@ thevibeworks/claude-code-docs:content/github/claude-plugins-official/plugins/the
 GT1ONE/claude-mods:cache-tax karanb192/cache-tax:.
 void2610/dotfiles:.claude/mods/ship-hud void2610/dotfiles:.claude/mods/flow-hud
 nonbiri1004/puppy-mods:puppy-console nonbiri1004/puppy-mods:puppy-status
+# qflow-kit moved plugins/ to claude/mods/ in 0d20790836d3838c58f90edcf8393055802a4b95.
+llkhacquan/claude-mods:plugins/auto-approve llkhacquan/qflow-kit:claude/mods/auto-approve
+llkhacquan/claude-mods:plugins/qboard llkhacquan/qflow-kit:claude/mods/qboard
+llkhacquan/claude-mods:plugins/session-memory llkhacquan/qflow-kit:claude/mods/session-memory
+llkhacquan/claude-mods:plugins/sidebar llkhacquan/qflow-kit:claude/mods/sidebar
+# The root copy was removed in 0fda14e71c7045d8789db3d1f8b794a03d955fe4 and 6092644225842a7e53afb2a52f9919f9a0b31955.
+GambetaClub/claude-mods:. GambetaClub/claude-plugins:mods/model-router-slim

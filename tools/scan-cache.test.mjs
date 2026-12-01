@@ -120,6 +120,35 @@ test('the scan counts a moved tree once, including cached scans, and preserves t
   assert.equal(f.run({ previous: before }).data.mods.filter(m => m.kind === 'mod').length, 2, 'same name with changed content still needs review')
 })
 
+test('a renamed repository with a moved directory counts one mod and preserves earlier aliases', t => {
+  const f = fixture(t)
+  writeFileSync(join(f.root, 'data/repos.txt'), 'fixture/old\n')
+  f.state.fullName = 'fixture/old'
+  f.state.pluginPath = 'plugins/meter'
+  f.state.sourceTree = 'c'.repeat(40)
+  const before = f.run().data
+  const old = before.mods[0]
+  const alias = { ...old, id: 'fixture/first:plugins/meter', repo: 'fixture/first' }
+  const published = assignPages([old, alias], {}, [old, alias])
+  before.mods.push({ ...alias, kind: 'duplicate', duplicateOf: old.id })
+  f.state.fullName = 'fixture/mod'
+  f.state.pluginPath = 'mods/meter'
+  f.state.revision = 'b'.repeat(40)
+  const moved = f.run({ previous: before }).data
+  const counted = moved.mods.filter(m => m.kind === 'mod')
+  assert.deepEqual(counted.map(m => m.id), ['fixture/mod:mods/meter'])
+  assert.equal(moved.mods.find(m => m.id === old.id).duplicateOf, counted[0].id)
+  assert.equal(moved.mods.find(m => m.id === 'fixture/old:mods/meter').duplicateOf, counted[0].id)
+  const urls = assignPages(counted, published.registry, moved.mods)
+  for (const record of [old, alias]) assert.equal(urls.redirects.get(published.pages.get(record)), urls.pages.get(counted[0]))
+  const cached = f.run({ previous: before })
+  assert.deepEqual(cached.calls, [])
+  assert.deepEqual(cached.data, moved)
+  f.state.sourceTree = 'd'.repeat(40)
+  f.state.revision = 'd'.repeat(40)
+  assert.equal(f.run({ previous: before }).data.mods.filter(m => m.kind === 'mod').length, 2)
+})
+
 test('a candidate listed only under an old name is also scanned under its current name, which keeps the record', t => {
   const f = fixture(t)
   writeFileSync(join(f.root, 'data/repos.txt'), 'fixture/old\n')

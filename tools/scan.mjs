@@ -183,7 +183,7 @@ if (args.retire) {
 }
 const renames = renamePairs(mods, currentName, freshIds)
 applyDuplicatesWithRenames(mods, readDuplicates(), renames)
-const moves = exactMovePairs(mods, freshIds, checkedRepos, pluginTrees)
+const moves = exactMovePairs(mods, freshIds, checkedRepos, pluginTrees, currentName)
 applyDuplicates(mods, moves)
 for (const [old, current] of moves) console.log(`moved    ${old} has the identical plugin tree at ${current}`)
 for (const [old, current] of renames) console.log(`renamed  ${old} is ${current}`)

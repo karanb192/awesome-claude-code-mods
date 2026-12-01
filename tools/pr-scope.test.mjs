@@ -1,12 +1,35 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { SCAN_PATHS, globToRegExp, needsScan } from './pr-scope.mjs'
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 const files = (...names) => names.map(filename => ({ filename }))
 const nightly = read('.github/workflows/nightly.yml')
+
+test('the producer reports a failing required status for a scan with unresolved decisions', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'scan-status-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  writeFileSync(join(dir, 'gh'), '#!/bin/sh\nprintf "%s\\n" "$@" > "$CAPTURE"\n', { mode: 0o755 })
+  const capture = join(dir, 'args'), review = join(dir, 'review')
+  const script = fileURLToPath(new URL('./report-gate.sh', import.meta.url))
+  const report = (...args) => spawnSync('bash', [script, 'reviewed-sha', ...args], {
+    env: { ...process.env, PATH: dir + ':' + process.env.PATH, GITHUB_REPOSITORY: 'owner/catalogue', GITHUB_RUN_ID: '1', CAPTURE: capture },
+  }).status
+  assert.equal(report(), 0)
+  assert.match(readFileSync(capture, 'utf8'), /state=success/)
+  assert.notEqual(report('--scan-review', review), 0)
+  writeFileSync(review, 'possible duplicate: owner/a and owner/b\n')
+  assert.equal(report('--scan-review', review), 0)
+  assert.match(readFileSync(capture, 'utf8'), /state=failure\n-f\ncontext=ci-gate/)
+  writeFileSync(review, '')
+  assert.equal(report('--scan-review', review), 0)
+  assert.match(readFileSync(capture, 'utf8'), /state=success/)
+})
 const job = name => {
   const start = nightly.indexOf(`\n  ${name}:\n`)
   assert.ok(start >= 0, `no ${name} job`)
@@ -27,6 +50,7 @@ test('the scan runs for tooling, seeds and rule lists, and not for README or web
   assert.equal(needsScan(files('README.md'), 1), false)
   assert.equal(needsScan(files('README.md', 'docs/index.html', 'contributing.md', '.github/ISSUE_TEMPLATE/x.yml'), 4), false)
   assert.equal(needsScan(files('data/seeds.txt'), 1), true)
+  assert.equal(needsScan(files('data/distinct-mods.json'), 1), true)
   assert.equal(needsScan(files('README.md', 'tools/kind.mjs'), 2), true)
   assert.equal(needsScan(files('finder/.claude-plugin/plugin.json'), 1), true)
   assert.equal(needsScan(files('.github/workflows/nightly.yml'), 1), true)

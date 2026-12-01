@@ -298,6 +298,28 @@ test('an automatic path move needs a unique identical tree and a complete scan w
   assert.equal(exactMovePairs([{ ...old, kind: 'fixture' }, fresh], new Set([fresh.id]), checked, trees).size, 0, 'a moved fixture needs classification review')
 })
 
+test('an exact move across repository names needs matching repository identity and complete tree evidence', () => {
+  const tree = 'a'.repeat(40), commit = 'b'.repeat(40)
+  const record = (repo, path) => ({ id: `${repo}:${path}`, repo, path, name: 'meter', kind: 'mod', sourceTree: tree })
+  const old = record('owner/Old', 'Meter'), fresh = record('Owner/New', 'meter')
+  const names = new Map([['owner/old', 'OWNER/NEW'], ['owner/new', 'Owner/New']])
+  const checked = new Map([['owner/old', commit], ['owner/new', commit]])
+  const match = ({ current = names, complete = checked, paths = [[fresh.path, tree]], records = [old, fresh] } = {}) =>
+    exactMovePairs(records, new Set([fresh.id]), complete, new Map([['owner/new', new Map(paths)]]), current)
+  assert.deepEqual([...match()], [[old.id, fresh.id]], 'repository case folds, plugin path case remains significant')
+  assert.equal(match({ current: new Map() }).size, 0, 'identical content across independent repositories')
+  assert.equal(match({ current: new Map([['owner/old', 'Owner/New'], ['owner/new', 'owner/other']]) }).size, 0, 'conflicting metadata')
+  assert.equal(match({ complete: new Map([['owner/new', commit]]) }).size, 0, 'incomplete alias inspection')
+  assert.equal(match({ complete: new Map([['owner/old', commit]]) }).size, 0, 'incomplete canonical inspection')
+  assert.equal(match({ complete: new Map([['owner/old', tree], ['owner/new', commit]]) }).size, 0, 'checkouts raced a push')
+  assert.equal(match({ paths: [[fresh.path, tree], [old.path, commit]] }).size, 0, 'the old path remains')
+  assert.equal(match({ paths: [['other', tree]] }).size, 0, 'hash observed at the wrong path')
+  assert.equal(match({ paths: [[fresh.path, tree], ['other', tree]] }).size, 0, 'the same tree is present twice')
+  assert.equal(match({ paths: [[fresh.path, tree], ['other', null]] }).size, 0, 'another tree could not be read')
+  assert.equal(match({ records: [{ ...old, sourceTree: commit }, fresh] }).size, 0, 'the tree changed')
+  assert.equal(match({ records: [{ ...old, name: 'another' }, fresh] }).size, 0, 'the name changed')
+})
+
 test('the unpublished test kit is a fixture without excluding library mods', () => {
   assert.equal(kindOf('tinesoft/claude-mods', 'libs/mod-kit', {}), 'fixture')
   assert.equal(kindOf('tinesoft/claude-mods', 'libs/mod-kit/nested', {}), 'fixture')
@@ -449,7 +471,7 @@ test('the scan summary titles the count and lists only what needs a decision', (
     'gone: x/gone:. (mod) is no longer in the inventory',
     'possible move: o/r:plugins/t was not found and o/r:archive/t is new in the same repository under the same name; if they are one mod, both count until the pair is in data/duplicates.txt',
     'possible move: o/r:probe-1/p, a fixture, was not found and O/R:old/probe-1/p is new in the same repository under the same name and counts as a mod; if they are one plugin, its fixture rule needs the new path',
-    'possible duplicate: o/copy2:. and o/copy:. share an owner and a name; if they are one mod, add the pair to data/duplicates.txt',
+    'possible duplicate: o/copy2:. and o/copy:. share an owner and a name; record a copy in data/duplicates.txt or two distinct plugins in data/distinct-mods.json',
   ])
   assert.equal(summary.lines[0], '**4 to 8 counted mods.** 5 new records (5 counted), 1 gone, 0 reclassified.')
   const big = { mods: Array.from({ length: 1234 }, (_, i) => one(`o/r${i}:.`, { name: `m${i}` })) }
@@ -483,6 +505,98 @@ test('the scan summary omits repository renames resolved by renamePairs', () => 
   applyDuplicatesWithRenames(after.mods, new Map(), pairs)
   assert.deepEqual(summarize(before, after).decisions, [])
   assert.match(summarize(before, after).lines[0], /0 gone, 1 reclassified/)
+})
+
+test('scan review compares individual suspect pairs as an unresolved group changes', () => {
+  const record = (repo, extra = {}) => ({ ...base.mods[0], id: `${repo}:.`, repo, ...extra })
+  const first = record('owner/a'), second = record('Owner/b'), third = record('owner/c')
+  const known = { mods: [first, second] }
+  const expanded = { mods: [third, second, first] }
+  const reasons = summarize(known, expanded).decisions
+  assert.equal(reasons.length, 2)
+  assert.ok(reasons.every(line => line.includes(third.id)))
+  assert.ok(reasons.some(line => line.includes(first.id)))
+  assert.ok(reasons.some(line => line.includes(second.id)))
+  assert.deepEqual(summarize(expanded, { mods: [first, second, { ...third, kind: 'duplicate', duplicateOf: first.id }] }).decisions, [])
+  assert.deepEqual(summarize(known, { mods: [second, first, record('another/c')] }).decisions, [])
+  assert.equal(summarize({ mods: [first, { ...second, name: 'other' }] }, known).decisions.length, 1)
+})
+
+test('a distinct review binds both IDs to their reviewed trees and never covers another pair, move or removal', () => {
+  const first = { ...base.mods[0], id: 'o/r:first', repo: 'o/r', sourceTree: 'a'.repeat(40) }
+  const second = { ...first, id: 'o/r:second', sourceTree: 'b'.repeat(40) }
+  const third = { ...second, id: 'o/r:third' }
+  const one = { mods: [first] }, both = { mods: [second, first] }
+  const review = { trees: { [second.id]: second.sourceTree, [first.id]: first.sourceTree }, reason: 'Separate manifests and hook implementations.' }
+  const decisions = (before, mods) => summarize(before, { mods }, [review]).decisions
+  assert.deepEqual(decisions(one, both.mods), [])
+  assert.deepEqual(decisions(one, [first, { ...second, sourceCommit: 'c'.repeat(40) }]), [])
+  const group = decisions(one, [...both.mods, third])
+  assert.equal(group.length, 2)
+  assert.ok(group.every(line => line.includes(third.id)))
+  for (const [a, b] of [[first, second], [second, first]]) {
+    for (const sourceTree of [null, 'c'.repeat(40), b.sourceTree]) {
+      const changed = [{ ...a, sourceTree }, b]
+      for (const before of [one, both]) assert.match(decisions(before, changed).join('\n'), /no longer match the trees/)
+    }
+  }
+  assert.match(decisions(both, [first]).join('\n'), /^gone:/)
+  assert.match(decisions(one, [{ ...first, validate: { errors: ['Not found in this scan'] } }, second]).join('\n'), /^possible move:/)
+  const configured = JSON.parse(readFileSync(new URL('../data/distinct-mods.json', import.meta.url), 'utf8'))
+  assert.doesNotThrow(() => summarize(one, both, configured))
+})
+
+test('two possible moves can introduce other unresolved pairs', () => {
+  const record = (repo, path) => ({ ...base.mods[0], id: `${repo}:${path}`, repo, path })
+  const a = record('o/a', 'old'), b = record('o/b', 'old')
+  const freshA = record(a.repo, 'new'), freshB = record(b.repo, 'new')
+  const missing = { status: 'unknown', errors: ['Not found in this scan'] }
+  const decision = summarize({ mods: [a, b] }, { mods: [{ ...a, validate: missing }, { ...b, validate: missing }, freshA, freshB] }).decisions
+  assert.equal(decision.filter(line => line.startsWith('possible move:')).length, 2)
+  assert.deepEqual(decision.filter(line => line.startsWith('possible duplicate:')).map(line => line.split(' share')[0]), [
+    'possible duplicate: o/a:new and o/b:new', 'possible duplicate: o/a:new and o/b:old', 'possible duplicate: o/a:old and o/b:new',
+  ])
+  const alias = { ...a, kind: 'duplicate', duplicateOf: 'o/a:middle', validate: missing }
+  const middle = { ...record(a.repo, 'middle'), kind: 'duplicate', duplicateOf: freshA.id }
+  assert.deepEqual(summarize({ mods: [a, middle] }, { mods: [alias, middle, freshA] }).decisions, [])
+})
+
+test('the review file names removals and new suspects and clears on a clean comparison', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'scan-review-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const run = (before, after, status) => {
+    writeFileSync(join(dir, 'before'), JSON.stringify(before))
+    writeFileSync(join(dir, 'after'), JSON.stringify(after))
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('./changed.mjs', import.meta.url)), '--review', 'review', 'before', 'after'], { cwd: dir, encoding: 'utf8' })
+    assert.equal(result.status, status, result.stderr)
+    return readFileSync(join(dir, 'review'), 'utf8')
+  }
+  const kept = { ...base, mods: [base.mods[0]] }
+  assert.equal(run(base, kept, 0), 'gone: c/d:tests/f (fixture) is no longer in the inventory\n')
+  const twins = clone()
+  twins.mods.push({ ...twins.mods[0], id: 'a/c:.', repo: 'a/c' })
+  assert.equal(run(base, twins, 0), summarize(base, twins).decisions[0] + '\n')
+  assert.equal(run(twins, twins, 1), '')
+  mkdirSync(join(dir, 'data'))
+  const distinctFile = join(dir, 'data/distinct-mods.json')
+  const [first, second] = [twins.mods[0], twins.mods.at(-1)]
+  first.sourceTree = '1'.repeat(40)
+  second.sourceTree = '2'.repeat(40)
+  const review = { trees: { [first.id]: first.sourceTree, [second.id]: second.sourceTree }, reason: 'Different hook implementations.' }
+  writeFileSync(distinctFile, JSON.stringify([review]))
+  assert.equal(run(base, twins, 0), '')
+  const changedTree = structuredClone(twins)
+  changedTree.mods[0].sourceTree = '3'.repeat(40)
+  assert.match(run(twins, changedTree, 0), /no longer match the trees/)
+  for (const invalid of [{}, [review, review], [{ ...review, trees: { [first.id]: first.sourceTree, [second.id]: null } }]]) {
+    writeFileSync(distinctFile, JSON.stringify(invalid))
+    assert.match(run(base, twins, 2), /Could not compare/)
+  }
+  writeFileSync(distinctFile, '[]')
+  const resolved = structuredClone(twins)
+  applyDuplicates(resolved.mods, new Map([['a/c:.', 'a/b:.']]))
+  assert.equal(run(twins, resolved, 0), '')
+  assert.match(run({ ...base, repos: 6 }, { ...base, repos: 1 }, 2), /^scan looks partial:/)
 })
 
 test('kindOf files built-ins, fixtures, mirrors and catalogue copies, and counts the rest', () => {
@@ -830,6 +944,10 @@ test('confirmed November moves and copies count their keeper only while it exist
     ['t968rs/operator-straps:plugins/pr-review-watch', 't968rs/operator-straps:plugins/agent-watcher'],
     ['anderson-spider/claude-mods:plugins/chatgpt', 'anderson-spider/claude-mods:plugins/codex'],
     ['anderson-spider/claude-mods:plugins/codex-computer-use', 'anderson-spider/claude-mods:plugins/codex'],
+    ...['auto-approve', 'qboard', 'session-memory', 'sidebar'].map(name => [
+      `llkhacquan/claude-mods:plugins/${name}`, `llkhacquan/qflow-kit:claude/mods/${name}`,
+    ]),
+    ['GambetaClub/claude-mods:.', 'GambetaClub/claude-plugins:mods/model-router-slim'],
   ]
   const list = readDuplicates('data/duplicates.txt')
   for (const [copy, keeper] of pairs) {

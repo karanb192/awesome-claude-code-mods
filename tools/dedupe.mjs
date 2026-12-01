@@ -48,29 +48,42 @@ export function suspectDuplicates(mods) {
   const groups = new Map()
   for (const m of mods) {
     if (m.kind !== 'mod') continue
-    const key = `${m.repo.split('/')[0]}:${m.name}`
+    const key = `${m.repo.split('/')[0].toLowerCase()}:${m.name}`
     groups.set(key, [...(groups.get(key) ?? []), m.id])
   }
   return [...groups.values()].filter(g => g.length > 1).map(g => g.sort())
 }
 
-export function exactMovePairs(mods, freshIds, checkedRepos, pluginTrees) {
+export function exactMovePairs(mods, freshIds, checkedRepos, pluginTrees, currentName = new Map()) {
   const groups = new Map()
   for (const m of mods) {
     if (m.kind !== 'mod' || !m.name || !/^[a-f0-9]{40}$/.test(m.sourceTree ?? '')) continue
-    const repo = m.repo.toLowerCase()
+    let repo = m.repo.toLowerCase()
+    const fresh = freshIds.has(m.id)
+    const canonical = currentName.get(repo)?.toLowerCase()
+    // Compare across a rename only when GitHub confirms both names and both complete
+    // checkouts saw the same commit. Only the canonical checkout can supply the successor.
+    if (!fresh && canonical && currentName.get(canonical)?.toLowerCase() === canonical &&
+        checkedRepos.has(canonical) && checkedRepos.get(repo) === checkedRepos.get(canonical)) {
+      repo = canonical
+    }
     const trees = pluginTrees.get(repo)
     if (!checkedRepos.has(repo) || !trees) continue
-    const fresh = freshIds.has(m.id)
     // A plugin omitted by footprint deduplication is still present, not evidence of a move.
     if (!fresh && trees.has(m.path)) continue
-    if ([...trees.values()].filter(tree => tree === m.sourceTree).length !== 1) continue
+    const hashes = [...trees.values()]
+    if (hashes.includes(null) || hashes.filter(tree => tree === m.sourceTree).length !== 1) continue
     const key = JSON.stringify([repo, m.name, m.sourceTree])
     if (!groups.has(key)) groups.set(key, { old: [], fresh: [] })
     groups.get(key)[fresh ? 'fresh' : 'old'].push(m)
   }
-  return new Map([...groups.values()].filter(g => g.old.length === 1 && g.fresh.length === 1)
-    .map(g => [g.old[0].id, g.fresh[0].id]))
+  const pairs = new Map()
+  for (const { old, fresh } of groups.values()) {
+    if (old.length !== 1 || fresh.length !== 1) continue
+    const [keeper] = fresh
+    if (pluginTrees.get(keeper.repo.toLowerCase()).get(keeper.path) === keeper.sourceTree) pairs.set(old[0].id, keeper.id)
+  }
+  return pairs
 }
 
 // GitHub answers an old repository name with the renamed repository, and discovery can miss the

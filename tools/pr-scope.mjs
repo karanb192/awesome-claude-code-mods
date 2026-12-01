@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { appendFileSync } from 'node:fs'
 
 // GitHub path filter syntax: `**` crosses folders, `*` does not.
-export const SCAN_PATHS = ['tools/**', 'finder/**', 'data/seeds.txt', 'data/duplicates.txt', 'data/catalogs.txt', 'data/fixture-exceptions.txt', 'data/pages.json', 'data/topics.json', 'package.json', 'package-lock.json', '.github/workflows/nightly.yml', '.github/workflows/weekly-retirement.yml', '.github/workflows/publish-seeds.yml']
+export const SCAN_PATHS = ['tools/**', 'finder/**', 'data/seeds.txt', 'data/duplicates.txt', 'data/distinct-mods.json', 'data/catalogs.txt', 'data/fixture-exceptions.txt', 'data/pages.json', 'data/topics.json', 'package.json', 'package-lock.json', '.github/workflows/nightly.yml', '.github/workflows/weekly-retirement.yml', '.github/workflows/publish-seeds.yml']
 
 export function globToRegExp(pattern) {
   if (/[?+[\]!]/.test(pattern)) throw new Error(`Unsupported path pattern: ${pattern}`)

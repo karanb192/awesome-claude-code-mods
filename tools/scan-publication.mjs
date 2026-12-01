@@ -5,7 +5,7 @@ import { mergeRepos, parseRepos, readRepos } from './candidates.mjs'
 import { looksPartial } from './changed.mjs'
 import { revalidatePublished } from './revalidate-publication.mjs'
 import { SCANNER_INPUTS } from './inventory.mjs'
-import { regrade } from './grade.mjs'
+import { hasFootprint, regrade } from './grade.mjs'
 
 const key = repo => repo.toLowerCase()
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }).trim()
@@ -28,15 +28,24 @@ export function reconcileScan(before, scanned, latest, beforeRepos, scannedRepos
   const old = groups(before), current = groups(latest), fresh = groups(scanned)
   const changed = new Set([...old.keys(), ...current.keys()].filter(repo => JSON.stringify(old.get(repo)) !== JSON.stringify(current.get(repo))))
   const removed = new Set(beforeRepos.map(key).filter(repo => !latestRepos.some(r => key(r) === repo)))
-  const mods = [...fresh].filter(([repo]) => !changed.has(repo) && !removed.has(repo)).flatMap(([, records]) => records)
+  const selected = [...fresh].filter(([repo]) => !changed.has(repo) && !removed.has(repo)).flatMap(([, records]) => records)
   const concurrent = [...changed].flatMap(repo => current.get(repo) ?? [])
-  const outdated = concurrent.filter(mod => mod.validate.claudeVersion !== scanned.claudeVersion)
-  const validated = new Map((outdated.length ? revalidate(outdated, scanned.claudeVersion) : []).map(mod => [mod.id, mod]))
-  for (const mod of concurrent) {
-    const updated = validated.get(mod.id) ?? mod
-    if (updated.validate.claudeVersion !== scanned.claudeVersion || updated.sourceCommit !== mod.sourceCommit) throw new Error(`Revalidation did not verify the published revision: ${mod.id}`)
-    mods.push(updated)
+  const published = new Map(latest.mods.map(mod => [mod.id, mod]))
+  const timeouts = selected.filter(mod => {
+    if (mod.validate.status !== 'unknown' || !mod.validate.errors?.includes('ETIMEDOUT') || hasFootprint(mod)) return false
+    const prior = published.get(mod.id)
+    return Number.isInteger(prior?.reach?.level) && hasFootprint(prior)
+  })
+  const required = [...timeouts, ...concurrent.filter(mod => mod.validate.claudeVersion !== scanned.claudeVersion)]
+  const validated = new Map((required.length ? revalidate(required, scanned.claudeVersion) : []).map(mod => [mod.id, mod]))
+  for (const mod of required) {
+    const updated = validated.get(mod.id)
+    if (!updated || updated.validate.claudeVersion !== scanned.claudeVersion || updated.sourceCommit !== mod.sourceCommit) throw new Error(`Revalidation did not verify the pinned revision: ${mod.id}`)
   }
+  for (const mod of timeouts) {
+    if (!hasFootprint(validated.get(mod.id))) throw new Error(`Validator timeout retry did not recover published access for ${mod.id} at ${mod.sourceCommit}`)
+  }
+  const mods = [...selected, ...concurrent].map(mod => validated.get(mod.id) ?? mod)
   // A concurrent retirement can remove the keeper of a duplicate found by the scan.
   const byId = new Map(mods.map(mod => [mod.id, mod]))
   for (const mod of mods) {

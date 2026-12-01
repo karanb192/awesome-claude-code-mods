@@ -8,6 +8,7 @@ set -euo pipefail
 branch=nightly-scan
 snapshot="$RUNNER_TEMP/completed-scan.json"
 body="$RUNNER_TEMP/scan-pr-body.md"
+review="$RUNNER_TEMP/scan-review.txt"
 refresh=${1:-}
 git fetch origin main
 remote_head=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
@@ -33,13 +34,14 @@ for attempt in {1..8}; do
   git branch --set-upstream-to=origin/main "$branch"
   node tools/scan-publication.mjs --snapshot "$snapshot" --cache "$RUNNER_TEMP/scan-revalidation.json"
   set +e
-  node tools/changed.mjs --title "$RUNNER_TEMP/scan-title.txt" --summary "$RUNNER_TEMP/scan-summary.md" > "$RUNNER_TEMP/scan-changes.txt"
+  node tools/changed.mjs --title "$RUNNER_TEMP/scan-title.txt" --summary "$RUNNER_TEMP/scan-summary.md" --review "$review" > "$RUNNER_TEMP/scan-changes.txt"
   rc=$?
   set -e
   if [ "$rc" -gt 1 ]; then exit "$rc"; fi
   if [ "$rc" = 1 ] && [ "${SCAN_FORCE:-false}" != true ] && [ "$refresh" != --refresh ]; then exit 0; fi
   npm ci
   npm run render
+  node tools/verify-scan-pages.mjs
   npm test
   npm run test:render
   npm run lint
@@ -58,7 +60,12 @@ for attempt in {1..8}; do
   {
     cat "$RUNNER_TEMP/scan-summary.md"
     echo
-    echo 'Completed scan reconciled with current main. Newer published repository records and curated README edits are preserved. Review the inventory changes before merging.'
+    if [ -s "$review" ]; then
+      echo 'The required check is blocked. Resolve the inventory changes listed under "Needs a decision" before merging.'
+    else
+      echo 'Ready to merge. The scan preserved existing records and published mod pages and found no new identity decisions.'
+    fi
+    node tools/discover.mjs --show-coverage "$snapshot"
     echo
     echo "Verification run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
     echo
@@ -73,7 +80,7 @@ for attempt in {1..8}; do
   fi
   git push "--force-with-lease=refs/heads/$branch:$remote_head" origin "HEAD:refs/heads/$branch"
   remote_head=$(git rev-parse HEAD)
-  bash tools/report-gate.sh "$remote_head"
+  bash tools/report-gate.sh "$remote_head" --scan-review "$review"
   if [ -z "$pr" ]; then
     gh pr create --base main --head "$branch" --title "$title" --body-file "$body" --label scan
     pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number')
