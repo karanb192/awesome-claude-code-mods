@@ -830,6 +830,10 @@ test('confirmed November moves and copies count their keeper only while it exist
     ['t968rs/operator-straps:plugins/pr-review-watch', 't968rs/operator-straps:plugins/agent-watcher'],
     ['anderson-spider/claude-mods:plugins/chatgpt', 'anderson-spider/claude-mods:plugins/codex'],
     ['anderson-spider/claude-mods:plugins/codex-computer-use', 'anderson-spider/claude-mods:plugins/codex'],
+    ...['auto-approve', 'qboard', 'session-memory', 'sidebar'].map(name => [
+      `llkhacquan/claude-mods:plugins/${name}`, `llkhacquan/qflow-kit:claude/mods/${name}`,
+    ]),
+    ['GambetaClub/claude-mods:.', 'GambetaClub/claude-plugins:mods/model-router-slim'],
   ]
   const list = readDuplicates('data/duplicates.txt')
   for (const [copy, keeper] of pairs) {
