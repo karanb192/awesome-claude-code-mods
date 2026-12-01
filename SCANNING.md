@@ -1,5 +1,13 @@
 # How discovery and validation work
 
+## When a nightly sync is ready to merge
+
+The required `ci-gate` on a generated sync checks the proposed inventory against the current default branch. A new suspected copy or move, or a removed record, leaves the PR open with a failing check and lists the affected entries under **Needs a decision**. An unchanged pair of similarly named mods does not reopen the same question on every sync. A confirmed copy goes in `data/duplicates.txt` so subsequent scans use the same keeper.
+
+If a validator timeout would replace a published access rating with unknown, the publisher retries the proposed source commit with the scan's validator version. If that retry cannot establish the footprint, publication stops. The renderer also has to retain published mod URLs and their owners. A failed publication does not replace the rolling PR with the failed output.
+
+For a routine sync, check the green status on the current PR commit and the discovery coverage in its description. Code search may be scheduled, skipped for an incremental update, or incomplete after a GitHub error. An incomplete search can still refresh known mods. A green sync covers the candidates available to that run.
+
 The catalogue lists discovered plugins with a hooks file that names a module, excluding test fixtures, mirrors of Anthropic's own mods and copies inside a catalogue. Repos in `data/catalogs.txt` are named once with their count, so their stars never rank a copy above the author's own repo. Confirmed moves and copies are recorded in `data/duplicates.txt`. A shared owner and name alone flags a pair for review. Entries are sorted by hosting repository stars, which do not measure installs or popularity of an individual mod.
 
 The scanner automatically collapses GitHub repository renames and unchanged directory moves. For a directory move, it requires one retained mod and one freshly found mod in the same repository with the same name and `sourceTree`, the Git hash of the entire plugin directory. The repository inspection must be complete, the old plugin path must be absent, and no second inspected plugin may have that tree, including plugins omitted by footprint deduplication. A missing hash, changed content or ambiguous match leaves the decision for review. Hashes are recorded by scans going forward; existing records without one need a confirmed duplicate rule. Published moves preserve the old page as a redirect, and badges remain available at both page paths after the old record is retired.

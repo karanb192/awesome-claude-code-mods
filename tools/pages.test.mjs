@@ -2,6 +2,17 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { accessLine, assignPages, describable, formatRegistry, indexedPages, installLine, readRegistry, renderModPage, renderRedirect, scanSummary } from './pages.mjs'
 import { grade } from './grade.mjs'
+import { verifyScanPages } from './verify-scan-pages.mjs'
+
+test('a nightly scan preserves published URLs and owners and checks active redirect destinations', () => {
+  const old = { old: { id: 'Author/Project:.' }, retired: { id: 'owner/gone:.', to: 'gone' } }
+  const current = { ...old, old: { id: 'author/project:.', to: 'new' }, new: { id: 'owner/new:.' } }
+  const hasPage = slug => slug === 'old' || slug === 'new'
+  verifyScanPages(old, current, ['old'], hasPage)
+  assert.throws(() => verifyScanPages(old, { ...current, old: current.new }, ['old'], hasPage), /owner changed/)
+  assert.throws(() => verifyScanPages(old, current, ['old'], () => false), /page removed/)
+  assert.throws(() => verifyScanPages(old, current, ['old'], slug => slug === 'old'), /Broken mod redirect/)
+})
 
 const mod = (repo, name, extra = {}) => ({
   id: `${repo}:${extra.path ?? name}`, repo, name, path: name, kind: 'mod', description: `${name} does one useful thing for a Claude Code session.`,

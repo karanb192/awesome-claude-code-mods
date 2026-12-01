@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { search as discover } from './discover.mjs'
+import { describeCoverage, search as discover } from './discover.mjs'
 import { createSearchRequest } from './github-search.mjs'
 import { mergeRepos, newSeeds, prScanRepos, readRepos } from './candidates.mjs'
 import { reconcile, checkRequired } from './inventory.mjs'
@@ -12,6 +12,13 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const response = items => ({ total_count: items.length, incomplete_results: false, items })
+
+test('publication distinguishes incomplete searches from scheduled incremental scans and old snapshots', () => {
+  assert.match(describeCoverage(), /predates/)
+  assert.match(describeCoverage({ codeSearch: 'incomplete', recentComplete: true, deferred: 4 }), /New repositories may be missing.*deferred: 4/)
+  assert.match(describeCoverage({ codeSearch: 'skipped', recentComplete: false, deferred: 0 }), /incremental run.*repository search did not finish/)
+  assert.match(describeCoverage({ codeSearch: 'complete', recentComplete: true, deferred: 0 }), /GitHub code search completed/)
+})
 const search = (q, run, attempts = 4, wait = () => {}, pause = 10) => discover(q, createSearchRequest({ run, attempts, wait, pause, random: () => 0, log: () => {} }))
 const files = n => Array.from({ length: n }, (_, i) => ({ path: `file-${i}`, repository: { full_name: `owner/repo-${i}` }, size: i * 100 }))
 function api(items) {

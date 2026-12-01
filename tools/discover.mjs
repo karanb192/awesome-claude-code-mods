@@ -102,6 +102,20 @@ function apiBudget() {
   } catch { return Infinity }
 }
 
+export function describeCoverage(coverage) {
+  if (!coverage) return 'The saved scan predates discovery coverage reporting.'
+  const codeSearch = {
+    skipped: 'GitHub code search was skipped for this incremental run.',
+    incomplete: 'GitHub code search did not finish. New repositories may be missing.',
+    complete: 'GitHub code search completed.',
+  }[coverage.codeSearch]
+  if (!codeSearch || typeof coverage.recentComplete !== 'boolean' || !Number.isSafeInteger(coverage.deferred) || coverage.deferred < 0) {
+    throw new Error('Invalid discovery coverage')
+  }
+  const recent = coverage.recentComplete ? 'Recent repository search completed.' : 'Recent repository search did not finish.'
+  return `${codeSearch} ${recent} Candidate checks deferred: ${coverage.deferred}.`
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { values: args } = parseArgs({ options: {
     'skip-code-search': { type: 'boolean', default: false },
@@ -112,7 +126,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     'check-limit': { type: 'string', default: '200' },
     'search-pause': { type: 'string' },
     note: { type: 'string' },
+    'show-coverage': { type: 'string' },
   } })
+  if (args['show-coverage']) {
+    const snapshot = JSON.parse(readFileSync(args['show-coverage'], 'utf8'))
+    console.log(describeCoverage(snapshot.discovery.coverage))
+    process.exit(0)
+  }
   const limit = Number(args['check-limit'])
   if (!Number.isInteger(limit) || limit < 0) throw new Error(`--check-limit must be a whole number, got ${args['check-limit']}`)
   const pause = args['search-pause'] === undefined ? undefined : Number(args['search-pause'])
@@ -122,6 +142,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const notes = []
   const firstLine = error => String(error.message).split('\n')[0]
   let discovered = []
+  let codeSearch = args['skip-code-search'] ? 'skipped' : 'complete'
   if (args['skip-code-search']) notes.push('Code search was skipped; this run covers known candidates and seeds.')
   else {
     try {
@@ -129,6 +150,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       discovered = QUERIES.flatMap(q => search(q, request))
     } catch (error) {
       if (!args['keep-on-failure']) throw error
+      codeSearch = 'incomplete'
       console.error(`${error.message}\nkeeping the known candidates and seeds`)
       notes.push(`Code search did not finish, so discovery kept the known candidates and seeds. ${firstLine(error)}`)
     }
@@ -142,7 +164,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const since = args.since ?? recentSince(state.searchedThrough ?? lastScan())
     const result = findRecent(since, mergeRepos(previous, seeds, discovered), { state, limit, pause, budget: apiBudget(), advance: !args.since })
     discovered.push(...result.found)
-    writeState({ ...result.state, pending: mergeRepos(discovered).filter(repo => !onMain.has(repo.toLowerCase())) })
+    const coverage = { codeSearch, recentComplete: result.report.complete, deferred: result.report.deferred }
+    writeState({ ...result.state, pending: mergeRepos(discovered).filter(repo => !onMain.has(repo.toLowerCase())), coverage })
     notes.push(...describeRecent(since, result))
     if (carried.length) notes.push(`Carried over from earlier runs: ${carried.join(', ')}.`)
   }
