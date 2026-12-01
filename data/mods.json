@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-30T18:24:43.915Z",
   "claudeVersion": "2.1.332",
-  "repos": 4901,
+  "repos": 4904,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1224109,6 +1224109,490 @@
       "stars": 0,
       "pushedAt": "2026-10-17T02:40:48Z",
       "createdAt": "2026-09-21T03:30:37Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "fus3r/margincue:mods/claude-code",
+      "repo": "fus3r/margincue",
+      "path": "mods/claude-code",
+      "sourceCommit": "c91c01b4bc03cf089f2af8ebad2e6899e4b11d70",
+      "sourceTree": "b0bd1634f50a984ba0f05f6578351f06371f2a61",
+      "name": "margincue",
+      "description": "Shows how the agent will read your prompt, links its names to your code, gives each open choice a control, sketches the result, and lets you switch the agent’s own choices while it works.",
+      "author": "MarginCue",
+      "homepage": "https://github.com/fus3r/margincue",
+      "url": "https://github.com/fus3r/margincue/tree/main/mods/claude-code",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.edit",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.change",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "/\"^(?:Edit|Write|MultiEdit)$\"/"
+          }
+        },
+        {
+          "event": "session.append",
+          "matcher": {
+            "door": "response"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.stop",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AskUserQuestion"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "classic.MessageDisplay",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AssistantMessage"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Placed"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "margincue-choices",
+            "surface": "terminal"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "margincue-receipt",
+            "surface": "terminal"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "margincue-receipt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "UserMessage"
+          }
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "margincue-review"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "PromptHint"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "margincue"
+          }
+        },
+        {
+          "event": "session.attach",
+          "matcher": {}
+        },
+        {
+          "event": "config.set",
+          "matcher": {
+            "key": "theme"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.command.register",
+        "$.config.list",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.model.complete",
+        "$.process.run",
+        "$.prompt.fill",
+        "$.prompt.paint",
+        "$.prompt.read",
+        "$.session.append",
+        "$.session.id",
+        "$.session.messages",
+        "$.session.model",
+        "$.session.root",
+        "$.session.turns",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.ui.ask",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.place",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.332",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "margincue",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "mods/claude-code/hooks/event-log.ts",
+                "line": 12
+              },
+              {
+                "file": "mods/claude-code/hooks/turn-edits.ts",
+                "line": 27
+              },
+              {
+                "file": "mods/claude-code/hooks/turn-edits.ts",
+                "line": 29
+              },
+              {
+                "file": "mods/claude-code/hooks/turn-edits.ts",
+                "line": 323
+              },
+              {
+                "file": "mods/claude-code/hooks/turn-edits.ts",
+                "line": 327
+              },
+              {
+                "file": "mods/claude-code/hooks/turn-edits.ts",
+                "line": 357
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "writes the prompt box",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads the transcript",
+          "reads the prompt box",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every prompt",
+        "classic hooks"
+      ],
+      "draws": [
+        "AskUserQuestion",
+        "AbovePrompt",
+        "AssistantMessage",
+        "Placed",
+        "Pane",
+        "UserMessage",
+        "PromptHint"
+      ],
+      "stars": 54,
+      "pushedAt": "2026-11-27T12:00:27Z",
+      "createdAt": "2026-11-23T22:35:19Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "radioheavy/meanwhile:.",
+      "repo": "radioheavy/meanwhile",
+      "path": ".",
+      "sourceCommit": "28373d816bd6dc4082db9f2d79773ae200a98d25",
+      "sourceTree": "02eac82068ef3a84caf463b0a2417ff9c3bfd4b5",
+      "name": "meanwhile",
+      "description": "Meet someone while Claude Code works: type /mw, get matched 1:1 with another developer who's waiting on their agent, and chat in a side panel. 18+ only; matching uses the gender you pick and who you're looking for; optional photo sharing.",
+      "author": "radioheavy",
+      "homepage": "https://meanwhile.gripe",
+      "url": "https://github.com/radioheavy/meanwhile",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "meanwhile|mw"
+          }
+        },
+        {
+          "event": "ui.scroll",
+          "matcher": {
+            "requestId": "meanwhile"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "meanwhile"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.command.register",
+        "$.fs.exists",
+        "$.http.fetch",
+        "$.process.run",
+        "$.session.id",
+        "$.session.version",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.copy",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.332",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "meanwhile",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "hooks/register.tsx",
+                "line": 614
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "runs processes",
+          "writes the clipboard",
+          "reads files",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-28T08:58:51Z",
+      "createdAt": "2026-11-25T14:31:59Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "traderose/quote-reply:plugin",
+      "repo": "traderose/quote-reply",
+      "path": "plugin",
+      "sourceCommit": "bf985609ceaa01ae3dfa7b5ca0532f1c9ac64404",
+      "sourceTree": "d3390e14e15850b2066a6b1e9d26342aa258f983",
+      "name": "quote-reply",
+      "description": "Quote an earlier Claude reply, tool output or selected lines into the prompt box, to reply to it like in a chat app",
+      "author": "Coplango",
+      "homepage": "https://github.com/traderose/quote-reply",
+      "url": "https://github.com/traderose/quote-reply/tree/main/plugin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "quote"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AssistantMessage"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.prompt.fill",
+        "$.session.messages",
+        "$.ui.resolve",
+        "$.ui.selection",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.332",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "quote-reply",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "writes the prompt box",
+          "reads the transcript",
+          "reads the selection",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AssistantMessage"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-30T10:55:47Z",
+      "createdAt": "2026-11-29T09:58:37Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
