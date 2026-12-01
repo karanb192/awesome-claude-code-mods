@@ -298,6 +298,28 @@ test('an automatic path move needs a unique identical tree and a complete scan w
   assert.equal(exactMovePairs([{ ...old, kind: 'fixture' }, fresh], new Set([fresh.id]), checked, trees).size, 0, 'a moved fixture needs classification review')
 })
 
+test('an exact move across repository names needs matching repository identity and complete tree evidence', () => {
+  const tree = 'a'.repeat(40), commit = 'b'.repeat(40)
+  const record = (repo, path) => ({ id: `${repo}:${path}`, repo, path, name: 'meter', kind: 'mod', sourceTree: tree })
+  const old = record('owner/Old', 'Meter'), fresh = record('Owner/New', 'meter')
+  const names = new Map([['owner/old', 'OWNER/NEW'], ['owner/new', 'Owner/New']])
+  const checked = new Map([['owner/old', commit], ['owner/new', commit]])
+  const match = ({ current = names, complete = checked, paths = [[fresh.path, tree]], records = [old, fresh] } = {}) =>
+    exactMovePairs(records, new Set([fresh.id]), complete, new Map([['owner/new', new Map(paths)]]), current)
+  assert.deepEqual([...match()], [[old.id, fresh.id]], 'repository case folds, plugin path case remains significant')
+  assert.equal(match({ current: new Map() }).size, 0, 'identical content across independent repositories')
+  assert.equal(match({ current: new Map([['owner/old', 'Owner/New'], ['owner/new', 'owner/other']]) }).size, 0, 'conflicting metadata')
+  assert.equal(match({ complete: new Map([['owner/new', commit]]) }).size, 0, 'incomplete alias inspection')
+  assert.equal(match({ complete: new Map([['owner/old', commit]]) }).size, 0, 'incomplete canonical inspection')
+  assert.equal(match({ complete: new Map([['owner/old', tree], ['owner/new', commit]]) }).size, 0, 'checkouts raced a push')
+  assert.equal(match({ paths: [[fresh.path, tree], [old.path, commit]] }).size, 0, 'the old path remains')
+  assert.equal(match({ paths: [['other', tree]] }).size, 0, 'hash observed at the wrong path')
+  assert.equal(match({ paths: [[fresh.path, tree], ['other', tree]] }).size, 0, 'the same tree is present twice')
+  assert.equal(match({ paths: [[fresh.path, tree], ['other', null]] }).size, 0, 'another tree could not be read')
+  assert.equal(match({ records: [{ ...old, sourceTree: commit }, fresh] }).size, 0, 'the tree changed')
+  assert.equal(match({ records: [{ ...old, name: 'another' }, fresh] }).size, 0, 'the name changed')
+})
+
 test('the unpublished test kit is a fixture without excluding library mods', () => {
   assert.equal(kindOf('tinesoft/claude-mods', 'libs/mod-kit', {}), 'fixture')
   assert.equal(kindOf('tinesoft/claude-mods', 'libs/mod-kit/nested', {}), 'fixture')
