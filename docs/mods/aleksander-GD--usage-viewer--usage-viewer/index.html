@@ -15,9 +15,9 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/aleksander-GD/usage-viewer">aleksander-GD/usage-viewer</a></p>
 <p class="lede">Keeps the Session limit and Weekly limit visible in a sidebar, or a band above the prompt.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">usage-viewer reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 6</li><li>API methods referenced: 15</li><li>Access from classified calls: L2, writes or runs: runs processes, reads env vars, reads settings, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">usage-viewer reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 13</li><li>Access from classified calls: L2, writes or runs: runs processes, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install usage-viewer --marketplace aleksander-GD/usage-viewer</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, reads env vars, reads settings, reads mod state, persists state, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, reads mod state, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="topics-line">Listed under <a href="/topics/usage-meters/">Context and usage meters for Claude Code</a>.</p>
 <p class="actions"><a class="source" href="https://github.com/aleksander-GD/usage-viewer">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#aleksander-GD--usage-viewer--usage-viewer">Back to the list</a></p>
@@ -25,14 +25,14 @@
 <dl>
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
-    <dt>Hooks</dt><dd><code>session.start, session.measure, session.attach, command.run {command=usage-viewer}, ui.close {id=usage}, ui.render {component=Pane, requestId=usage}, ui.render {component=AbovePrompt}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.env.get, $.process.run, $.session.surfaces, $.session.usage, $.settings.read, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.open, $.ui.panes, $.ui.resolve</code></dd>
+    <dt>Hooks</dt><dd><code>session.start, session.measure, command.run {command=usage-viewer}, ui.close {id=usage}, ui.render {component=Pane, requestId=usage}, ui.render {component=AbovePrompt}</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.process.run, $.session.usage, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.close, $.ui.open, $.ui.panes, $.ui.resolve</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/aleksander-GD/usage-viewer/tree/ec08e93c4a444b8d22e3270d81a243d3687c2527"><code>ec08e93c4a44</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/aleksander-GD/usage-viewer/blob/ec08e93c4a444b8d22e3270d81a243d3687c2527/.claude-plugin/marketplace.json">usage-viewer</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/aleksander-GD/usage-viewer/tree/aa9f6c39001233b1722b0965d0bcfb173105cc43"><code>aa9f6c390012</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/aleksander-GD/usage-viewer/blob/aa9f6c39001233b1722b0965d0bcfb173105cc43/.claude-plugin/marketplace.json">usage-viewer</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/aleksander-GD--usage-viewer--usage-viewer-reach.svg" alt="Reach badge for usage-viewer"> <img src="/badges/aleksander-GD--usage-viewer--usage-viewer-validates.svg" alt="Validation badge for usage-viewer"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/aleksander-GD--usage-viewer--usage-viewer-reach.svg)](https://mods.aidojo.si/mods/aleksander-GD--usage-viewer--usage-viewer/)

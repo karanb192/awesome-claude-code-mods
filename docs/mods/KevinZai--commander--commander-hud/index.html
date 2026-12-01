@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/KevinZai/commander">KevinZai/commander</a></p>
 <p class="lede">CC Commander: Master Claude Code instantly. The Fable Method: 12 enforceable gates so any model delivers Fable-shaped results. 71 plugin skills, 22 specialist agents, 23 lifecycle hooks (39 handlers). Free for now. commanderplugin.com</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">commander-hud reaches L1 (reads) and fails <code>claude plugin validate</code>: directory: No manifest found in directory. Expected .claude-plugin/marketplace.json or .claude-plugin/plugin.json.</p><ul><li>Events hooked: 3</li><li>API methods referenced: 10</li><li>Access from classified calls: L1, reads: reads files, reads env vars, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">commander-hud reaches L1 (reads) and fails <code>claude plugin validate</code>: directory: No manifest found in directory. Expected .claude-plugin/marketplace.json or .claude-plugin/plugin.json.</p><ul><li>Events hooked: 3</li><li>API methods referenced: 11</li><li>Access from classified calls: L1, reads: reads files, reads env vars, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L1 Reads</span><span class="track" aria-label="Reach level 1: Reads"><i class="on l1"></i><i class="on l1"></i><i class=""></i><i class=""></i></span><span class="labels">reads files, reads env vars, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status bad">Fails</span></div></div>
@@ -25,12 +25,12 @@
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
     <dt>Hooks</dt><dd><code>session.start, command.run {command=ccc-hud}, ui.render {component=AbovePrompt}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.env.get, $.fs.read, $.fs.stat, $.store.get, $.store.set, $.ui.invalidate, $.ui.resolve</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.env.get, $.fs.read, $.fs.stat, $.session.id, $.store.get, $.store.set, $.ui.invalidate, $.ui.resolve</code></dd>
 
     <dt>Validation</dt><dd>Fails</dd>
 
     <dt>Validator output</dt><dd>directory: No manifest found in directory. Expected .claude-plugin/marketplace.json or .claude-plugin/plugin.json</dd>
-    <dt>Scanned revision</dt><dd><a href="https://github.com/KevinZai/commander/tree/327c5e27cc3f93e51d5a98312231b15b3249ce5d"><code>327c5e27cc3f</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/KevinZai/commander/tree/9a77ac4f09b8c8d1ca4c265160920c3820d789d5"><code>9a77ac4f09b8</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 

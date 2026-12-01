@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/karanb192/cache-tax">karanb192/cache-tax</a></p>
 <p class="lede">A Claude Code mod that keeps the one-hour prompt cache warm during breaks and asks before a cold send, showing its estimated rewrite cost. Warming uses model requests and costs tokens. Requires Claude Code 2.1.287+.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">cache-tax reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 11</li><li>API methods referenced: 19</li><li>Access from classified calls: L2, writes or runs: drives Claude, reads env vars, reads settings, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">cache-tax reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 11</li><li>API methods referenced: 20</li><li>Access from classified calls: L2, writes or runs: drives Claude, reads env vars, reads settings, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">drives Claude, reads env vars, reads settings, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -26,12 +26,12 @@
 
     <dt>Observed events</dt><dd>classic hooks, every prompt, compaction</dd>
     <dt>Hooks</dt><dd><code>engine.create, config.set {key=theme}, ui.render {component=AbovePrompt}, session.start, session.end, classic.SessionStart, command.run {command=keepwarm}, command.run {command=cache-tax}, prompt.submit, turn.step, turn.complete, session.compact</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.clock.now, $.command.list, $.command.register, $.config.list, $.env.get, $.model.fork, $.session.id, $.session.model, $.session.usage, $.store.delete, $.store.get, $.store.set, $.ui.ask, $.ui.invalidate, $.ui.log, $.ui.resolve, $.ui.status</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.clock.now, $.command.list, $.command.register, $.config.list, $.env.get, $.model.fork, $.session.id, $.session.model, $.session.usage, $.session.version, $.store.delete, $.store.get, $.store.set, $.ui.ask, $.ui.invalidate, $.ui.log, $.ui.resolve, $.ui.status</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/karanb192/cache-tax/tree/2ad70fb46aa1aa76eff7b627746040d82919b809"><code>2ad70fb46aa1</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/karanb192/cache-tax/tree/48ed3f0e68b5074ba3d067fb97d70d6b7120287e"><code>48ed3f0e68b5</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
