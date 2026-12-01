@@ -279,5 +279,79 @@
     ],
     "reason": "The finding is the NUL-byte guard in normalizePage, which rejects a page argument containing a NUL character before it is used as a path for /callbacks open, trust, untrust and the page_token tool. It is a comparison string, not rendered text. The AbovePrompt hook returns its own component tree or passes the original event to next(e); it never forwards rewritten props.text.",
     "source": "https://github.com/dortort/claude-plugins/blob/fb03f6a2ff53d2499bdeae8e2c5a7370b202c365/plugins/artifact-callbacks/hooks/lib/paths.ts#L48-L60"
+  },
+  {
+    "id": "fus3r/margincue:mods/claude-code",
+    "sourceCommit": "c91c01b4bc03cf089f2af8ebad2e6899e4b11d70",
+    "claudeVersion": "2.1.332",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          { "file": "mods/claude-code/hooks/event-log.ts", "line": 12 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 27 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 29 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 323 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 327 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 357 }
+        ]
+      }
+    ],
+    "reason": "The event logger hashes NUL-delimited input to a hexadecimal pseudonym. The edit tracker splits Git output, rejects binary text and restores checkout line endings for file versions. The assistant message handlers strip unfinished markers or interpolate a selected choice. The user message handler takes the original prompt body from splitSent.",
+    "source": "https://github.com/fus3r/margincue/blob/c91c01b4bc03cf089f2af8ebad2e6899e4b11d70/mods/claude-code/hooks/turn-edits.ts#L319-L327"
+  },
+  {
+    "id": "radioheavy/meanwhile:.",
+    "sourceCommit": "28373d816bd6dc4082db9f2d79773ae200a98d25",
+    "claudeVersion": "2.1.332",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          { "file": "hooks/register.tsx", "line": 614 }
+        ]
+      }
+    ],
+    "reason": "The clipboard photo helper passes the flagged script to $.process.run when the user selects Paste from clipboard. The script strips carriage returns from clipboard file lists. The Pane render handler builds its own components, and the scroll handler delegates with the original event.",
+    "source": "https://github.com/radioheavy/meanwhile/blob/28373d816bd6dc4082db9f2d79773ae200a98d25/hooks/register.tsx#L672-L685"
+  },
+  {
+    "id": "fus3r/margincue:mods/claude-code",
+    "sourceCommit": "c91c01b4bc03cf089f2af8ebad2e6899e4b11d70",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          { "file": "mods/claude-code/hooks/event-log.ts", "line": 12 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 27 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 29 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 323 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 327 },
+          { "file": "mods/claude-code/hooks/turn-edits.ts", "line": 357 }
+        ]
+      }
+    ],
+    "reason": "The event logger hashes NUL-delimited input to a hexadecimal pseudonym. The edit tracker splits Git output, rejects binary text and restores checkout line endings for file versions. The assistant message handlers strip unfinished markers or interpolate a selected choice. The user message handler takes the original prompt body from splitSent.",
+    "source": "https://github.com/fus3r/margincue/blob/c91c01b4bc03cf089f2af8ebad2e6899e4b11d70/mods/claude-code/hooks/turn-edits.ts#L319-L327"
+  },
+  {
+    "id": "radioheavy/meanwhile:.",
+    "sourceCommit": "28373d816bd6dc4082db9f2d79773ae200a98d25",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          { "file": "hooks/register.tsx", "line": 614 }
+        ]
+      }
+    ],
+    "reason": "The clipboard photo helper passes the flagged script to $.process.run when the user selects Paste from clipboard. The script strips carriage returns from clipboard file lists. The Pane render handler builds its own components, and the scroll handler delegates with the original event.",
+    "source": "https://github.com/radioheavy/meanwhile/blob/28373d816bd6dc4082db9f2d79773ae200a98d25/hooks/register.tsx#L672-L685"
   }
 ]
