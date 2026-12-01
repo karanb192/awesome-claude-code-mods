@@ -248,10 +248,11 @@ console.log('HTTP/2.0 429 Too Many Requests\\nRetry-After: 1801\\n\\n{"message":
 `
 
 test('a rate-limited code search keeps known candidates and seeds when asked to', t => {
-  const { run, repos, note } = cli(t, limitedGh, ['--keep-on-failure'])
+  const { run, repos, note, state } = cli(t, limitedGh, ['--keep-on-failure', '--recent', '--search-pause', '0'])
   assert.equal(run.status, 0, run.stderr)
   assert.equal(repos, 'existing/mod\nseeded/mod\n')
   assert.match(note, /^Code search did not finish, so discovery kept the known candidates and seeds\. code search failed/)
+  assert.deepEqual(JSON.parse(state).coverage, { codeSearch: 'incomplete', recentComplete: false, deferred: 0 })
 })
 
 const searchGh = `
@@ -320,11 +321,13 @@ else process.exit(1)
   const full = cli(t, codeGh, ['--recent', '--keep-on-failure', '--search-pause', '0'])
   assert.equal(full.run.status, 0, full.run.stderr)
   assert.deepEqual(JSON.parse(full.state).pending, ['new/code-found-mod'])
+  assert.deepEqual(JSON.parse(full.state).coverage, { codeSearch: 'complete', recentComplete: true, deferred: 0 })
 
   const fast = cli(t, searchGh, ['--skip-code-search', '--recent', '--search-pause', '0'], { env: { SEARCH_ITEMS: JSON.stringify(freshItems) }, restore: full.state })
   assert.equal(fast.run.status, 0, fast.run.stderr)
   assert.equal(fast.repos, 'existing/mod\nfresh/mod\nnew/code-found-mod\nseeded/mod\n')
   assert.deepEqual(JSON.parse(fast.state).pending, ['fresh/mod', 'new/code-found-mod'])
+  assert.equal(JSON.parse(fast.state).coverage.codeSearch, 'skipped')
 })
 
 test('a failed repository search still writes the known candidates and keeps the checkpoint', t => {
