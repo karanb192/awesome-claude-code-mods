@@ -48,7 +48,7 @@ export function suspectDuplicates(mods) {
   const groups = new Map()
   for (const m of mods) {
     if (m.kind !== 'mod') continue
-    const key = `${m.repo.split('/')[0]}:${m.name}`
+    const key = `${m.repo.split('/')[0].toLowerCase()}:${m.name}`
     groups.set(key, [...(groups.get(key) ?? []), m.id])
   }
   return [...groups.values()].filter(g => g.length > 1).map(g => g.sort())

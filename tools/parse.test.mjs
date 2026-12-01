@@ -485,6 +485,58 @@ test('the scan summary omits repository renames resolved by renamePairs', () => 
   assert.match(summarize(before, after).lines[0], /0 gone, 1 reclassified/)
 })
 
+test('scan review compares individual suspect pairs as an unresolved group changes', () => {
+  const record = (repo, extra = {}) => ({ ...base.mods[0], id: `${repo}:.`, repo, ...extra })
+  const first = record('owner/a'), second = record('Owner/b'), third = record('owner/c')
+  const known = { mods: [first, second] }
+  const expanded = { mods: [third, second, first] }
+  const reasons = summarize(known, expanded).decisions
+  assert.equal(reasons.length, 2)
+  assert.ok(reasons.every(line => line.includes(third.id)))
+  assert.ok(reasons.some(line => line.includes(first.id)))
+  assert.ok(reasons.some(line => line.includes(second.id)))
+  assert.deepEqual(summarize(expanded, { mods: [first, second, { ...third, kind: 'duplicate', duplicateOf: first.id }] }).decisions, [])
+  assert.deepEqual(summarize(known, { mods: [second, first, record('another/c')] }).decisions, [])
+  assert.equal(summarize({ mods: [first, { ...second, name: 'other' }] }, known).decisions.length, 1)
+})
+
+test('two possible moves can introduce other unresolved pairs', () => {
+  const record = (repo, path) => ({ ...base.mods[0], id: `${repo}:${path}`, repo, path })
+  const a = record('o/a', 'old'), b = record('o/b', 'old')
+  const freshA = record(a.repo, 'new'), freshB = record(b.repo, 'new')
+  const missing = { status: 'unknown', errors: ['Not found in this scan'] }
+  const decision = summarize({ mods: [a, b] }, { mods: [{ ...a, validate: missing }, { ...b, validate: missing }, freshA, freshB] }).decisions
+  assert.equal(decision.filter(line => line.startsWith('possible move:')).length, 2)
+  assert.deepEqual(decision.filter(line => line.startsWith('possible duplicate:')).map(line => line.split(' share')[0]), [
+    'possible duplicate: o/a:new and o/b:new', 'possible duplicate: o/a:new and o/b:old', 'possible duplicate: o/a:old and o/b:new',
+  ])
+  const alias = { ...a, kind: 'duplicate', duplicateOf: 'o/a:middle', validate: missing }
+  const middle = { ...record(a.repo, 'middle'), kind: 'duplicate', duplicateOf: freshA.id }
+  assert.deepEqual(summarize({ mods: [a, middle] }, { mods: [alias, middle, freshA] }).decisions, [])
+})
+
+test('the review file names removals and new suspects and clears on a clean comparison', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'scan-review-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const run = (before, after, status) => {
+    writeFileSync(join(dir, 'before'), JSON.stringify(before))
+    writeFileSync(join(dir, 'after'), JSON.stringify(after))
+    const result = spawnSync(process.execPath, [fileURLToPath(new URL('./changed.mjs', import.meta.url)), '--review', 'review', 'before', 'after'], { cwd: dir, encoding: 'utf8' })
+    assert.equal(result.status, status, result.stderr)
+    return readFileSync(join(dir, 'review'), 'utf8')
+  }
+  const kept = { ...base, mods: [base.mods[0]] }
+  assert.equal(run(base, kept, 0), 'gone: c/d:tests/f (fixture) is no longer in the inventory\n')
+  const twins = clone()
+  twins.mods.push({ ...twins.mods[0], id: 'a/c:.', repo: 'a/c' })
+  assert.equal(run(base, twins, 0), summarize(base, twins).decisions[0] + '\n')
+  assert.equal(run(twins, twins, 1), '')
+  const resolved = structuredClone(twins)
+  applyDuplicates(resolved.mods, new Map([['a/c:.', 'a/b:.']]))
+  assert.equal(run(twins, resolved, 0), '')
+  assert.match(run({ ...base, repos: 6 }, { ...base, repos: 1 }, 2), /^scan looks partial:/)
+})
+
 test('kindOf files built-ins, fixtures, mirrors and catalogue copies, and counts the rest', () => {
   const catalogs = new Set(['cat/templates'])
   assert.equal(kindOf('anthropics/claude-code', 'mods/diff', { name: 'diff' }), 'builtin')
