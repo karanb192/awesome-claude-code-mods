@@ -471,7 +471,7 @@ test('the scan summary titles the count and lists only what needs a decision', (
     'gone: x/gone:. (mod) is no longer in the inventory',
     'possible move: o/r:plugins/t was not found and o/r:archive/t is new in the same repository under the same name; if they are one mod, both count until the pair is in data/duplicates.txt',
     'possible move: o/r:probe-1/p, a fixture, was not found and O/R:old/probe-1/p is new in the same repository under the same name and counts as a mod; if they are one plugin, its fixture rule needs the new path',
-    'possible duplicate: o/copy2:. and o/copy:. share an owner and a name; if they are one mod, add the pair to data/duplicates.txt',
+    'possible duplicate: o/copy2:. and o/copy:. share an owner and a name; record a copy in data/duplicates.txt or two distinct plugins in data/distinct-mods.json',
   ])
   assert.equal(summary.lines[0], '**4 to 8 counted mods.** 5 new records (5 counted), 1 gone, 0 reclassified.')
   const big = { mods: Array.from({ length: 1234 }, (_, i) => one(`o/r${i}:.`, { name: `m${i}` })) }
@@ -522,6 +522,30 @@ test('scan review compares individual suspect pairs as an unresolved group chang
   assert.equal(summarize({ mods: [first, { ...second, name: 'other' }] }, known).decisions.length, 1)
 })
 
+test('a distinct review binds both IDs to their reviewed trees and never covers another pair, move or removal', () => {
+  const first = { ...base.mods[0], id: 'o/r:first', repo: 'o/r', sourceTree: 'a'.repeat(40) }
+  const second = { ...first, id: 'o/r:second', sourceTree: 'b'.repeat(40) }
+  const third = { ...second, id: 'o/r:third' }
+  const one = { mods: [first] }, both = { mods: [second, first] }
+  const review = { trees: { [second.id]: second.sourceTree, [first.id]: first.sourceTree }, reason: 'Separate manifests and hook implementations.' }
+  const decisions = (before, mods) => summarize(before, { mods }, [review]).decisions
+  assert.deepEqual(decisions(one, both.mods), [])
+  assert.deepEqual(decisions(one, [first, { ...second, sourceCommit: 'c'.repeat(40) }]), [])
+  const group = decisions(one, [...both.mods, third])
+  assert.equal(group.length, 2)
+  assert.ok(group.every(line => line.includes(third.id)))
+  for (const [a, b] of [[first, second], [second, first]]) {
+    for (const sourceTree of [null, 'c'.repeat(40), b.sourceTree]) {
+      const changed = [{ ...a, sourceTree }, b]
+      for (const before of [one, both]) assert.match(decisions(before, changed).join('\n'), /no longer match the trees/)
+    }
+  }
+  assert.match(decisions(both, [first]).join('\n'), /^gone:/)
+  assert.match(decisions(one, [{ ...first, validate: { errors: ['Not found in this scan'] } }, second]).join('\n'), /^possible move:/)
+  const configured = JSON.parse(readFileSync(new URL('../data/distinct-mods.json', import.meta.url), 'utf8'))
+  assert.doesNotThrow(() => summarize(one, both, configured))
+})
+
 test('two possible moves can introduce other unresolved pairs', () => {
   const record = (repo, path) => ({ ...base.mods[0], id: `${repo}:${path}`, repo, path })
   const a = record('o/a', 'old'), b = record('o/b', 'old')
@@ -553,6 +577,22 @@ test('the review file names removals and new suspects and clears on a clean comp
   twins.mods.push({ ...twins.mods[0], id: 'a/c:.', repo: 'a/c' })
   assert.equal(run(base, twins, 0), summarize(base, twins).decisions[0] + '\n')
   assert.equal(run(twins, twins, 1), '')
+  mkdirSync(join(dir, 'data'))
+  const distinctFile = join(dir, 'data/distinct-mods.json')
+  const [first, second] = [twins.mods[0], twins.mods.at(-1)]
+  first.sourceTree = '1'.repeat(40)
+  second.sourceTree = '2'.repeat(40)
+  const review = { trees: { [first.id]: first.sourceTree, [second.id]: second.sourceTree }, reason: 'Different hook implementations.' }
+  writeFileSync(distinctFile, JSON.stringify([review]))
+  assert.equal(run(base, twins, 0), '')
+  const changedTree = structuredClone(twins)
+  changedTree.mods[0].sourceTree = '3'.repeat(40)
+  assert.match(run(twins, changedTree, 0), /no longer match the trees/)
+  for (const invalid of [{}, [review, review], [{ ...review, trees: { [first.id]: first.sourceTree, [second.id]: null } }]]) {
+    writeFileSync(distinctFile, JSON.stringify(invalid))
+    assert.match(run(base, twins, 2), /Could not compare/)
+  }
+  writeFileSync(distinctFile, '[]')
   const resolved = structuredClone(twins)
   applyDuplicates(resolved.mods, new Map([['a/c:.', 'a/b:.']]))
   assert.equal(run(twins, resolved, 0), '')

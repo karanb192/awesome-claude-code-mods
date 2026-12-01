@@ -50,6 +50,7 @@ test('the scan runs for tooling, seeds and rule lists, and not for README or web
   assert.equal(needsScan(files('README.md'), 1), false)
   assert.equal(needsScan(files('README.md', 'docs/index.html', 'contributing.md', '.github/ISSUE_TEMPLATE/x.yml'), 4), false)
   assert.equal(needsScan(files('data/seeds.txt'), 1), true)
+  assert.equal(needsScan(files('data/distinct-mods.json'), 1), true)
   assert.equal(needsScan(files('README.md', 'tools/kind.mjs'), 2), true)
   assert.equal(needsScan(files('finder/.claude-plugin/plugin.json'), 1), true)
   assert.equal(needsScan(files('.github/workflows/nightly.yml'), 1), true)

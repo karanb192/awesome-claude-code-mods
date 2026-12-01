@@ -12,10 +12,27 @@
 //   --review FILE                     # write one reason per line, empty when no decision is needed
 
 import { execFileSync } from 'node:child_process'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { suspectDuplicates } from './dedupe.mjs'
 import { hasFootprint } from './grade.mjs'
+
+const pairKey = (a, b) => JSON.stringify([a, b].sort())
+
+function distinctPairs(reviews) {
+  if (!Array.isArray(reviews)) throw new Error('Expected an array of distinct-mod reviews')
+  const pairs = new Map()
+  for (const { trees, reason } of reviews) {
+    const ids = Object.keys(trees ?? {})
+    if (ids.length !== 2 || ids.some(id => !id.includes(':') || !/^[a-f0-9]{40}$/.test(trees[id])) || typeof reason !== 'string' || !reason.trim()) {
+      throw new Error('Each distinct-mod review needs two plugin IDs with full source tree hashes and a reason')
+    }
+    const key = pairKey(...ids)
+    if (pairs.has(key)) throw new Error(`Repeated distinct-mod review for ${ids.join(' and ')}`)
+    pairs.set(key, trees)
+  }
+  return pairs
+}
 
 export function fingerprint(data) {
   const mods = [...data.mods]
@@ -72,7 +89,7 @@ export function describeChange(before, after) {
 // gone, a record that looks moved inside its repository (the old path was not found and a new one
 // carries the same name), and a same-owner same-name pair this scan introduced. The scan compares
 // names, not source, so each line states what to check.
-export function summarize(before, after) {
+export function summarize(before, after, reviews = []) {
   const counted = data => data.mods.filter(m => m.kind === 'mod').length
   const n = value => value.toLocaleString('en-US')
   const old = new Map(before.mods.map(m => [m.id, m]))
@@ -81,7 +98,7 @@ export function summarize(before, after) {
   const missing = m => (m.validate?.errors ?? []).some(error => error.startsWith('Not found in this scan'))
   const decisions = gone.map(m => `gone: ${m.id} (${m.kind}) is no longer in the inventory`)
   const moved = new Set()
-  const pairKey = (a, b) => JSON.stringify([a, b].sort())
+  const distinct = distinctPairs(reviews)
   const keeper = mod => {
     const seen = new Set()
     while (mod?.kind === 'duplicate' && !seen.has(mod.id)) {
@@ -107,9 +124,15 @@ export function summarize(before, after) {
   for (const group of suspectDuplicates(after.mods)) {
     for (const [i, id] of group.entries()) {
       for (const other of group.slice(i + 1)) {
-        if (knownGroup.has(id) && knownGroup.get(id) === knownGroup.get(other)) continue
-        if (moved.has(pairKey(id, other))) continue
-        decisions.push(`possible duplicate: ${id} and ${other} share an owner and a name; if they are one mod, add the pair to data/duplicates.txt`)
+        const key = pairKey(id, other)
+        if (moved.has(key)) continue
+        const trees = distinct.get(key)
+        if (trees) {
+          if (trees[id] === now.get(id).sourceTree && trees[other] === now.get(other).sourceTree) continue
+          decisions.push(`possible duplicate: ${id} and ${other} no longer match the trees reviewed in data/distinct-mods.json`)
+        } else if (!knownGroup.has(id) || knownGroup.get(id) !== knownGroup.get(other)) {
+          decisions.push(`possible duplicate: ${id} and ${other} share an owner and a name; record a copy in data/duplicates.txt or two distinct plugins in data/distinct-mods.json`)
+        }
       }
     }
   }
@@ -139,7 +162,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     process.exit(2)
   }
   const lines = describeChange(before, after)
-  const summary = summarize(before, after)
+  const reviews = 'data/distinct-mods.json'
+  const summary = summarize(before, after, existsSync(reviews) ? JSON.parse(readFileSync(reviews, 'utf8')) : [])
   if (options.title) writeFileSync(options.title, summary.title + '\n')
   if (options.summary) writeFileSync(options.summary, summary.lines.join('\n') + '\n')
   const changed = summary.decisions.length > 0 || fingerprint(before) !== fingerprint(after)
