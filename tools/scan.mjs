@@ -187,7 +187,7 @@ const moves = exactMovePairs(mods, freshIds, checkedRepos, pluginTrees, currentN
 applyDuplicates(mods, moves)
 for (const [old, current] of moves) console.log(`moved    ${old} has the identical plugin tree at ${current}`)
 for (const [old, current] of renames) console.log(`renamed  ${old} is ${current}`)
-for (const pair of suspectDuplicates(mods)) console.log(`possible duplicate: ${pair.join(' and ')} share an owner and a name; if they are one mod, add the pair to data/duplicates.txt`)
+for (const { ids, reason } of suspectDuplicates(mods)) console.log(`possible duplicate: ${ids.join(' and ')} ${reason}; if they are one mod, add the pair to data/duplicates.txt`)
 // Which mods Anthropic's plugin directory lists. A failed read leaves each mod's earlier answer.
 let directory = null
 try { directory = readDirectory() } catch (error) { console.error(`directory not read, keeping earlier listings: ${error.message}`) }
