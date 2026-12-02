@@ -1,8 +1,8 @@
 # Awesome Claude Code Mods
 
-> 9,441 Claude Code mods, with what each one can access before you install it. Context and usage meters, prompt cache warmers, status lines, guards and more, with install hints. Scanned from public GitHub repositories with claude plugin validate; an independent scan, not an official Anthropic directory. Last scanned 2026-11-30 on Claude Code 2.1.332.
+> 9,561 Claude Code mods, with what each one can access before you install it. Context and usage meters, prompt cache warmers, status lines, guards and more, with install hints. Scanned from public GitHub repositories with claude plugin validate; an independent scan, not an official Anthropic directory. Last scanned 2026-12-01 on Claude Code 2.1.333.
 
-Mods are Claude Code plugins whose JavaScript or TypeScript hooks run inside a session. They need Claude Code 2.1.287 or later and are on by default. Each entry records the hooks and API calls reported by `claude plugin validate`. Access levels describe the widest reach of those calls and are not safety ratings. An unavailable or incomplete footprint has unknown access, not L0; recorded calls may show only part of its access. Mods per level: L0 Draws & remembers: 716, L1 Reads: 2426, L2 Writes or runs: 5111, L3 Uses the network: 1108, Unknown access: 80.
+Mods are Claude Code plugins whose JavaScript or TypeScript hooks run inside a session. They need Claude Code 2.1.287 or later and are on by default. Each entry records the hooks and API calls reported by `claude plugin validate`. Access levels describe the widest reach of those calls and are not safety ratings. An unavailable or incomplete footprint has unknown access, not L0; recorded calls may show only part of its access. Mods per level: L0 Draws & remembers: 721, L1 Reads: 2451, L2 Writes or runs: 5192, L3 Uses the network: 1127, Unknown access: 70.
 
 ## Catalogue
 
@@ -14,8 +14,8 @@ Mods are Claude Code plugins whose JavaScript or TypeScript hooks run inside a s
 
 ## Topics
 
-- [Prompt cache mods for Claude Code](https://mods.aidojo.si/topics/prompt-cache/): 415 mods that show the cache timer, keep it warm or warn before a cold send.
-- [Context and usage meters for Claude Code](https://mods.aidojo.si/topics/usage-meters/): 1357 mods that show context fill, token use, plan limits or estimated cost, or warn before a limit.
+- [Prompt cache mods for Claude Code](https://mods.aidojo.si/topics/prompt-cache/): 420 mods that show the cache timer, keep it warm or warn before a cold send.
+- [Context and usage meters for Claude Code](https://mods.aidojo.si/topics/usage-meters/): 1378 mods that show context fill, token use, plan limits or estimated cost, or warn before a limit.
 
 ## Ask Claude to find a mod
 
@@ -25,6 +25,7 @@ Install mod-finder in a Claude Code terminal session with `/plugin install mod-f
 
 ## Most starred mods
 
+- [claude-mem](https://github.com/thedotmack/claude-mem/tree/main/plugin): Persistent memory for AI coding agents: the next session starts where the last one left off. Works with Claude Code, Codex, Cursor, OpenCode and more.
 - [ruview-live](https://github.com/ruvnet/RuView/tree/main/harness/ruview/mod): RuView live sensing in Claude Code: /ruview opens a pane beside the transcript with three views: an overview of your CSI nodes (ESP32, Realtek) and 60 GHz rada…
 - [ruflo-adr](https://github.com/ruvnet/ruflo/tree/main/plugins/ruflo-adr): ADR lifecycle management: create, index, reconcile, supersede, check compliance, and link Architecture Decision Records to code via AgentDB hierarchical store…
 - [ruflo-agent](https://github.com/ruvnet/ruflo/tree/main/plugins/ruflo-agent): Local WASM and managed cloud runtimes with bounded dynamic workflows, live capability discovery and session-local mod policy.
@@ -49,7 +50,6 @@ Install mod-finder in a Claude Code terminal session with `/plugin install mod-f
 - [ruflo-intelligence](https://github.com/ruvnet/ruflo/tree/main/plugins/ruflo-intelligence): User-facing surface for Ruflo's self-learning system: 6 neural_* + 10 hooks_intelligence_* + 6 routing/meta hooks + 3 hooks_model-* + 4 SONA/MicroLoRA tools (2…
 - [ruflo-iot-cognitum](https://github.com/ruvnet/ruflo/tree/main/plugins/ruflo-iot-cognitum): IoT device lifecycle, telemetry anomaly detection, fleet management, and witness chain verification for Cognitum Seed hardware
 - [ruflo-jujutsu](https://github.com/ruvnet/ruflo/tree/main/plugins/ruflo-jujutsu): Advanced git workflows with diff analysis, risk scoring, change classification (feature/bugfix/refactor/...), and reviewer recommendations: wraps 6 analyze_* M…
-- [ruflo-knowledge-graph](https://github.com/ruvnet/ruflo/tree/main/plugins/ruflo-knowledge-graph): Knowledge graph construction: entity extraction, relation mapping, and pathfinder graph traversal. As a mod (ADR-445): keeps secrets out of the graph, confirms…
 
 ## Official documentation
 

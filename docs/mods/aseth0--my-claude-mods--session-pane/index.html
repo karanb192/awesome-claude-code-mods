@@ -15,9 +15,9 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/aseth0/my-claude-mods">aseth0/my-claude-mods</a></p>
 <p class="lede">A side pane with the machine the session runs on, its background tasks and a log of tool calls</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">session-pane reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 11</li><li>Access from classified calls: L2, writes or runs: runs processes, reads machine details, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">session-pane reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 13</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, reads machine details, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, reads machine details, reads mod state, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, drives Claude, reads machine details, reads mod state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/aseth0/my-claude-mods/tree/main/session-pane">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#aseth0--my-claude-mods--session-pane">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
@@ -25,12 +25,12 @@
 
     <dt>Observed events</dt><dd>every tool call, every prompt</dd>
     <dt>Hooks</dt><dd><code>session.start, command.run {command=session-pane}, tool.call, prompt.submit, ui.render {component=Pane, requestId=session-pane}</code></dd>
-    <dt>API calls</dt><dd><code>$.agent.list, $.clock.every, $.command.register, $.process.run, $.session.machine, $.state.get, $.state.set, $.ui.invalidate, $.ui.open, $.ui.resolve, $.ui.status</code></dd>
+    <dt>API calls</dt><dd><code>$.agent.list, $.clock.every, $.command.register, $.process.run, $.session.machine, $.state.get, $.state.set, $.tool.call, $.ui.invalidate, $.ui.open, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/aseth0/my-claude-mods/tree/3b2772cf325d91e9b2db0283eb7b888de01d0a56"><code>3b2772cf325d</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/aseth0/my-claude-mods/tree/adb2a10fe47d41a6fadc99df42a0dfd32c546570"><code>adb2a10fe47d</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 <section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">More from aseth0/my-claude-mods</h2><ul><li><a href="/mods/aseth0--my-claude-mods--markdown-plus/">markdown-plus</a><span>Claude's replies with bold text in a warm palette and foldable headings styled by level</span></li></ul></section>
