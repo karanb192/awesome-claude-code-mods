@@ -353,5 +353,43 @@
     ],
     "reason": "The clipboard photo helper passes the flagged script to $.process.run when the user selects Paste from clipboard. The script strips carriage returns from clipboard file lists. The Pane render handler builds its own components, and the scroll handler delegates with the original event.",
     "source": "https://github.com/radioheavy/meanwhile/blob/28373d816bd6dc4082db9f2d79773ae200a98d25/hooks/register.tsx#L672-L685"
+  },
+  {
+    "id": "sofumel/reinwatch:.",
+    "sourceCommit": "a9e493d8e0ac21391ee87b9958252ab42a4da2c2",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/fingerprint.ts",
+            "line": 32
+          }
+        ]
+      }
+    ],
+    "reason": "The NUL separates the tool name from serialized input inside fingerprint(). FNV-1a converts that input to eight hex digits. The tracker compares the hash to count repeated calls, and the tool hook forwards the original event.",
+    "source": "https://github.com/sofumel/reinwatch/blob/a9e493d8e0ac21391ee87b9958252ab42a4da2c2/hooks/fingerprint.ts#L20-L33"
+  },
+  {
+    "id": "sofumel/reinwatch:.",
+    "sourceCommit": "a9e493d8e0ac21391ee87b9958252ab42a4da2c2",
+    "claudeVersion": "2.1.334",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/fingerprint.ts",
+            "line": 32
+          }
+        ]
+      }
+    ],
+    "reason": "The NUL separates the tool name from serialized input inside fingerprint(). FNV-1a converts that input to eight hex digits. The tracker compares the hash to count repeated calls, and the tool hook forwards the original event.",
+    "source": "https://github.com/sofumel/reinwatch/blob/a9e493d8e0ac21391ee87b9958252ab42a4da2c2/hooks/fingerprint.ts#L20-L33"
   }
 ]
