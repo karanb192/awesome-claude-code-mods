@@ -665,6 +665,18 @@ test('idle-arcade keeps all seven marketplace mods and unrelated private-looking
   }
 })
 
+test('Autopilot keeps its two moved experiment plugins out of the catalogue', () => {
+  const repo = 'cookys/autopilot'
+  for (const path of ['evidence/2026-10-03-mods-spikes/artifacts/S4', 'evidence/2026-10-06-tui-band/spike-plugin']) {
+    assert.equal(kindOf(repo, path, {}), 'fixture')
+    assert.equal(kindOf(repo, 'docs/plans/' + path, {}), 'fixture')
+    assert.equal(kindOf(repo, path + '-product', {}), 'mod')
+    assert.equal(kindOf('another/autopilot', path, {}), 'mod')
+  }
+  assert.equal(kindOf(repo, '.', {}), 'mod')
+  assert.equal(kindOf(repo, 'evidence/other-plugin', {}), 'mod')
+})
+
 test('development probes stay out while their products and unrelated paths count', () => {
   const probes = [
     ['capibara-html/GuildFlow', 'poc/plugin'],
