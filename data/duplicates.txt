@@ -219,3 +219,4 @@ takosasi-dev/claude-code-dev-rpg:mods/turn-gacha takosasi-dev/claude-code-mods:m
 mrkhachaturov/ccode-personal-plugins:plugins/claude-security anthropics/claude-plugins-official:plugins/claude-security
 mrkhachaturov/ccode-personal-plugins:plugins/code-modernization anthropics/claude-plugins-official:plugins/code-modernization
 mrkhachaturov/ccode-personal-plugins:plugins/theme-examples anthropics/claude-plugins-official:plugins/theme-examples
+localixai/tokendoctor:. localixai/plugins:plugins/tokendoctor
