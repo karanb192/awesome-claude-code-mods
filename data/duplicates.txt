@@ -67,6 +67,9 @@ dvakatsiienko/frame:home/.claude/plugin-x/mods/guard dvakatsiienko/frame:home/.c
 dvakatsiienko/frame:home/.claude/plugin-x/mods/redact dvakatsiienko/frame:home/.claude/plugin-x/mods/x-mod-redact
 dvakatsiienko/frame:home/.claude/plugin-x/mods/stash dvakatsiienko/frame:home/.claude/plugin-x/mods/x-mod-stash
 natsume-777/claude-mods:plugins/token-ledger natsume-777/claude-mods:plugins/usage-ledger
+jurczykpawel/claude-code-mods:collision-guard nateherkai/claude-code-mods:collision-guard
+jurczykpawel/claude-code-mods:recording-mode nateherkai/claude-code-mods:recording-mode
+meatball-cat/my-mods:recording-mode nateherkai/claude-code-mods:recording-mode
 inematds/claude-mods-starter-kit:plugins/auto-handoff promptadvisers/claude-mods-starter-kit:plugins/auto-handoff
 inematds/claude-mods-starter-kit:plugins/changes-receipt promptadvisers/claude-mods-starter-kit:plugins/changes-receipt
 inematds/claude-mods-starter-kit:plugins/context-meter promptadvisers/claude-mods-starter-kit:plugins/context-meter
