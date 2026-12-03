@@ -185,6 +185,12 @@ DiogoHSM/claude-mods:agentes-pixel DiogoHSM/claude-mods:pixel-agents
 DiogoHSM/claude-mods:polimento-visual DiogoHSM/claude-mods:visual-polish
 aidan-nunn-sys/claude-config:mods/review-watch hamzafer/claude-code-mods:mods/review-watch
 aidan-nunn-sys/claude-config:mods/secret-box ray-amjad/claude-code-mods:plugins/secret-box
+thorstenalpers/claude-code-mods:mods/blast-radius hamzafer/claude-code-mods:mods/blast-radius
+thorstenalpers/claude-code-mods:mods/replay-theater hamzafer/claude-code-mods:mods/replay-theater
+thorstenalpers/claude-code-mods:mods/snake hamzafer/claude-code-mods:mods/snake
+miguelrisero/better-shunt:plugins/shunt pleaseai/shunt:plugins/shunt
+m2ai-portfolio/claude-mods:flight-recorder promptadvisers/claude-mods-starter-kit:plugins/flight-recorder
+mtmtian/cc-mods:mods/md-prompt/plugins/md-prompt nogu66/md-prompt:plugins/md-prompt
 samuelbirocchi/ai-tools:plugins/pr-tracker samuelbirocchi/ai-tools:archive/pr-tracker
 marulimo/ask-codex:. marulimo/claude-code-mods:mods/ask-codex
 Leechael/claude-code-mod-agent-skills:. Leechael/claude-code-mod-agent-skills:plugins/agents-skills
