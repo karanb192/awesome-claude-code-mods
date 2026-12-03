@@ -969235,7 +969235,7 @@
       "author": "Prompt Advisers",
       "homepage": "https://github.com/m2ai-portfolio/claude-mods",
       "url": "https://github.com/m2ai-portfolio/claude-mods/tree/main/flight-recorder",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./flight-recorder.mjs"
@@ -969338,7 +969338,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "promptadvisers/claude-mods-starter-kit:plugins/flight-recorder"
     },
     {
       "id": "m2ai-portfolio/claude-mods:jev-tool-gate",
@@ -983544,7 +983545,7 @@
       "author": "Nate Herk",
       "homepage": "https://github.com/meatball-cat/my-mods",
       "url": "https://github.com/meatball-cat/my-mods/tree/main/recording-mode",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.mjs"
@@ -983660,7 +983661,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "nateherkai/claude-code-mods:recording-mode"
     },
     {
       "id": "meatball-cat/my-mods:savvy-progress",
@@ -990250,7 +990252,7 @@
       "author": "Minsu Lee",
       "homepage": "https://github.com/pleaseai/shunt",
       "url": "https://github.com/miguelrisero/better-shunt/tree/main/plugins/shunt",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -990344,7 +990346,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.326",
         "errors": []
-      }
+      },
+      "duplicateOf": "pleaseai/shunt:plugins/shunt"
     },
     {
       "id": "mihazip/adhd:plugins/aside",
@@ -1002480,7 +1002483,7 @@
       "author": "Anthropic",
       "homepage": "https://github.com/mrkhachaturov/ccode-personal-plugins",
       "url": "https://github.com/mrkhachaturov/ccode-personal-plugins/tree/main/plugins/claude-security",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./live/register.js"
@@ -1002624,7 +1002627,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "anthropics/claude-plugins-official:plugins/claude-security"
     },
     {
       "id": "mrkhachaturov/ccode-personal-plugins:plugins/code-modernization",
@@ -1002637,7 +1002641,7 @@
       "author": "Anthropic",
       "homepage": "https://github.com/mrkhachaturov/ccode-personal-plugins",
       "url": "https://github.com/mrkhachaturov/ccode-personal-plugins/tree/main/plugins/code-modernization",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -1002798,7 +1002802,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "anthropics/claude-plugins-official:plugins/code-modernization"
     },
     {
       "id": "mrkhachaturov/ccode-personal-plugins:plugins/theme-examples",
@@ -1002811,7 +1002816,7 @@
       "author": "Anthropic",
       "homepage": "https://github.com/mrkhachaturov/ccode-personal-plugins",
       "url": "https://github.com/mrkhachaturov/ccode-personal-plugins/tree/main/plugins/theme-examples",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -1002937,7 +1002942,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "anthropics/claude-plugins-official:plugins/theme-examples"
     },
     {
       "id": "mrkshw/cold-cache:.",
@@ -1005358,7 +1005364,7 @@
       "author": "nogu66",
       "homepage": "https://github.com/nogu66/md-prompt",
       "url": "https://github.com/mtmtian/cc-mods/tree/main/mods/md-prompt/plugins/md-prompt",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -1005431,7 +1005437,8 @@
       "license": null,
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "nogu66/md-prompt:plugins/md-prompt"
     },
     {
       "id": "mtmtian/cc-mods:mods/plan-progress/plugins/plan-progress",
@@ -1170978,7 +1170985,7 @@
       "author": "Hamza Zafar",
       "homepage": "https://github.com/thorstenalpers/claude-code-mods",
       "url": "https://github.com/thorstenalpers/claude-code-mods/tree/main/mods/blast-radius",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -1171059,7 +1171066,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "hamzafer/claude-code-mods:mods/blast-radius"
     },
     {
       "id": "thorstenalpers/claude-code-mods:mods/browser-lanes",
@@ -1172285,7 +1172293,7 @@
       "author": "Hamza Zafar",
       "homepage": "https://github.com/thorstenalpers/claude-code-mods",
       "url": "https://github.com/thorstenalpers/claude-code-mods/tree/main/mods/replay-theater",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -1172383,7 +1172391,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "hamzafer/claude-code-mods:mods/replay-theater"
     },
     {
       "id": "thorstenalpers/claude-code-mods:mods/review-watch",
@@ -1172695,7 +1172704,7 @@
       "author": "Hamza Zafar",
       "homepage": "https://github.com/thorstenalpers/claude-code-mods",
       "url": "https://github.com/thorstenalpers/claude-code-mods/tree/main/mods/snake",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -1172790,7 +1172799,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "hamzafer/claude-code-mods:mods/snake"
     },
     {
       "id": "thorstenalpers/claude-code-mods:mods/switchboard",
