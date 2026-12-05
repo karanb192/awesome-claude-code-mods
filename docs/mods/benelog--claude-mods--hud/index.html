@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/benelog/claude-mods">benelog/claude-mods</a></p>
 <p class="lede">A colored line above the prompt with plan, organization, model, effort, context usage, prompt-cache state and rate-limit quota</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">hud reaches L1 (reads) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 9</li><li>Access from classified calls: L1, reads: reads files, reads env vars, reads settings, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">hud reaches L1 (reads) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 9</li><li>Access from classified calls: L1, reads: reads files, reads env vars, reads settings, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install hud --marketplace benelog/claude-mods</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L1 Reads</span><span class="track" aria-label="Reach level 1: Reads"><i class="on l1"></i><i class="on l1"></i><i class=""></i><i class=""></i></span><span class="labels">reads files, reads env vars, reads settings, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -24,15 +24,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>Only what it hooks</dd>
-    <dt>Hooks</dt><dd><code>session.start, turn.step, ui.render {component=AbovePrompt}, session.measure</code></dd>
+    <dt>Observed events</dt><dd>classic hooks</dd>
+    <dt>Hooks</dt><dd><code>session.start, session.load, classic.SessionStart, classic.PostModelSwitch, turn.step, ui.render {component=AbovePrompt}, session.measure</code></dd>
     <dt>API calls</dt><dd><code>$.clock.after, $.clock.now, $.env.get, $.fs.read, $.session.model, $.session.usage, $.settings.read, $.ui.invalidate, $.ui.resolve</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/benelog/claude-mods/tree/65e13cbce4c94e6c9d36338899cfaf0a9f9508e8"><code>65e13cbce4c9</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/benelog/claude-mods/blob/65e13cbce4c94e6c9d36338899cfaf0a9f9508e8/.claude-plugin/marketplace.json">benelog</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/benelog/claude-mods/tree/ac1af42a698f8f109b32aaa73f742555ca8e0aa6"><code>ac1af42a698f</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/benelog/claude-mods/blob/ac1af42a698f8f109b32aaa73f742555ca8e0aa6/.claude-plugin/marketplace.json">benelog</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/benelog--claude-mods--hud-reach.svg" alt="Reach badge for hud"> <img src="/badges/benelog--claude-mods--hud-validates.svg" alt="Validation badge for hud"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/benelog--claude-mods--hud-reach.svg)](https://mods.aidojo.si/mods/benelog--claude-mods--hud/)
