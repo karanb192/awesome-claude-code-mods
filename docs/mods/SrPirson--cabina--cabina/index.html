@@ -25,14 +25,14 @@
 <dl>
 
     <dt>Observed events</dt><dd>every prompt, the system prompt, every tool call, compaction, classic hooks</dd>
-    <dt>Hooks</dt><dd><code>session.start, command.run {command=cabina}, session.measure, prompt.submit, prompt.context, turn.start, turn.step, tool.call, turn.complete, session.compact, classic.PostCompact, session.end, classic.*, session.append, ui.scroll {component=Pane, requestId=cabina}, ui.render {component=Pane, requestId=cabina}</code></dd>
+    <dt>Hooks</dt><dd><code>session.start, command.run {command=cabina}, session.measure, prompt.submit, prompt.context, turn.start, turn.step, tool.call, turn.complete, session.compact, classic.PostCompact, session.end, classic.*, session.append, ui.scroll {component=Pane, requestId=cabina}, ui.render {component=Pane|AbovePrompt}</code></dd>
     <dt>API calls</dt><dd><code>$.agent.list, $.clock.after, $.clock.every, $.clock.now, $.command.register, $.command.run, $.config.list, $.config.set, $.env.get, $.fs.read, $.http.fetch, $.model.complete, $.process.run, $.session.cwd, $.session.identity, $.session.model, $.session.surfaces, $.session.turns, $.session.usage, $.settings.read, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.close, $.ui.notify, $.ui.open, $.ui.panes, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
     <dt>Surface modules</dt><dd><code>hooks/elapsed.tsx</code></dd>
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/SrPirson/cabina/tree/074b833459b060466d2bff42f2b650a13dee6fcc"><code>074b833459b0</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/SrPirson/cabina/blob/074b833459b060466d2bff42f2b650a13dee6fcc/.claude-plugin/marketplace.json">cabina</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/SrPirson/cabina/tree/2dea4405ebc049fa744f6627c391a9697494e250"><code>2dea4405ebc0</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/SrPirson/cabina/blob/2dea4405ebc049fa744f6627c391a9697494e250/.claude-plugin/marketplace.json">cabina</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/SrPirson--cabina--cabina-reach.svg" alt="Reach badge for cabina"> <img src="/badges/SrPirson--cabina--cabina-validates.svg" alt="Validation badge for cabina"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/SrPirson--cabina--cabina-reach.svg)](https://mods.aidojo.si/mods/SrPirson--cabina--cabina/)
