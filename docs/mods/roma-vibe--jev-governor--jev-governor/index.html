@@ -15,22 +15,22 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/roma-vibe/jev-governor">roma-vibe/jev-governor</a></p>
 <p class="lede">Jev-guided model, effort and subagent routing for Claude Code (Opus 5.5 / Sonnet 5.5), auto-created specialist subagents and Jev-pruned compaction.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">jev-governor reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 14</li><li>API methods referenced: 32</li><li>Access from classified calls: L3, network: network, runs processes, writes files, sets env vars, drives Claude, writes the clipboard, reads files, reads env vars, reads the transcript, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">jev-governor reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 18</li><li>API methods referenced: 36</li><li>Access from classified calls: L3, network: network, MCP servers, runs processes, writes files, sets env vars, drives Claude, writes the clipboard, reads files, reads env vars, reads the transcript, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
-<div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">network, runs processes, writes files, sets env vars, drives Claude, writes the clipboard, reads files, reads env vars, reads the transcript, persists state, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">network, MCP servers, runs processes, writes files, sets env vars, drives Claude, writes the clipboard, reads files, reads env vars, reads the transcript, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/roma-vibe/jev-governor">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#roma-vibe--jev-governor--jev-governor">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every tool call, subagent spawns, every prompt, compaction</dd>
-    <dt>Hooks</dt><dd><code>session.start, session.end, command.run {command=jevg}, turn.start, turn.step, tool.describe, tool.call, agent.offer, agent.spawn, turn.complete, session.append {door=tool-result}, prompt.submit, tool.check, session.compact</code></dd>
-    <dt>API calls</dt><dd><code>$.agent.register, $.clock.after, $.clock.every, $.clock.sleep, $.command.register, $.command.run, $.env.get, $.env.set, $.fs.exists, $.fs.list, $.fs.read, $.fs.stat, $.fs.write, $.http.fetch, $.model.complete, $.model.fork, $.process.run, $.prompt.submit, $.session.compact, $.session.cwd, $.session.id, $.session.messages, $.session.model, $.session.root, $.session.turns, $.session.usage, $.store.get, $.store.set, $.ui.copy, $.ui.log, $.ui.status, $.ui.toast</code></dd>
+    <dt>Observed events</dt><dd>the system prompt, every tool call, subagent spawns, every prompt, compaction</dd>
+    <dt>Hooks</dt><dd><code>session.start, session.end, command.run {command=jevg}, turn.start, turn.step, tool.describe, mcp.connect, tool.list, prompt.section {name=?}, prompt.attachment {type=?}, tool.call, agent.offer, agent.spawn, turn.complete, session.append {door=tool-result}, prompt.submit, tool.check, session.compact</code></dd>
+    <dt>API calls</dt><dd><code>$.agent.list, $.agent.register, $.clock.after, $.clock.every, $.clock.sleep, $.command.register, $.command.run, $.env.get, $.env.set, $.fs.exists, $.fs.list, $.fs.read, $.fs.stat, $.fs.write, $.http.fetch, $.mcp.connect, $.model.complete, $.model.fork, $.process.run, $.prompt.submit, $.session.compact, $.session.cwd, $.session.id, $.session.messages, $.session.model, $.session.root, $.session.turns, $.session.usage, $.store.get, $.store.set, $.tool.register, $.ui.copy, $.ui.invalidate, $.ui.log, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/roma-vibe/jev-governor/tree/e74b3e199bef11dce85f03cc48b66052f838aeca"><code>e74b3e199bef</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/roma-vibe/jev-governor/tree/494e2f44230e59c3cf7df48647977b6884d2cdb8"><code>494e2f44230e</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
