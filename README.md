@@ -46,6 +46,7 @@ Seven picks for everyday tasks. Check each mod's platform requirements and acces
 - [filetree](https://github.com/data-goblin/claude-code-filetree) - Shows a file tree with Git status and highlights files as Claude reads or edits them. Selecting a file passes its path to Claude; the terminal sidebar needs fullscreen and at least 110 columns. [Demo](https://github.com/data-goblin/claude-code-filetree/blob/main/media/filetree-shimmer.gif).
 - [prompt-rail](https://github.com/oikon48/prompt-rail) - Adds a strip of past prompts to hover over and reread, with click-to-jump navigation in the terminal. [Demo](https://github.com/oikon48/prompt-rail/blob/main/docs/demo.gif).
 - [lot-map](https://github.com/alexeyw/lot-map) - Draws a live map beside the chat where each tool call, model request and hook sends a pulse to one of ten stations, with a ring that fills as the context window does. The drawn map needs the desktop app or VS Code; a terminal shows the same activity as text. [Demo](https://github.com/alexeyw/lot-map/blob/main/docs/demo.gif).
+- [OLEG x402 Tools](https://x402.fored.id/) - 90+ pay-per-call DevSecOps, DNS/TLS, webhook security, JSON Schema, GitHub supply-chain & technical SEO audit endpoints over Base USDC HTTP 402 and Streamable HTTP MCP (`https://x402.fored.id/mcp`), plus a free 10s web security scan at [fored.id/audit](https://fored.id/audit).
 
 Flightdeck's README also links to this catalogue.
 
