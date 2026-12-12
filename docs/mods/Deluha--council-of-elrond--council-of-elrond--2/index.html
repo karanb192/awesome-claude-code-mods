@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/Deluha/council-of-elrond">Deluha/council-of-elrond</a></p>
 <p class="lede">A council that second-guesses risky tool calls before they run: Gandalf, Aragorn, Legolas and Gimli review, Gollum guards secrets, and what they cannot settle comes to you as a loot roll.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">council-of-elrond reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 7</li><li>Access from classified calls: L2, writes or runs: drives Claude, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">council-of-elrond reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 8</li><li>Access from classified calls: L2, writes or runs: drives Claude, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install council-of-elrond --marketplace Deluha/council-of-elrond</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">drives Claude, reads mod state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -25,13 +25,13 @@
 
     <dt>Observed events</dt><dd>every prompt, every tool call</dd>
     <dt>Hooks</dt><dd><code>session.start, prompt.submit, command.run {command=council}, tool.call</code></dd>
-    <dt>API calls</dt><dd><code>$.command.register, $.model.complete, $.state.get, $.state.set, $.ui.ask, $.ui.status, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.command.register, $.model.complete, $.model.fork, $.state.get, $.state.set, $.ui.ask, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/Deluha/council-of-elrond/tree/1408317c9629dbe0561d184d3bb7d9ffb34b89fe"><code>1408317c9629</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/Deluha/council-of-elrond/blob/1408317c9629dbe0561d184d3bb7d9ffb34b89fe/.claude-plugin/marketplace.json">council-of-elrond</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/Deluha/council-of-elrond/tree/08be7980de9b36c7df83cebfed9eb7123ac97a56"><code>08be7980de9b</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/Deluha/council-of-elrond/blob/08be7980de9b36c7df83cebfed9eb7123ac97a56/.claude-plugin/marketplace.json">council-of-elrond</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/Deluha--council-of-elrond--council-of-elrond-reach.svg" alt="Reach badge for council-of-elrond"> <img src="/badges/Deluha--council-of-elrond--council-of-elrond-validates.svg" alt="Validation badge for council-of-elrond"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/Deluha--council-of-elrond--council-of-elrond-reach.svg)](https://mods.aidojo.si/mods/Deluha--council-of-elrond--council-of-elrond--2/)
