@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4990,
+  "repos": 4992,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1246488,6 +1246488,303 @@
       "stars": 0,
       "pushedAt": "2026-12-06T11:12:28Z",
       "createdAt": "2026-12-01T22:40:59Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "gregts/reskin-for-claude:reskin-light",
+      "repo": "gregts/reskin-for-claude",
+      "path": "reskin-light",
+      "sourceCommit": "fb529f603e2866c08b54505c74aa8d4edd3ff170",
+      "sourceTree": "6fea92f83e0fe730f005ebfe077bbed29994d8a8",
+      "name": "reskin-light",
+      "description": "Reskin light: 17 colour skins, or your own colours, for the Claude desktop app's Code tab through Claude's official mod colours. No Developer menu, survives restarts, follows Light and Dark.",
+      "author": "Reskin for Claude contributors",
+      "homepage": "https://github.com/gregts/reskin-for-claude",
+      "url": "https://github.com/gregts/reskin-for-claude/tree/main/reskin-light",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skin"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.command.list",
+        "$.command.register",
+        "$.settings.read",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.theme.clear",
+        "$.theme.set",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "reskin-for-claude",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads settings",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 2,
+      "pushedAt": "2026-12-07T22:40:41Z",
+      "createdAt": "2026-10-22T19:54:01Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "gregts/reskin-for-claude:skin",
+      "repo": "gregts/reskin-for-claude",
+      "path": "skin",
+      "sourceCommit": "fb529f603e2866c08b54505c74aa8d4edd3ff170",
+      "sourceTree": "23f18966f188e8104c8e61adb9b5a66d9d285836",
+      "name": "skin",
+      "description": "/skin <name> recolours the whole Claude desktop app with one of 17 skins (each with a light and a dark half); short names work too (/skin dra, /skin nor). The first skin needs one tick of Developer > Enable Main Process Debugger; later switches need none until Claude quits. /skin off, /skin remove, /skin status, /skin check (is the skin still working), /skin type on|off (optional project headers coloured by activity), /skin font <name>|off|list (optional body fonts, in copies that have them). One line can set several parts: /skin dracula font plex type on. /skin fonts opens a card above the message box to choose the font, size and weight of each part (chat text, sidebar rows, project headers, everything else). With no skin: /skin type on --tick, /skin font <name> --tick or /skin fonts --tick start the colour helper with one tick and put no skin on. /skin band on shows an appearance band above the message box (Skins, Fonts, Sidebar, Favourites; each opens a row with Apply and a close mark, Skins and Fonts also Reset); /skin band off hides it. Favourites 1, 2, 3 on the band (or /skin fav 1, /skin fav save 1, /skin fav clear 1) keep and bring back a whole combination of skin, fonts and project headers in one press. /skin log shows the troubleshooting log.",
+      "author": "Reskin for Claude contributors",
+      "homepage": "https://github.com/gregts/reskin-for-claude",
+      "url": "https://github.com/gregts/reskin-for-claude/tree/main/skin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "*"
+          }
+        },
+        {
+          "event": "prompt.autocomplete",
+          "matcher": {}
+        },
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skin"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.process.run",
+        "$.process.spawn",
+        "$.settings.read",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "reskin-for-claude",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 2,
+      "pushedAt": "2026-12-07T22:40:41Z",
+      "createdAt": "2026-10-22T19:54:01Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "Arhitect-Nagual-Agent/walkie:plugin/walkie-link",
+      "repo": "Arhitect-Nagual-Agent/walkie",
+      "path": "plugin/walkie-link",
+      "sourceCommit": "521ede748e87df77c1aea5a5b3e7eda6ec641ed9",
+      "sourceTree": "1479f9e4cc4e908dcbce6d58c518d83560da6020",
+      "name": "walkie-link",
+      "description": "The walkie link inside each Claude Code session: takes spoken tasks, stops and slash commands from walkie on this computer, and tells it when a turn starts, ends or waits for your permission.",
+      "author": "Konstantin_Arhitect",
+      "homepage": "https://github.com/Arhitect-Nagual-Agent/walkie",
+      "url": "https://github.com/Arhitect-Nagual-Agent/walkie/tree/main/plugin/walkie-link",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PermissionRequest",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.sleep",
+        "$.command.run",
+        "$.env.get",
+        "$.fs.read",
+        "$.http.fetch",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.id",
+        "$.turn.abort"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "walkie",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "drives Claude",
+          "reads files",
+          "reads env vars"
+        ]
+      },
+      "sees": [
+        "classic hooks"
+      ],
+      "draws": [],
+      "stars": 1,
+      "pushedAt": "2026-12-10T13:35:32Z",
+      "createdAt": "2026-11-28T07:12:41Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
