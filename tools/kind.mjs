@@ -5,7 +5,7 @@
 
 import { readFileSync } from 'node:fs'
 
-const NOT_A_MOD = [/\/tests?\//, /\/fixtures?\//, /\/probes?\//, /\/examples?\//, /\/upstreams?\//, /\/docs?\//, /\/templates?\//, /\/canary\//, /\/bench(?:marks?)?\//, /\/stubs?\//]
+const NOT_A_MOD = [/\/tests?\//i, /\/fixtures?\//i, /\/probes?\//i, /\/examples?\//i, /\/upstreams?\//i, /\/docs?\//i, /\/templates?\//i, /\/canary\//i, /\/bench(?:marks?)?\//i, /\/stubs?\//i]
 // These repositories keep test material outside conventional fixture folders alongside installable mods.
 const REPO_FIXTURES = new Map([
   ['andrey342/foreman', /^spike\/(?:mod|v02)(?:\/|$)/],
