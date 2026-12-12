@@ -6752,6 +6752,7 @@
   "lukecameron--dotfiles--pacman": {"id":"lukecameron/dotfiles:claude-mods/pacman"},
   "lukeismith--lukes-claudecode-mods--repo-quiz": {"id":"lukeismith/lukes-claudecode-mods:repo-quiz"},
   "lumberroom--lumberroom-claude-code--lumberroom-memory": {"id":"lumberroom/lumberroom-claude-code:."},
+  "lunashirley--cli-mate--cli-mate": {"id":"lunashirley/cli-mate:."},
   "lunatictaco--claude-mods--figure-ledger": {"id":"lunatictaco/claude-mods:plugins/figure-ledger"},
   "lunatictaco--claude-mods--project-tree": {"id":"lunatictaco/claude-mods:plugins/project-tree"},
   "lunatictaco--claude-mods--protein-pet": {"id":"lunatictaco/claude-mods:plugins/protein-pet"},
