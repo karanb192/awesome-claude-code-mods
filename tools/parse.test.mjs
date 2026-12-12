@@ -652,6 +652,14 @@ test('kindOf files built-ins, fixtures, mirrors and catalogue copies, and counts
   assert.deepEqual(describeChange(base, after), ['new: cat/templates:mods/x (catalog, not counted)'])
 })
 
+test('kindOf matches fixture folders regardless of case', () => {
+  const manifest = { name: 'blast-radius', description: 'Shows the blast radius of a change.' }
+  assert.equal(kindOf('michalstrnadel/AgentBar', 'Tests/Fixtures/plugin-inventory/plugins/blast-radius', manifest), 'fixture')
+  assert.equal(kindOf('a/b', 'EXAMPLES/clip', { name: 'clip' }), 'fixture')
+  assert.equal(kindOf('michalstrnadel/agentbar-mods', 'plugins/blast-radius', manifest), 'mod')
+  assert.equal(kindOf('a/b', 'plugins/Testing/clip', { name: 'clip' }), 'mod', 'only whole folder names match')
+})
+
 test('the live theme template is a fixture and Theme Builder still counts', () => {
   const repo = 'ReesMehorst/claude-mods'
   assert.equal(kindOf(repo, 'theme-builder/skills/theme-builder/template-live', {}), 'fixture')
