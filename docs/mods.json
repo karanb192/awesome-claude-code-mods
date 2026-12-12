@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4983,
+  "repos": 4990,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1245412,6 +1245412,1082 @@
       "stars": 0,
       "pushedAt": "2026-12-12T11:54:59Z",
       "createdAt": "2026-12-07T21:00:32Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "MrBruceKing/claude-black-hole-theme:.",
+      "repo": "MrBruceKing/claude-black-hole-theme",
+      "path": ".",
+      "sourceCommit": "c8a76342f5a59a33588317d03ff5016bf44ff042",
+      "sourceTree": "521676570862a1b2fe4cdc3eeab90fa1f937d09f",
+      "name": "black-hole-theme",
+      "description": "A living black hole behind the Claude desktop app: it reacts to Claude's work, model and limits, keeps subagents in orbit, fires jets on errors, lets you throw planets and stars at it, goes dormant when the cache goes cold, runs a gold light round the window while Claude works, and has a status line and five ambience scenes.",
+      "author": "Bruce Po Shu King",
+      "homepage": "https://github.com/MrBruceKing/claude-black-hole-theme",
+      "url": "https://github.com/MrBruceKing/claude-black-hole-theme",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "blackhole"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "PromptHint"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ContextMenu"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Backdrop"
+          }
+        }
+      ],
+      "calls": [
+        "$.audio.play",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.process.run",
+        "$.session.info",
+        "$.session.model",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.theme.set",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "black-hole-theme",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads machine details",
+          "reads mod state",
+          "plays audio",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every tool call",
+        "every prompt"
+      ],
+      "draws": [
+        "PromptHint",
+        "ContextMenu",
+        "Backdrop"
+      ],
+      "stars": 6,
+      "pushedAt": "2026-12-07T04:41:30Z",
+      "createdAt": "2026-12-03T10:02:03Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "musfaa/claudewrapped:.",
+      "repo": "musfaa/claudewrapped",
+      "path": ".",
+      "sourceCommit": "8ee510ff89eb682200cb26503976e783f8f69e30",
+      "sourceTree": "296e9a6afeaaeb4d50b8d2df6b76a629c0ad37d5",
+      "name": "claudewrapped",
+      "description": "Your year with Claude Code, wrapped. A Spotify-Wrapped-style story of your tokens, models, projects and habits, built from your local logs.",
+      "author": "musfaa",
+      "homepage": "https://github.com/musfaa/claudewrapped",
+      "url": "https://github.com/musfaa/claudewrapped",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.attach",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "wrapped-popup"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "wrapped"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.process.run",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.copy",
+        "$.ui.log",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "claudewrapped",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes the clipboard",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 4,
+      "pushedAt": "2026-12-10T21:09:31Z",
+      "createdAt": "2026-12-03T10:06:03Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "chapati23/claude-context-breakdown:.",
+      "repo": "chapati23/claude-context-breakdown",
+      "path": ".",
+      "sourceCommit": "c152ec121ed5447cd681d56fb92c93d1e165b5cd",
+      "sourceTree": "ba7afee940e254d203bc500bdda059f099be544d",
+      "name": "context-breakdown",
+      "description": "Shows what fills the context window: a segmented bar above the prompt and a pane that lists each item",
+      "author": "chapati23",
+      "homepage": "https://github.com/chapati23/claude-context-breakdown",
+      "url": "https://github.com/chapati23/claude-context-breakdown",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "ctx"
+          }
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "config.set",
+          "matcher": {
+            "key": "theme"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "component": "AbovePrompt",
+            "plugin": "*"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "component": "Pane",
+            "plugin": "*"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "context-breakdown",
+            "element": "list-down|list-up"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "context-breakdown",
+            "element": "scroll-down|scroll-up|format"
+          }
+        },
+        {
+          "event": "ui.scroll",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "context-breakdown",
+            "origin has {kind": "plugin, name=context-breakdown}"
+          }
+        },
+        {
+          "event": "ui.scroll",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "context-breakdown",
+            "origin has {kind": "person}"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePromptList"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "context-breakdown"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.now",
+        "$.command.register",
+        "$.config.list",
+        "$.fs.read",
+        "$.prompt.fill",
+        "$.session.messages",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.close",
+        "$.ui.copy",
+        "$.ui.focus",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.scroll"
+      ],
+      "surfaceModules": [
+        "hooks/barclient.tsx"
+      ],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "claude-context-breakdown",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "writes the prompt box",
+          "writes the clipboard",
+          "reads files",
+          "reads settings",
+          "reads the transcript",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every tool call",
+        "compaction",
+        "every prompt"
+      ],
+      "draws": [
+        "AbovePrompt",
+        "AbovePromptList",
+        "Pane"
+      ],
+      "stars": 3,
+      "pushedAt": "2026-11-25T14:19:19Z",
+      "createdAt": "2026-11-16T19:58:08Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "chapati23/claude-context-breakdown:.agents/skills/verify-context-breakdown/fixtures/othermod",
+      "repo": "chapati23/claude-context-breakdown",
+      "path": ".agents/skills/verify-context-breakdown/fixtures/othermod",
+      "sourceCommit": "c152ec121ed5447cd681d56fb92c93d1e165b5cd",
+      "sourceTree": "44ed039089ecfd64484e2bed74daed16ec1e47c9",
+      "name": "othermod",
+      "description": "Claude Code mod: a segmented bar and a pane that show what fills the context window",
+      "author": null,
+      "homepage": "https://github.com/chapati23/claude-context-breakdown",
+      "url": "https://github.com/chapati23/claude-context-breakdown/tree/main/.agents/skills/verify-context-breakdown/fixtures/othermod",
+      "kind": "fixture",
+      "hasManifest": false,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "failed",
+        "claudeVersion": "2.1.333",
+        "errors": [
+          "directory: No manifest found in directory. Expected .claude-plugin/marketplace.json or .claude-plugin/plugin.json"
+        ]
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 3,
+      "pushedAt": "2026-11-25T14:19:19Z",
+      "createdAt": "2026-11-16T19:58:08Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "nitesht2/parklist:.",
+      "repo": "nitesht2/parklist",
+      "path": ".",
+      "sourceCommit": "36d979f565bdd3c30eea3375f13df717fa415146",
+      "sourceTree": "3e1e1750fb376be401b8839ff899f35bebeb9159",
+      "name": "parklist",
+      "description": "A to-do sidebar the agent keeps per chat, plus one Inbox shared by every chat: park reminders and later work in one chat, see them in all of them. Fork of claude-todo-sidebar.",
+      "author": "nitesht2",
+      "homepage": "https://github.com/nitesht2/parklist",
+      "url": "https://github.com/nitesht2/parklist",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "parklist"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "todo"
+          }
+        },
+        {
+          "event": "ui.close",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__list"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__get"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__add"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__update"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__inbox_add"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__inbox_list"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__inbox_update"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__parklist__guidance"
+          }
+        },
+        {
+          "event": "classic.Stop",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "todo"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.process.run",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.id",
+        "$.session.messages",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.tool.register",
+        "$.ui.close",
+        "$.ui.copy",
+        "$.ui.focus",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "parklist",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "writes the clipboard",
+          "reads files",
+          "reads env vars",
+          "reads the transcript",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "mcp__parklist__list calls",
+        "mcp__parklist__get calls",
+        "mcp__parklist__add calls",
+        "mcp__parklist__update calls",
+        "mcp__parklist__inbox_add calls",
+        "mcp__parklist__inbox_list calls",
+        "mcp__parklist__inbox_update calls",
+        "mcp__parklist__guidance calls",
+        "classic hooks",
+        "every prompt"
+      ],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-09T19:38:41Z",
+      "createdAt": "2026-12-02T04:35:23Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "Piped-Creations/agent-dimensions:plugin",
+      "repo": "Piped-Creations/agent-dimensions",
+      "path": "plugin",
+      "sourceCommit": "caa3925be1dbf70626ca12ba973fd2740b864ab9",
+      "sourceTree": "683bdc176a78db2caf7d0425994850bb2cfceb99",
+      "name": "agent-dimensions",
+      "description": "A Claude Code mod: watch every session and its agents as characters on an RTS-style map, in 12 dimensions",
+      "author": "Piped Creations",
+      "homepage": "https://agentdimensions.com",
+      "url": "https://github.com/Piped-Creations/agent-dimensions/tree/main/plugin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "classic.SubagentStart",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostToolUse",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostToolUseFailure",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostCompact",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PermissionRequest",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "portal"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.audio.play",
+        "$.clock.after",
+        "$.clock.every",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.http.fetch",
+        "$.process.run",
+        "$.prompt.submit",
+        "$.session.compact",
+        "$.session.id",
+        "$.session.info",
+        "$.session.messages",
+        "$.session.send",
+        "$.session.surfaces",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.ask",
+        "$.ui.blit",
+        "$.ui.cancelNotify",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agent-dimensions",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads machine details",
+          "reads the transcript",
+          "reads mod state",
+          "plays audio",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "classic hooks",
+        "every tool call"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-08T15:11:47Z",
+      "createdAt": "2026-11-27T03:49:17Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "thebosestudios/preproom-claude:.",
+      "repo": "thebosestudios/preproom-claude",
+      "path": ".",
+      "sourceCommit": "cfcc301ace0e9f7ed674ab02d4e0108f56876ba3",
+      "sourceTree": "365924de722039b45ddea50ce3baab6a6ed72cd0",
+      "name": "preproom",
+      "description": "Interview practice in Claude Code from Prep Room: questions in AI-assisted engineering, system design and coding, set up as files in your project. Run the examples on your own machine, practice an assisted round with Claude, and take your answer to preproom.ai for the hidden checks.",
+      "author": "Prep Room",
+      "homepage": "https://preproom.ai",
+      "url": "https://github.com/thebosestudios/preproom-claude",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "prep"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "prep-room"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.mcp.call",
+        "$.prompt.submit",
+        "$.session.append",
+        "$.session.cwd",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "preproom",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "MCP servers",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every prompt",
+        "every tool call"
+      ],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-11-20T06:15:16Z",
+      "createdAt": "2026-11-20T05:42:32Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "useorpheus/orpheus-statusline:.",
+      "repo": "useorpheus/orpheus-statusline",
+      "path": ".",
+      "sourceCommit": "55932d6526cc8c0e87fccc74a7728a84d41fee8d",
+      "sourceTree": "227920d61c1fd85c066e211bd0ca273eb0bb88db",
+      "name": "orpheus-statusline",
+      "description": "Free Claude Code status line and mod: 5-hour and weekly usage and reset times, model and folder. Local only, sends nothing.",
+      "author": "Orpheus",
+      "homepage": "https://useorpheus.com/statusline?utm_source=github&utm_medium=plugin&utm_campaign=orph_devdist_v1",
+      "url": "https://github.com/useorpheus/orpheus-statusline",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "orpheus-usage"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "StatusLine"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.invalidate",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "useorpheus",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "StatusLine"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-06T11:12:28Z",
+      "createdAt": "2026-12-01T22:40:59Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
