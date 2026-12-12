@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4982,
+  "repos": 4983,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1245277,6 +1245277,141 @@
       "stars": 0,
       "pushedAt": "2026-10-17T02:40:48Z",
       "createdAt": "2026-09-21T03:30:37Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "lunashirley/cli-mate:.",
+      "repo": "lunashirley/cli-mate",
+      "path": ".",
+      "sourceCommit": "b61a7c721d4bc87a06fcb6b3d138730d589e76bb",
+      "sourceTree": "9f07f519b7388c3919be941e4561d1cb61c2b985",
+      "name": "cli-mate",
+      "description": "Bring your colleagues with you :)) A pixel-art office beside your chat: a crew of fifteen runs your session, every subagent gets a desk, and a live log says in plain words what is happening and roughly when it will be done.",
+      "author": "Luna Shirley",
+      "homepage": "https://github.com/lunashirley/cli-mate",
+      "url": "https://github.com/lunashirley/cli-mate",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "office"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "tool.judge",
+          "matcher": {}
+        },
+        {
+          "event": "tool.run",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "cli-mate"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.every",
+        "$.clock.now",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.fs.read",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.toast",
+        "$.ui.view"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "luna-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads files",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every tool call"
+      ],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-12T11:54:59Z",
+      "createdAt": "2026-12-07T21:00:32Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
