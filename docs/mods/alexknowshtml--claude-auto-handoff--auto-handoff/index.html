@@ -15,9 +15,9 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/alexknowshtml/claude-auto-handoff">alexknowshtml/claude-auto-handoff</a></p>
 <p class="lede">Hands a Claude Code session off to a fresh one before the context fills: a Haiku-written brief, /clear, and a seed that points the new session at the brief.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">auto-handoff reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 20</li><li>Access from classified calls: L2, writes or runs: runs processes, writes files, drives Claude, reads files, reads env vars, reads the transcript, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">auto-handoff reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 21</li><li>Access from classified calls: L2, writes or runs: runs processes, writes files, drives Claude, reads files, reads env vars, reads machine details, reads the transcript, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, writes files, drives Claude, reads files, reads env vars, reads the transcript, persists state, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, writes files, drives Claude, reads files, reads env vars, reads machine details, reads the transcript, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/alexknowshtml/claude-auto-handoff">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#alexknowshtml--claude-auto-handoff--auto-handoff">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
@@ -25,12 +25,12 @@
 
     <dt>Observed events</dt><dd>every tool call, compaction, every prompt, classic hooks</dd>
     <dt>Hooks</dt><dd><code>turn.complete, tool.call, turn.step, session.compact, ui.render {component=AbovePrompt}, ui.render {component=UserMessage, props.origin has {kind=plugin}}, prompt.submit, classic.SessionStart</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.command.run, $.env.get, $.fs.list, $.fs.read, $.fs.write, $.model.complete, $.process.run, $.prompt.submit, $.session.cwd, $.session.id, $.session.messages, $.session.surfaces, $.session.usage, $.store.get, $.store.set, $.ui.invalidate, $.ui.resolve, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.command.run, $.env.get, $.fs.list, $.fs.read, $.fs.write, $.model.complete, $.process.run, $.prompt.submit, $.session.cwd, $.session.id, $.session.info, $.session.messages, $.session.surfaces, $.session.usage, $.store.get, $.store.set, $.ui.invalidate, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/alexknowshtml/claude-auto-handoff/tree/8d762ce726c962268e2dbe24c1c60f0889a2fcde"><code>8d762ce726c9</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/alexknowshtml/claude-auto-handoff/tree/644494f93184e0c78e5a4a13d779130b20b73ead"><code>644494f93184</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 

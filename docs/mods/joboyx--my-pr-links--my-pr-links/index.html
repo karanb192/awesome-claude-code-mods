@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/joboyx/my-pr-links">joboyx/my-pr-links</a></p>
 <p class="lede">Band above the prompt with the pull requests (GitHub PRs and GitLab merge requests) this session and its subagents created or updated, grouped by ticket key or shared branch, with the next action; click a ref to open it in the browser.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">my-pr-links reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 12</li><li>Access from classified calls: L2, writes or runs: runs processes, reads env vars, reads the transcript, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">my-pr-links reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 13</li><li>Access from classified calls: L2, writes or runs: runs processes, reads env vars, reads the transcript, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install my-pr-links --marketplace joboyx/my-pr-links</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, reads env vars, reads the transcript, reads mod state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -25,13 +25,13 @@
 
     <dt>Observed events</dt><dd>every tool call</dd>
     <dt>Hooks</dt><dd><code>session.start, tool.call, command.run {command=my-pr-links}, ui.render {component=AbovePrompt}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.clock.sleep, $.command.register, $.env.get, $.process.run, $.process.spawn, $.session.messages, $.state.get, $.state.set, $.ui.resolve, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.clock.sleep, $.command.register, $.env.get, $.process.run, $.process.spawn, $.session.cwd, $.session.messages, $.state.get, $.state.set, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/joboyx/my-pr-links/tree/382523df93d0f8f7b59c1d4851d15b6c7a18871b"><code>382523df93d0</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/joboyx/my-pr-links/blob/382523df93d0f8f7b59c1d4851d15b6c7a18871b/.claude-plugin/marketplace.json">my-pr-links</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/joboyx/my-pr-links/tree/0a22445ace856373826211eea823b56fca3480e1"><code>0a22445ace85</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/joboyx/my-pr-links/blob/0a22445ace856373826211eea823b56fca3480e1/.claude-plugin/marketplace.json">my-pr-links</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/joboyx--my-pr-links--my-pr-links-reach.svg" alt="Reach badge for my-pr-links"> <img src="/badges/joboyx--my-pr-links--my-pr-links-validates.svg" alt="Validation badge for my-pr-links"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/joboyx--my-pr-links--my-pr-links-reach.svg)](https://mods.aidojo.si/mods/joboyx--my-pr-links--my-pr-links/)

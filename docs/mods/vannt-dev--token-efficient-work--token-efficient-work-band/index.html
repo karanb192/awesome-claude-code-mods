@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/vannt-dev/token-efficient-work">vannt-dev/token-efficient-work</a></p>
 <p class="lede">Optional band above the prompt: what the task costs, its tokens, and how many file reads repeat.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">token-efficient-work-band reaches L1 (reads) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 8</li><li>Access from classified calls: L1, reads: reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">token-efficient-work-band reaches L1 (reads) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 9</li><li>API methods referenced: 9</li><li>Access from classified calls: L1, reads: reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install token-efficient-work-band --marketplace vannt-dev/token-efficient-work</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L1 Reads</span><span class="track" aria-label="Reach level 1: Reads"><i class="on l1"></i><i class="on l1"></i><i class=""></i><i class=""></i></span><span class="labels">reads mod state, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every prompt, every tool call</dd>
-    <dt>Hooks</dt><dd><code>session.start, command.run {command=tew-band}, prompt.submit, tool.call, session.measure, turn.complete, ui.render {component=AbovePrompt}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.now, $.command.register, $.session.usage, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.resolve</code></dd>
+    <dt>Observed events</dt><dd>every prompt, every tool call, subagent spawns, classic hooks</dd>
+    <dt>Hooks</dt><dd><code>session.start, command.run {command=tew-band}, prompt.submit, tool.call, session.measure, agent.spawn, classic.SubagentStop, turn.complete, ui.render {component=AbovePrompt}</code></dd>
+    <dt>API calls</dt><dd><code>$.agent.list, $.clock.now, $.command.register, $.session.usage, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.resolve</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/vannt-dev/token-efficient-work/tree/f09555dd852bc4e2564bce7da2154499609e3761"><code>f09555dd852b</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/vannt-dev/token-efficient-work/blob/f09555dd852bc4e2564bce7da2154499609e3761/.claude-plugin/marketplace.json">token-efficient-work</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/vannt-dev/token-efficient-work/tree/d8cedacce49e385c5283b1f2f4a72e2d0ed7fc24"><code>d8cedacce49e</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/vannt-dev/token-efficient-work/blob/d8cedacce49e385c5283b1f2f4a72e2d0ed7fc24/.claude-plugin/marketplace.json">token-efficient-work</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/vannt-dev--token-efficient-work--token-efficient-work-band-reach.svg" alt="Reach badge for token-efficient-work-band"> <img src="/badges/vannt-dev--token-efficient-work--token-efficient-work-band-validates.svg" alt="Validation badge for token-efficient-work-band"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/vannt-dev--token-efficient-work--token-efficient-work-band-reach.svg)](https://mods.aidojo.si/mods/vannt-dev--token-efficient-work--token-efficient-work-band/)

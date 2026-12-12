@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/AxGord/claude-workflow">AxGord/claude-workflow</a></p>
 <p class="lede">Structured workflow orchestration for AI agents via finite-state machines.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">workflow reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 20</li><li>Access from classified calls: L3, network: network, runs processes, drives Claude, reads files, reads env vars, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">workflow reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 22</li><li>Access from classified calls: L3, network: network, runs processes, drives Claude, reads files, reads env vars, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">network, runs processes, drives Claude, reads files, reads env vars, reads mod state, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -24,13 +24,13 @@
 <dl>
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
-    <dt>Hooks</dt><dd><code>session.start, ui.close, command.run {command=wf-plan}, command.run {command=wf-map}, command.run {command=wf-window}, command.run {command=wf-reserve}, ui.render {component=AbovePrompt}, ui.render {component=TurnDuration}, ui.render {component=UserMessage}, ui.render {component=ToolUse}, ui.render {component=UserMessage}, ui.render {component=ToolGroup}, ui.render {component=Pane, requestId=workflow-plan}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.env.get, $.fs.list, $.fs.read, $.http.fetch, $.process.hookEnv, $.process.run, $.session.id, $.session.send, $.state.get, $.state.set, $.ui.close, $.ui.log, $.ui.open, $.ui.panes, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
+    <dt>Hooks</dt><dd><code>session.append, session.start, ui.close, command.run {command=wf-plan}, command.run {command=wf-map}, command.run {command=wf-window}, command.run {command=wf-reserve}, ui.render {component=AbovePrompt}, ui.render {component=TurnDuration}, ui.render {component=UserMessage}, ui.render {component=ToolUse}, ui.render {component=UserMessage}, ui.render {component=ToolGroup}, ui.render {component=Pane, requestId=workflow-plan}</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.clock.now, $.command.register, $.env.get, $.fs.list, $.fs.read, $.http.fetch, $.process.hookEnv, $.process.run, $.prompt.submit, $.session.id, $.session.send, $.state.get, $.state.set, $.ui.close, $.ui.log, $.ui.open, $.ui.panes, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/AxGord/claude-workflow/tree/e6987c77b70317d42e301edf71660eab835a255f"><code>e6987c77b703</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/AxGord/claude-workflow/tree/bc3380ddb5a3c5dbecfbf75f33bf118c92157b55"><code>bc3380ddb5a3</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 

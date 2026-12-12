@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/kawaz/claude-rules-personal">kawaz/claude-rules-personal</a></p>
 <p class="lede">kawaz 個人環境のルール層に付随する hook 群 (context 管理の自動化)</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">rules-personal reaches L1 (reads) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 3</li><li>API methods referenced: 2</li><li>Access from classified calls: L1, reads: reads mod state</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">rules-personal reaches L1 (reads) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 2</li><li>Access from classified calls: L1, reads: reads mod state</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install rules-personal --marketplace kawaz/claude-rules-personal</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L1 Reads</span><span class="track" aria-label="Reach level 1: Reads"><i class="on l1"></i><i class="on l1"></i><i class=""></i><i class=""></i></span><span class="labels">reads mod state</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every prompt</dd>
-    <dt>Hooks</dt><dd><code>session.start, session.append {door=response}, prompt.submit</code></dd>
+    <dt>Observed events</dt><dd>every prompt, AskUserQuestion calls</dd>
+    <dt>Hooks</dt><dd><code>session.start, session.append {door=response}, prompt.submit, tool.call {tool=AskUserQuestion}</code></dd>
     <dt>API calls</dt><dd><code>$.state.get, $.state.set</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/kawaz/claude-rules-personal/tree/a167f8ad5ad00447dc224d0680a954658d8d060d"><code>a167f8ad5ad0</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/kawaz/claude-rules-personal/blob/a167f8ad5ad00447dc224d0680a954658d8d060d/.claude-plugin/marketplace.json">rules-personal</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/kawaz/claude-rules-personal/tree/fe96a32bcaf955c92d00e9b634f77368d28f19d4"><code>fe96a32bcaf9</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/kawaz/claude-rules-personal/blob/fe96a32bcaf955c92d00e9b634f77368d28f19d4/.claude-plugin/marketplace.json">rules-personal</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 <section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">More from kawaz/claude-rules-personal</h2><ul><li><a href="/mods/kawaz--claude-rules-personal--observe-mod/">observe-mod</a><span>Logs every function-hook event (on '*') to JSONL for inspection.</span></li></ul></section>
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/kawaz--claude-rules-personal--rules-personal-reach.svg" alt="Reach badge for rules-personal"> <img src="/badges/kawaz--claude-rules-personal--rules-personal-validates.svg" alt="Validation badge for rules-personal"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/kawaz--claude-rules-personal--rules-personal-reach.svg)](https://mods.aidojo.si/mods/kawaz--claude-rules-personal--rules-personal/)
