@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4992,
+  "repos": 4993,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1246785,6 +1246785,1179 @@
       "stars": 1,
       "pushedAt": "2026-12-10T13:35:32Z",
       "createdAt": "2026-11-28T07:12:41Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "hokanosekai/claude-code-mods:mods/account-switch",
+      "repo": "hokanosekai/claude-code-mods",
+      "path": "mods/account-switch",
+      "sourceCommit": "f30f79a500d9b5f12d27880c50fac12dd2d2e8dc",
+      "sourceTree": "cc062bf4261537ab45fb85f53de124f2dc48c0a8",
+      "name": "account-switch",
+      "description": "Switch the logged-in account of a config dir by swapping credentials profile files.",
+      "author": "Hokanosekai",
+      "homepage": "https://github.com/hokanosekai/claude-code-mods",
+      "url": "https://github.com/hokanosekai/claude-code-mods/tree/main/mods/account-switch",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "account"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.remove",
+        "$.fs.rename",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hokanosekai-mods",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "writes files",
+          "reads files",
+          "reads env vars",
+          "draws",
+          "other: $.fs.remove",
+          "other: $.fs.rename"
+        ]
+      },
+      "sees": [],
+      "draws": [],
+      "stars": 0,
+      "pushedAt": "2026-12-15T14:45:19Z",
+      "createdAt": "2026-12-10T10:55:33Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "hokanosekai/claude-code-mods:mods/android-adb",
+      "repo": "hokanosekai/claude-code-mods",
+      "path": "mods/android-adb",
+      "sourceCommit": "f30f79a500d9b5f12d27880c50fac12dd2d2e8dc",
+      "sourceTree": "fc768a94aa81101a5ce9343dca141918b6f3250c",
+      "name": "android-adb",
+      "description": "Inspect and control Android apps through explicit, bounded ADB actions.",
+      "author": "Hokanosekai",
+      "homepage": "https://github.com/hokanosekai/claude-code-mods",
+      "url": "https://github.com/hokanosekai/claude-code-mods/tree/main/mods/android-adb",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Bash"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_list_devices"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_inspect_device"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_inspect_app"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_logcat"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_clear_logcat"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_logcat_follow"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_logcat_wait"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_get_ui_tree"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_install_apk"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_launch_app"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_stop_app"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_deploy"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_capture_screen"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_tap"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_input_text"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_read_app_file"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_tap_element"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_wait_for"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_key"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_swipe"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_pull_app_file"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_list_app_files"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_app_process"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_device_status"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_set_screen"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_set_connectivity"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_wait_device"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_screenrecord"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_screenrecord_start"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_screenrecord_stop"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_scrcpy_record"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_scrcpy_record_start"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_scrcpy_record_stop"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__android-adb__adb_demo_mode"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "adb"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "android-adb"
+          }
+        },
+        {
+          "event": "ui.close",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.process.run",
+        "$.process.spawn",
+        "$.session.cwd",
+        "$.session.repo",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.tool.register",
+        "$.ui.ask",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hokanosekai-mods",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "drives Claude",
+          "reads files",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "Bash calls",
+        "mcp__android-adb__adb_list_devices calls",
+        "mcp__android-adb__adb_inspect_device calls",
+        "mcp__android-adb__adb_inspect_app calls",
+        "mcp__android-adb__adb_logcat calls",
+        "mcp__android-adb__adb_clear_logcat calls",
+        "mcp__android-adb__adb_logcat_follow calls",
+        "mcp__android-adb__adb_logcat_wait calls",
+        "mcp__android-adb__adb_get_ui_tree calls",
+        "mcp__android-adb__adb_install_apk calls",
+        "mcp__android-adb__adb_launch_app calls",
+        "mcp__android-adb__adb_stop_app calls",
+        "mcp__android-adb__adb_deploy calls",
+        "mcp__android-adb__adb_capture_screen calls",
+        "mcp__android-adb__adb_tap calls",
+        "mcp__android-adb__adb_input_text calls",
+        "mcp__android-adb__adb_read_app_file calls",
+        "mcp__android-adb__adb_tap_element calls",
+        "mcp__android-adb__adb_wait_for calls",
+        "mcp__android-adb__adb_key calls",
+        "mcp__android-adb__adb_swipe calls",
+        "mcp__android-adb__adb_pull_app_file calls",
+        "mcp__android-adb__adb_list_app_files calls",
+        "mcp__android-adb__adb_app_process calls",
+        "mcp__android-adb__adb_device_status calls",
+        "mcp__android-adb__adb_set_screen calls",
+        "mcp__android-adb__adb_set_connectivity calls",
+        "mcp__android-adb__adb_wait_device calls",
+        "mcp__android-adb__adb_screenrecord calls",
+        "mcp__android-adb__adb_screenrecord_start calls",
+        "mcp__android-adb__adb_screenrecord_stop calls",
+        "mcp__android-adb__adb_scrcpy_record calls",
+        "mcp__android-adb__adb_scrcpy_record_start calls",
+        "mcp__android-adb__adb_scrcpy_record_stop calls",
+        "mcp__android-adb__adb_demo_mode calls"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-15T14:45:19Z",
+      "createdAt": "2026-12-10T10:55:33Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "hokanosekai/claude-code-mods:mods/bambu",
+      "repo": "hokanosekai/claude-code-mods",
+      "path": "mods/bambu",
+      "sourceCommit": "f30f79a500d9b5f12d27880c50fac12dd2d2e8dc",
+      "sourceTree": "e45b3f02b76b175258927ffdd7c85d5368be8e71",
+      "name": "bambu",
+      "description": "Live status of a Bambu Lab printer on your LAN: job, temperatures, AMS slots, in a side panel, the status line and tools for Claude. It also reads Bambu Studio presets, inspects 3MF files and slices models locally (writes only to the plugin data folder). It can also print, pause, resume, stop, set temperatures and set AMS slots, each one only after your explicit confirmation.",
+      "author": "Hokanosekai",
+      "homepage": "https://github.com/hokanosekai/claude-code-mods",
+      "url": "https://github.com/hokanosekai/claude-code-mods/tree/main/mods/bambu",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "bambu"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_status"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_ams"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_presets"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_preset_detail"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_inspect_3mf"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_analyze"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_slice"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_slice_status"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_print"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_pause"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_resume"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_stop"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_set_temp"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_error_info"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_set_ams_slot"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_status"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_ams"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_presets"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_preset_detail"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_error_info"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_inspect_3mf"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_analyze"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_slice"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_slice_status"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_print"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_pause"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_resume"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_stop"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_set_temp"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__bambu__bambu_set_ams_slot"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.remove",
+        "$.fs.rename",
+        "$.fs.write",
+        "$.process.close",
+        "$.process.end",
+        "$.process.hookEnv",
+        "$.process.open",
+        "$.process.read",
+        "$.process.run",
+        "$.process.send",
+        "$.process.signal",
+        "$.prompt.submit",
+        "$.state.get",
+        "$.state.set",
+        "$.tool.register",
+        "$.ui.ask",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "hooks/rail.tsx"
+      ],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hokanosekai-mods",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads mod state",
+          "persists state",
+          "draws",
+          "other: $.fs.remove",
+          "other: $.fs.rename",
+          "other: $.process.close",
+          "other: $.process.end",
+          "other: $.process.open",
+          "other: $.process.read",
+          "other: $.process.send",
+          "other: $.process.signal"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-15T14:45:19Z",
+      "createdAt": "2026-12-10T10:55:33Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "hokanosekai/claude-code-mods:mods/better-line",
+      "repo": "hokanosekai/claude-code-mods",
+      "path": "mods/better-line",
+      "sourceCommit": "f30f79a500d9b5f12d27880c50fac12dd2d2e8dc",
+      "sourceTree": "62a69956e16a4d5f23047f27bb40fe4527b899cc",
+      "name": "better-line",
+      "description": "One status line above the prompt: repo and branch, model and effort, context, 5-hour and 7-day plan usage, session cost.",
+      "author": "Hokanosekai",
+      "homepage": "https://github.com/hokanosekai/claude-code-mods",
+      "url": "https://github.com/hokanosekai/claude-code-mods/tree/main/mods/better-line",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.session.cwd",
+        "$.session.model",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.log",
+        "$.ui.resolve",
+        "$.vcs.detect",
+        "$.vcs.diff"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hokanosekai-mods",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads files",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-15T14:45:19Z",
+      "createdAt": "2026-12-10T10:55:33Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "hokanosekai/claude-code-mods:mods/crew",
+      "repo": "hokanosekai/claude-code-mods",
+      "path": "mods/crew",
+      "sourceCommit": "f30f79a500d9b5f12d27880c50fac12dd2d2e8dc",
+      "sourceTree": "cdd5f69fc3b6dccec1cd353b38fa3a538e8e3848",
+      "name": "crew",
+      "description": "Launch Claude Code sessions in terminal tabs, keep a shared registry of who holds which scope, and let them reach each other.",
+      "author": "Hokanosekai",
+      "homepage": "https://github.com/hokanosekai/claude-code-mods",
+      "url": "https://github.com/hokanosekai/claude-code-mods/tree/main/mods/crew",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "session.send",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "crew"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__crew__crew_spawn"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__crew__crew_close"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__crew__crew_list"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.process.hookEnv",
+        "$.process.run",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.id",
+        "$.session.machine",
+        "$.session.send",
+        "$.settings.read",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.tool.register",
+        "$.ui.log",
+        "$.ui.status"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hokanosekai-mods",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [],
+      "stars": 0,
+      "pushedAt": "2026-12-15T14:45:19Z",
+      "createdAt": "2026-12-10T10:55:33Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "hokanosekai/claude-code-mods:mods/remind",
+      "repo": "hokanosekai/claude-code-mods",
+      "path": "mods/remind",
+      "sourceCommit": "f30f79a500d9b5f12d27880c50fac12dd2d2e8dc",
+      "sourceTree": "7c51a7c622d441c3e2e5eebe508df5852e42b771",
+      "name": "remind",
+      "description": "Dated reminders Claude keeps in context until done: once a day, per project or global, with lead time, recurrence, a side panel and a status line.",
+      "author": "Hokanosekai",
+      "homepage": "https://github.com/hokanosekai/claude-code-mods",
+      "url": "https://github.com/hokanosekai/claude-code-mods/tree/main/mods/remind",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__remind__remind_add"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__remind__remind_list"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__remind__remind_done"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__remind__remind_snooze"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__remind__remind_update"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "tool": "mcp__remind__remind_delete"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__remind__remind_add"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__remind__remind_list"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__remind__remind_done"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__remind__remind_snooze"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__remind__remind_update"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "mcp__remind__remind_delete"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__remind__remind_done"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__remind__remind_update"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__remind__remind_delete"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "remind"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.session.cwd",
+        "$.state.get",
+        "$.state.set",
+        "$.tool.register",
+        "$.ui.ask",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hokanosekai-mods",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "mcp__remind__remind_done calls",
+        "mcp__remind__remind_update calls",
+        "mcp__remind__remind_delete calls",
+        "every prompt",
+        "compaction"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-15T14:45:19Z",
+      "createdAt": "2026-12-10T10:55:33Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
