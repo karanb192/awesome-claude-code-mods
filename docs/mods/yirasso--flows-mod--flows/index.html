@@ -24,14 +24,14 @@
 <dl>
 
     <dt>Observed events</dt><dd>mcp__flows__next calls, mcp__flows__manage calls, mcp__flows__draft calls, subagent spawns, Agent calls</dd>
-    <dt>Hooks</dt><dd><code>session.start, command.run {command=flows}, ui.render {component=AbovePrompt}, ui.message, ui.render {component=Pane, requestId=flows}, tool.call {tool=mcp__flows__next}, tool.call {tool=mcp__flows__manage}, tool.call {tool=mcp__flows__draft}, agent.spawn, turn.start, turn.complete, tool.call {tool=Agent}, tool.check</code></dd>
+    <dt>Hooks</dt><dd><code>session.start, command.run {command=flows}, ui.message, ui.render {component=Pane, requestId=flows}, tool.call {tool=mcp__flows__next}, tool.call {tool=mcp__flows__manage}, tool.call {tool=mcp__flows__draft}, agent.spawn, turn.start, turn.complete, tool.call {tool=Agent}, tool.check</code></dd>
     <dt>API calls</dt><dd><code>$.agent.list, $.agent.register, $.clock.after, $.clock.every, $.clock.now, $.command.register, $.env.get, $.fs.exists, $.fs.list, $.fs.read, $.fs.write, $.process.run, $.prompt.submit, $.session.cwd, $.session.id, $.session.usage, $.state.get, $.state.set, $.tool.call, $.tool.register, $.ui.close, $.ui.open, $.ui.panes, $.ui.resolve, $.ui.toast</code></dd>
     <dt>Surface modules</dt><dd><code>hooks/picker.tsx</code></dd>
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/yirasso/flows-mod/tree/2ad88968764ff2519b0a5581e145b65355418308"><code>2ad88968764f</code></a></dd>
-    <dt>Marketplace warnings</dt><dd><a href="https://github.com/yirasso/flows-mod/blob/2ad88968764ff2519b0a5581e145b65355418308/.claude-plugin/marketplace.json">flows-mod</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/yirasso/flows-mod/tree/b934e043311d1ad088e239516ced873f50c91579"><code>b934e043311d</code></a></dd>
+    <dt>Marketplace warnings</dt><dd><a href="https://github.com/yirasso/flows-mod/blob/b934e043311d1ad088e239516ced873f50c91579/.claude-plugin/marketplace.json">flows-mod</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/yirasso--flows-mod--flows-reach.svg" alt="Reach badge for flows"> <img src="/badges/yirasso--flows-mod--flows-validates.svg" alt="Validation badge for flows"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/yirasso--flows-mod--flows-reach.svg)](https://mods.aidojo.si/mods/yirasso--flows-mod--flows/)
