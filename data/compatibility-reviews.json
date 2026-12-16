@@ -353,5 +353,289 @@
     ],
     "reason": "The clipboard photo helper passes the flagged script to $.process.run when the user selects Paste from clipboard. The script strips carriage returns from clipboard file lists. The Pane render handler builds its own components, and the scroll handler delegates with the original event.",
     "source": "https://github.com/radioheavy/meanwhile/blob/28373d816bd6dc4082db9f2d79773ae200a98d25/hooks/register.tsx#L672-L685"
+  },
+  {
+    "id": "sofumel/reinwatch:.",
+    "sourceCommit": "80cbade4fd60df8507d708eb96d876d8704dfafa",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/fingerprint.ts",
+            "line": 36
+          },
+          {
+            "file": "hooks/fingerprint.ts",
+            "line": 37
+          }
+        ]
+      }
+    ],
+    "reason": "The NULs separate the tool name, the serialized input and, for a long input, its kept head, tail and length inside fingerprint(). fnv1a() reduces that text to eight hex digits, and only the hash is compared to count repeated calls. The AbovePrompt hook returns its own components or passes the original event to next(e), and the Pane hook builds its own tree.",
+    "source": "https://github.com/sofumel/reinwatch/blob/80cbade4fd60df8507d708eb96d876d8704dfafa/hooks/fingerprint.ts#L21-L38"
+  },
+  {
+    "id": "sofumel/reinwatch:.",
+    "sourceCommit": "80cbade4fd60df8507d708eb96d876d8704dfafa",
+    "claudeVersion": "2.1.348",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/fingerprint.ts",
+            "line": 36
+          },
+          {
+            "file": "hooks/fingerprint.ts",
+            "line": 37
+          }
+        ]
+      }
+    ],
+    "reason": "The NULs separate the tool name, the serialized input and, for a long input, its kept head, tail and length inside fingerprint(). fnv1a() reduces that text to eight hex digits, and only the hash is compared to count repeated calls. The AbovePrompt hook returns its own components or passes the original event to next(e), and the Pane hook builds its own tree.",
+    "source": "https://github.com/sofumel/reinwatch/blob/80cbade4fd60df8507d708eb96d876d8704dfafa/hooks/fingerprint.ts#L21-L38"
+  },
+  {
+    "id": "kiycoh/loopscope:.",
+    "sourceCommit": "de42b01ae68fa84183a2d5d7466e4d97336fb564",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/files.ts",
+            "line": 26
+          },
+          {
+            "file": "hooks/files.ts",
+            "line": 34
+          },
+          {
+            "file": "hooks/files.ts",
+            "line": 67
+          }
+        ]
+      }
+    ],
+    "reason": "Lines 26 and 34 split the NUL-separated output of git diff -z and git status -z, and printable() replaces control characters in each parsed path before it is drawn. Line 67 is a String.raw regular-expression source whose escapes stay pattern escapes. The AgentRow hook passes next() a props.label built from the running call, not from these literals, and no hook rewrites props.text. The AbovePrompt hook returns its own components or the original event, and the StatusLine hook wraps the result of next(e).",
+    "source": "https://github.com/kiycoh/loopscope/blob/de42b01ae68fa84183a2d5d7466e4d97336fb564/hooks/files.ts#L11-L67"
+  },
+  {
+    "id": "kiycoh/loopscope:.",
+    "sourceCommit": "de42b01ae68fa84183a2d5d7466e4d97336fb564",
+    "claudeVersion": "2.1.348",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/files.ts",
+            "line": 26
+          },
+          {
+            "file": "hooks/files.ts",
+            "line": 34
+          },
+          {
+            "file": "hooks/files.ts",
+            "line": 67
+          }
+        ]
+      }
+    ],
+    "reason": "Lines 26 and 34 split the NUL-separated output of git diff -z and git status -z, and printable() replaces control characters in each parsed path before it is drawn. Line 67 is a String.raw regular-expression source whose escapes stay pattern escapes. The AgentRow hook passes next() a props.label built from the running call, not from these literals, and no hook rewrites props.text. The AbovePrompt hook returns its own components or the original event, and the StatusLine hook wraps the result of next(e).",
+    "source": "https://github.com/kiycoh/loopscope/blob/de42b01ae68fa84183a2d5d7466e4d97336fb564/hooks/files.ts#L11-L67"
+  },
+  {
+    "id": "nk-batman21/afar:plugin",
+    "sourceCommit": "e931b3640f69a4f2ffa4d9e2aa3dd915374022a3",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 30
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 44
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 65
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 75
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 125
+          }
+        ]
+      }
+    ],
+    "reason": "The findings are in the built bundle. Line 30 strips carriage returns from command output. Line 44 holds the NUL terminators of the Web Push encryption labels. Line 65 uses NUL as the sentinel for a transcript read that failed. Line 75 joins a Windows batch script with CRLF. Line 125 is the Enter character in the browser key table. The bundle registers two ui.render hooks: the Pane hook returns its own component, and the AbovePrompt hook returns its own row or passes the original event to next(e).",
+    "source": "https://github.com/nk-batman21/afar/blob/e931b3640f69a4f2ffa4d9e2aa3dd915374022a3/plugin/src/ui/band.tsx#L78-L90"
+  },
+  {
+    "id": "nk-batman21/afar:plugin",
+    "sourceCommit": "e931b3640f69a4f2ffa4d9e2aa3dd915374022a3",
+    "claudeVersion": "2.1.348",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 30
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 44
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 65
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 75
+          },
+          {
+            "file": "plugin/hooks/register.js",
+            "line": 125
+          }
+        ]
+      }
+    ],
+    "reason": "The findings are in the built bundle. Line 30 strips carriage returns from command output. Line 44 holds the NUL terminators of the Web Push encryption labels. Line 65 uses NUL as the sentinel for a transcript read that failed. Line 75 joins a Windows batch script with CRLF. Line 125 is the Enter character in the browser key table. The bundle registers two ui.render hooks: the Pane hook returns its own component, and the AbovePrompt hook returns its own row or passes the original event to next(e).",
+    "source": "https://github.com/nk-batman21/afar/blob/e931b3640f69a4f2ffa4d9e2aa3dd915374022a3/plugin/src/ui/band.tsx#L78-L90"
+  },
+  {
+    "id": "michalstrnadel/agentbar-mods:plugins/blast-radius",
+    "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugins/blast-radius/hooks/blast.js",
+            "line": 244
+          }
+        ]
+      }
+    ],
+    "reason": "Line 244 compares each character of a shell command with newline and carriage return inside the command tokenizer. The Ask and ToolUse hooks call next(e) with the original event and place their own chip line beside its result.",
+    "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/blast-radius/hooks/blast.js#L236-L246"
+  },
+  {
+    "id": "michalstrnadel/agentbar-mods:plugins/blast-radius",
+    "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+    "claudeVersion": "2.1.348",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugins/blast-radius/hooks/blast.js",
+            "line": 244
+          }
+        ]
+      }
+    ],
+    "reason": "Line 244 compares each character of a shell command with newline and carriage return inside the command tokenizer. The Ask and ToolUse hooks call next(e) with the original event and place their own chip line beside its result.",
+    "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/blast-radius/hooks/blast.js#L236-L246"
+  },
+  {
+    "id": "michalstrnadel/agentbar-mods:plugins/collision-radar",
+    "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugins/collision-radar/hooks/register.ts",
+            "line": 183
+          }
+        ]
+      }
+    ],
+    "reason": "The NUL joins a file path and two session IDs into a Map key that keeps the closest crossing per file and session pair. The key is not drawn. The AbovePrompt hook returns its own band or passes the original event to next(e).",
+    "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/collision-radar/hooks/register.ts#L174-L191"
+  },
+  {
+    "id": "michalstrnadel/agentbar-mods:plugins/collision-radar",
+    "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+    "claudeVersion": "2.1.348",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugins/collision-radar/hooks/register.ts",
+            "line": 183
+          }
+        ]
+      }
+    ],
+    "reason": "The NUL joins a file path and two session IDs into a Map key that keeps the closest crossing per file and session pair. The key is not drawn. The AbovePrompt hook returns its own band or passes the original event to next(e).",
+    "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/collision-radar/hooks/register.ts#L174-L191"
+  },
+  {
+    "id": "michalstrnadel/agentbar-mods:plugins/wrapped",
+    "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+    "claudeVersion": "2.1.333",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugins/wrapped/hooks/scan.js",
+            "line": 356
+          }
+        ]
+      }
+    ],
+    "reason": "The NUL joins an agent name and a session ID into a Map key that keeps the newest record per session. The key is not drawn. The CommandOutput hook draws its own summary or passes the original event to next(e).",
+    "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/wrapped/hooks/scan.js#L350-L358"
+  },
+  {
+    "id": "michalstrnadel/agentbar-mods:plugins/wrapped",
+    "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+    "claudeVersion": "2.1.348",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "plugins/wrapped/hooks/scan.js",
+            "line": 356
+          }
+        ]
+      }
+    ],
+    "reason": "The NUL joins an agent name and a session ID into a Map key that keeps the newest record per session. The key is not drawn. The CommandOutput hook draws its own summary or passes the original event to next(e).",
+    "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/wrapped/hooks/scan.js#L350-L358"
   }
 ]
