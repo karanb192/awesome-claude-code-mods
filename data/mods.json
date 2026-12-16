@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4997,
+  "repos": 4998,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1248734,6 +1248734,116 @@
       "stars": 0,
       "pushedAt": "2026-12-13T04:01:25Z",
       "createdAt": "2026-12-10T08:29:20Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "IamAliSufyan/dictation-display:.",
+      "repo": "IamAliSufyan/dictation-display",
+      "path": ".",
+      "sourceCommit": "0299d6a7cd281ab125aba1ada881c48d5a17dc9e",
+      "sourceTree": "34dd3c39ae3661df451feb3efb881ba379bdfe27",
+      "name": "dictation-display",
+      "description": "Shows your dictated messages in the language you choose (15 languages): transliterated into the right script, or translated and cleaned up. Display only: Claude still receives the original text.",
+      "author": "IamAliSufyan",
+      "homepage": "https://github.com/IamAliSufyan/dictation-display",
+      "url": "https://github.com/IamAliSufyan/dictation-display",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "message-language"
+          }
+        },
+        {
+          "event": "prompt.suggest",
+          "matcher": {}
+        },
+        {
+          "event": "classic.UserPromptSubmit",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "UserMessage"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.model.complete",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "dictation-display",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "drives Claude",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "classic hooks",
+        "every prompt"
+      ],
+      "draws": [
+        "UserMessage",
+        "AbovePrompt"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-02T21:23:26Z",
+      "createdAt": "2026-11-29T06:53:12Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
