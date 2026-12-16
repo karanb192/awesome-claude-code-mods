@@ -707,6 +707,9 @@ test('development probes stay out while their products and unrelated paths count
     ['kopylow/wobbly-volley', 'prototypes/p2-client-court'],
     ['kopylow/wobbly-volley', 'prototypes/p4-key-helper'],
     ['partalemre/MODZ', 'tools/kit-gallery'],
+    ['partalemre/MODZ', 'tools/bench-links'],
+    ['alexei-led/claude-router', 'experiments/fork-effort-check'],
+    ['qualixar/modstage', 'scripts/scroll-repro'],
   ]
   for (const [repo, path] of probes) {
     assert.equal(kindOf(repo, path, {}), 'fixture')
@@ -718,6 +721,8 @@ test('development probes stay out while their products and unrelated paths count
   }
   assert.equal(kindOf('capibara-html/GuildFlow', 'guildflow', {}), 'mod')
   assert.equal(kindOf('kopylow/wobbly-volley', '.', {}), 'mod')
+  assert.equal(kindOf('alexei-led/claude-router', 'experiments/fork-effort-check/mod', {}), 'fixture')
+  for (const [repo, path] of [['alexei-led/claude-router', '.'], ['alexei-led/claude-router', 'experiments/mod-router'], ['qualixar/modstage', '.'], ['partalemre/MODZ', 'mods/modz']]) assert.equal(kindOf(repo, path, {}), 'mod')
   assert.equal(kindOf('kopylow/wobbly-volley', 'prototypes/new-game', {}), 'mod')
   assert.equal(kindOf('fran343/claude-mods', 'pruebas-e2e', {}), 'mod')
   assert.equal(kindOf('danielpg95/modster-hunter', 'modster-hunter', {}), 'mod')

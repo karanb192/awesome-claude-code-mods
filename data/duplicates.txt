@@ -234,3 +234,11 @@ an80sPWNstar/claude-mods:matrix-rain an80sPWNstar/ui-mods:claude-code/matrix-rai
 an80sPWNstar/claude-mods:token-meter an80sPWNstar/ui-mods:claude-code/token-meter
 # directory-plugin/ is the build of plugin/ generated for Anthropic's plugin directory (2a06fb475ac9fb13e1432bc26a99dcc9587b7751).
 Piped-Creations/agent-dimensions:directory-plugin Piped-Creations/agent-dimensions:plugin
+# forward-compaction was renamed handoff-compaction, with its repository, in 142a877b3d21454a7290da132d551d6fdce944a9.
+rezzminator/forward-compaction:plugins/forward-compaction rezzminator/handoff-compaction:plugins/handoff-compaction
+# usage-weather was renamed taximeter in 677df94818dfccd29c88959b7e2b6c1fc53446e2.
+mihazip/hyperfocus:plugins/usage-weather mihazip/hyperfocus:plugins/taximeter
+# magician's hooks module moved out of the main plugin into extras/magician-hud in 7eede63598c555478ab542fc49b13e0bc6d0b9a4.
+Alexander-Tyagunov/magician:. Alexander-Tyagunov/magician:extras/magician-hud
+# goal-meter at 0162dd4107d3226d9cff0ecc47b8c94f9501baea is Nate Herk's at 33a936f2ec6bbfea5a30a1a4d71d992487a5c769 with a two-line fix.
+jurczykpawel/claude-code-mods:goal-meter nateherkai/claude-code-mods:goal-meter

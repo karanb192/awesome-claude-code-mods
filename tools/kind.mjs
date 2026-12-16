@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs'
 const NOT_A_MOD = [/\/tests?\//, /\/fixtures?\//, /\/probes?\//, /\/examples?\//, /\/upstreams?\//, /\/docs?\//, /\/templates?\//, /\/canary\//, /\/bench(?:marks?)?\//, /\/stubs?\//]
 // These repositories keep test material outside conventional fixture folders alongside installable mods.
 const REPO_FIXTURES = new Map([
+  ['alexei-led/claude-router', /^experiments\/fork-effort-check(?:\/|$)/],
   ['andrey342/foreman', /^spike\/(?:mod|v02)(?:\/|$)/],
   ['beasaltfish/idle-arcade', /^plugins\/(?:_probe|_shared-tests)(?:\/|$)/],
   ['capibara-html/guildflow', /^poc\/plugin(?:\/|$)/],
@@ -27,9 +28,10 @@ const REPO_FIXTURES = new Map([
   ['milocosmopolitan/redacton', /^qualification(?:\/|$)/],
   ['ninondev/cc-coco', /^source(?:\/|$)/],
   ['ninondev/claude-sama', /^source(?:\/|$)/],
-  ['partalemre/modz', /^tools\/kit-gallery(?:\/|$)/],
+  ['partalemre/modz', /^tools\/(?:bench-links|kit-gallery)(?:\/|$)/],
   ['partalemre/transceiver', /^spike\/tx-probe(?:\/|$)/],
   ['peterting/claude-mod', /^spikes\/crew(?:\/|$)/],
+  ['qualixar/modstage', /^scripts\/scroll-repro(?:\/|$)/],
   ['reesmehorst/claude-mods', /^theme-builder\/skills\/theme-builder\/template-live(?:\/|$)/],
   ['robgruhl/claude-mod-learnings', /^experiments\/(?:e[1-7]-[^/]+|claude-lookalike|latency|live-probe)(?:\/|$)/],
   ['ruesato/claude-mods-fathom-progress', /^plugins\/fathom-probe(?:\/|$)/],
