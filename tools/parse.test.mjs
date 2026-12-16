@@ -710,6 +710,7 @@ test('development probes stay out while their products and unrelated paths count
     ['partalemre/MODZ', 'tools/bench-links'],
     ['alexei-led/claude-router', 'experiments/fork-effort-check'],
     ['qualixar/modstage', 'scripts/scroll-repro'],
+    ['arm-pz/skills-site', 'reports/runs/2026-11-13/skill-to-mod/files/mods'],
   ]
   for (const [repo, path] of probes) {
     assert.equal(kindOf(repo, path, {}), 'fixture')
@@ -722,6 +723,8 @@ test('development probes stay out while their products and unrelated paths count
   assert.equal(kindOf('capibara-html/GuildFlow', 'guildflow', {}), 'mod')
   assert.equal(kindOf('kopylow/wobbly-volley', '.', {}), 'mod')
   assert.equal(kindOf('alexei-led/claude-router', 'experiments/fork-effort-check/mod', {}), 'fixture')
+  assert.equal(kindOf('arm-pz/skills-site', 'reports/runs/2026-11-13/skill-to-mod/files/mods/changelog-guard-mod', {}), 'fixture')
+  for (const path of ['.', 'reports/runs', 'reports/runs/2026-11-13/skill-to-mod', 'reports/runs/latest/skill-to-mod/files/mods/x', 'mods/changelog-guard-mod']) assert.equal(kindOf('arm-pz/skills-site', path, {}), 'mod', path)
   for (const [repo, path] of [['alexei-led/claude-router', '.'], ['alexei-led/claude-router', 'experiments/mod-router'], ['qualixar/modstage', '.'], ['partalemre/MODZ', 'mods/modz']]) assert.equal(kindOf(repo, path, {}), 'mod')
   assert.equal(kindOf('kopylow/wobbly-volley', 'prototypes/new-game', {}), 'mod')
   assert.equal(kindOf('fran343/claude-mods', 'pruebas-e2e', {}), 'mod')
