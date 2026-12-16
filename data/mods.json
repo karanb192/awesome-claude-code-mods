@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4998,
+  "repos": 4999,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1248844,6 +1248844,190 @@
       "stars": 0,
       "pushedAt": "2026-12-02T21:23:26Z",
       "createdAt": "2026-11-29T06:53:12Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "eliot117/live-inventory:.",
+      "repo": "eliot117/live-inventory",
+      "path": ".",
+      "sourceCommit": "bae72c74b67a0712a2b0c70a80b9e9a4a2ac1bbf",
+      "sourceTree": "3dc80dcba053d8c6f95120ce98f966f1adacdf40",
+      "name": "live-inventory",
+      "description": "Side pane: to-do, context files, agents, connectors, plugins, skills, commands and hooks this chat used, with a live card of what Claude is doing",
+      "author": "eliot117",
+      "homepage": "https://github.com/eliot117/live-inventory",
+      "url": "https://github.com/eliot117/live-inventory",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "inventory"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "graphify-box"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "agent.spawn",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "live-inventory",
+            "element": "?"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "live-inventory",
+            "element": "?"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "live-inventory",
+            "element": "files-up"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "live-inventory",
+            "element": "files-down"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "live-inventory",
+            "element": "hide"
+          }
+        },
+        {
+          "event": "ui.press",
+          "matcher": {
+            "plugin": "live-inventory"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "live-inventory"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.list",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.process.run",
+        "$.session.cwd",
+        "$.session.id",
+        "$.session.messages",
+        "$.session.usage",
+        "$.settings.read",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "live-inventory",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads the transcript",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "compaction",
+        "subagent spawns",
+        "every tool call"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-14T09:30:10Z",
+      "createdAt": "2026-12-09T01:02:51Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
