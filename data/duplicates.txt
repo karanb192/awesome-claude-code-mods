@@ -220,3 +220,17 @@ mrkhachaturov/ccode-personal-plugins:plugins/claude-security anthropics/claude-p
 mrkhachaturov/ccode-personal-plugins:plugins/code-modernization anthropics/claude-plugins-official:plugins/code-modernization
 mrkhachaturov/ccode-personal-plugins:plugins/theme-examples anthropics/claude-plugins-official:plugins/theme-examples
 localixai/tokendoctor:. localixai/plugins:plugins/tokendoctor
+# vellum was archived under archive/ in f2ff48f6bc4d23824c8d05d2b7bf54e1c18df7d5.
+bengous/claude-code-plugins:vellum bengous/claude-code-plugins:archive/vellum
+# cache-meter moved from the repository root to plugin/ in 61f1203d724fd9ad24195f8554c1d056e04e74a6.
+florian101010/cache-meter:. florian101010/cache-meter:plugin
+# evolutivex-agents moved from the repository root to plugins/evolutivex-agents in 9c6c604f3fcc306c68cec35e101f29e4082d1047.
+CristianRojas-SoftwareEngineer/EvolutiveX-Agents:. CristianRojas-SoftwareEngineer/EvolutiveX-Agents:plugins/evolutivex-agents
+# mashabek/skills moved its mods under plugins/mods/ in 5e0f8ae3a10ed1f4faa9565d52304d494e274661.
+mashabek/skills:plugins/projector mashabek/skills:plugins/mods/projector
+mashabek/skills:plugins/secret-mask mashabek/skills:plugins/mods/secret-mask
+# claude-mods was renamed ui-mods and its mods moved under claude-code/ in 586c6bb1efd58d1bf87ff9b3024aeaba1ec145c3.
+an80sPWNstar/claude-mods:matrix-rain an80sPWNstar/ui-mods:claude-code/matrix-rain
+an80sPWNstar/claude-mods:token-meter an80sPWNstar/ui-mods:claude-code/token-meter
+# directory-plugin/ is the build of plugin/ generated for Anthropic's plugin directory (2a06fb475ac9fb13e1432bc26a99dcc9587b7751).
+Piped-Creations/agent-dimensions:directory-plugin Piped-Creations/agent-dimensions:plugin
