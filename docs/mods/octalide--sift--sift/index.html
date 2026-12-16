@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/octalide/sift">octalide/sift</a></p>
 <p class="lede">Typed judgement calls for Claude Code: two primitives, judge and rank, under packs that grade issues, pull requests, plans, commits, releases and rules, a repository watch, tool output pruning and an outbound text gate, backed by TypeSafe Jev or the session's small model.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">sift reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 8</li><li>API methods referenced: 26</li><li>Access from classified calls: L3, network: network, runs processes, drives Claude, reads files, reads env vars, reads settings, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">sift reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 8</li><li>API methods referenced: 27</li><li>Access from classified calls: L3, network: network, runs processes, drives Claude, reads files, reads env vars, reads settings, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">network, runs processes, drives Claude, reads files, reads env vars, reads settings, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -25,7 +25,7 @@
 
     <dt>Observed events</dt><dd>classic hooks, every tool call, mcp__sift__grade calls, ? calls, subagent spawns, mcp__sift__judge calls, mcp__sift__rank calls, every prompt, mcp__sift__watch calls, mcp__sift__status calls</dd>
     <dt>Hooks</dt><dd><code>engine.create, session.start, classic.SessionEnd, tool.call, tool.call {tool=mcp__sift__grade}, tool.call {tool=?}, agent.spawn, tool.call {tool=mcp__sift__judge}, tool.call {tool=mcp__sift__rank}, prompt.submit, model.classify, tool.call {tool=mcp__sift__watch}, tool.call {tool=?}, tool.call {tool=mcp__sift__status}, command.run {command=sift}</code></dd>
-    <dt>API calls</dt><dd><code>$.agent.list, $.clock.after, $.clock.every, $.command.register, $.env.get, $.fs.exists, $.fs.list, $.fs.read, $.fs.stat, $.http.fetch, $.model.complete, $.process.run, $.prompt.submit, $.session.cwd, $.session.id, $.session.repo, $.settings.read, $.store.delete, $.store.get, $.store.keys, $.store.set, $.tool.call, $.tool.register, $.ui.log, $.ui.status, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.agent.list, $.clock.after, $.clock.every, $.command.register, $.env.get, $.fs.exists, $.fs.list, $.fs.read, $.fs.stat, $.http.fetch, $.model.complete, $.model.fork, $.process.run, $.prompt.submit, $.session.cwd, $.session.id, $.session.repo, $.settings.read, $.store.delete, $.store.get, $.store.keys, $.store.set, $.tool.call, $.tool.register, $.ui.log, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
