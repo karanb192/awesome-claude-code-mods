@@ -5,21 +5,6 @@ import { hasFootprint, truncatedFootprint } from './grade.mjs'
 // and its imports.
 export const SCANNER_INPUTS = ['tools/scan.mjs', 'tools/inspect.mjs', 'tools/parse.mjs', 'tools/validate.mjs', 'tools/compatibility.mjs', 'tools/hooks-files.mjs', 'tools/grade.mjs', 'tools/dedupe.mjs', 'tools/kind.mjs', 'tools/inventory.mjs', 'tools/meta.mjs', 'tools/directory.mjs', 'tools/candidates.mjs', 'tools/discover.mjs', 'tools/recent.mjs', 'tools/github-search.mjs', 'tools/revalidate-publication.mjs', 'package.json', 'package-lock.json', 'data/duplicates.txt', 'data/catalogs.txt', 'data/fixture-exceptions.txt']
 
-// A validator that timed out says nothing about the plugin. When the committed record was validated at the
-// same commit by the same validator, its result still holds, so the timeout must not replace it.
-const VALIDATED = ['footprint', 'hooks', 'calls', 'surfaceModules', 'validate', 'compatibility', 'reach', 'sees', 'draws']
-export function keepValidated(previous, current, log = () => {}) {
-  const committed = new Map(previous.map(mod => [mod.id, mod]))
-  return current.map(mod => {
-    if (mod.validate.status !== 'unknown' || !mod.validate.errors?.includes('ETIMEDOUT') || hasFootprint(mod)) return mod
-    const old = committed.get(mod.id)
-    if (!old || !old.sourceCommit || old.sourceCommit !== mod.sourceCommit || old.validate.claudeVersion !== mod.validate.claudeVersion) return mod
-    if (old.validate.status === 'unknown' || !hasFootprint(old)) return mod
-    log(mod.id)
-    return { ...mod, ...Object.fromEntries(VALIDATED.map(key => [key, old[key]])) }
-  })
-}
-
 export function reconcile(previous, current, checkedRepos, retire = false, foldedIds = new Set()) {
   const ids = new Set(current.map(mod => mod.id))
   const kept = [...current], retired = []

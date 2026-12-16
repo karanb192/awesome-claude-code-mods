@@ -22,7 +22,7 @@ import { readDuplicates, applyDuplicates, applyDuplicatesWithRenames, suspectDup
 import { kindOf, readCatalogs, readFixtureExceptions } from './kind.mjs'
 import { parseArgs } from 'node:util'
 import { readRepos, mergeRepos } from './candidates.mjs'
-import { reconcile, checkRequired, keepValidated } from './inventory.mjs'
+import { reconcile, checkRequired } from './inventory.mjs'
 import { metaBatch } from './meta.mjs'
 import { readDirectory, applyDirectory } from './directory.mjs'
 
@@ -154,7 +154,15 @@ await Promise.all(Array.from({ length: Math.min(CONCURRENCY, repos.length) }, as
     byRepo[i] = await scanRepo(repos[i])
   }
 }))
-let mods = keepValidated(previous, byRepo.flat(), id => console.log(`kept     ${id}: the validator timed out; the result recorded at this commit stays`))
+// A validator that timed out or crashed while many ran at once usually answers when it runs alone, so a
+// repository with such a result is inspected once more, by itself, before the unknown result counts.
+for (const [i, repo] of repos.entries()) {
+  if (!byRepo[i].some(mod => mod.validate.status === 'unknown')) continue
+  console.log(`retrying ${repo}: a validation did not finish`)
+  const again = await scanRepo(repo)
+  if (again.length) byRepo[i] = again
+}
+let mods = byRepo.flat()
 console.log(`scanned ${repos.length} repos in ${Math.round((Date.now() - started) / 1000)}s, ${CONCURRENCY} at a time; ${reused} unchanged since a cached scan; checkouts held ${Math.round(downloadedKb / 1024)} MB`)
 if (inspectionFailures.size) console.error(`inspection incomplete for ${inspectionFailures.size} repositories: ${repos.filter(repo => inspectionFailures.has(repo)).join(', ')}`)
 if (args.cache) {

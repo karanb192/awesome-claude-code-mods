@@ -58,6 +58,7 @@ if (state.twins && !state.fail) {
   if (process.cwd().endsWith('/a')) { console.log('  ❯ ./register.ts hooks: nothing\\n  ❯ ./register.ts calls: nothing on $\\n✔ Validation passed'); process.exit(0) }
   if (state.crash === 'twin') process.exit(137)
 }
+if (state.crashOnce === type && !fs.existsSync(process.env.FIXTURE_STATE + '.crashed')) { fs.writeFileSync(process.env.FIXTURE_STATE + '.crashed', ''); process.exit(137) }
 if (state.crash === type) process.exit(137)
 if (state.output) console.log('  ❯ ./register.ts hooks: ' + (state.source ? 'ui.render{component=AssistantMessage}' : 'session.start') + '\\n  ❯ ./register.ts calls: ' + state.calls)
 if (state.fail === type) { console.log('✘ Found 1 error:\\n  ❯ name: invalid\\n\\n✘ Validation failed'); process.exit(1) }
@@ -247,6 +248,22 @@ for (const type of ['plugin', 'marketplace']) {
     assert.deepEqual(f.run().calls, [], 'the recovered result is cached')
   })
 }
+
+test('a validation that did not finish is tried once more in the same scan before it counts as unknown', t => {
+  const f = fixture(t)
+  f.state.crashOnce = 'plugin'
+  const recovered = f.run()
+  assert.equal(recovered.data.mods[0].validate.status, 'passed')
+  assert.equal(recovered.calls.filter(call => call === 'clone').length, 2)
+  assert.deepEqual(f.run().calls, [], 'the recovered result is cached')
+  const g = fixture(t)
+  g.state.crash = 'plugin'
+  const failed = g.run()
+  assert.equal(failed.data.mods[0].validate.status, 'unknown')
+  assert.equal(failed.calls.filter(call => call === 'clone').length, 2, 'one retry, not a loop')
+  const h = fixture(t)
+  assert.equal(h.run().calls.filter(call => call === 'clone').length, 1, 'a finished validation is not retried')
+})
 
 test('a crashed same-name plugin stays recorded and still blocks cache reuse', t => {
   const f = fixture(t)
