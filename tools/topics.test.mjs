@@ -38,6 +38,26 @@ test('include adds a non-matching id and exclude removes a matching one, ids ign
   assert.deepEqual(plain.stale, [])
 })
 
+test('a listed id follows a renamed or moved mod to the copy that counts, and is stale only when nothing counts for it', () => {
+  const records = [
+    record('old/name', 'cache', { kind: 'duplicate', duplicateOf: 'New/Name:cache' }),
+    record('New/Name', 'cache', { description: 'Cache warm.' }),
+    record('old/name', 'tool', { kind: 'duplicate', duplicateOf: 'mid/name:tool', description: 'No match here.' }),
+    record('mid/name', 'tool', { kind: 'duplicate', duplicateOf: 'new/name:tool', description: 'No match here.' }),
+    record('new/name', 'tool', { description: 'No match here.' }),
+    record('lost/keeper', 'cache', { kind: 'duplicate', duplicateOf: 'gone/repo:cache' }),
+    record('loop/a', 'x', { kind: 'duplicate', duplicateOf: 'loop/b:x' }),
+    record('loop/b', 'x', { kind: 'duplicate', duplicateOf: 'loop/a:x' }),
+  ]
+  const excluded = topicMembers(topic({ exclude: ['Old/Name:cache'] }), records)
+  assert.deepEqual(excluded.members, [])
+  assert.deepEqual(excluded.stale, [])
+  const included = topicMembers(topic({ include: ['old/name:tool', 'mid/name:tool'], exclude: ['lost/keeper:cache', 'loop/a:x'] }), records)
+  assert.deepEqual(included.members.map(mod => mod.id), ['New/Name:cache', 'new/name:tool'])
+  assert.deepEqual(included.stale, ['lost/keeper:cache', 'loop/a:x'])
+  assert.deepEqual(topicMembers(topic({ include: ['old/name:tool'], exclude: ['mid/name:tool'] }), records).members.map(mod => mod.id), ['New/Name:cache'])
+})
+
 test('the data file is checked: slugs, prose, patterns and related slugs', () => {
   assert.throws(() => readTopics(json({ patterns: ['prompt[ -cache'] })), /invalid pattern "prompt\[ -cache"/)
   assert.throws(() => readTopics(json({ slug: 'Prompt_Cache' })), /invalid or repeated slug/)
