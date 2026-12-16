@@ -1,6 +1,6 @@
 // A mod moved or copied by its author, or copied by someone else, can appear twice. Confirmed
 // pairs are recorded by hand in data/duplicates.txt; the scanner applies that
-// list and flags same-owner same-name candidates for review. Automatic matches require a
+// list and flags shared names within an owner and identical plugin trees for review. Automatic matches require a
 // GitHub repository rename or an unchanged plugin tree moved within a repository.
 
 import { readFileSync } from 'node:fs'
@@ -43,15 +43,36 @@ export function applyDuplicates(mods, list) {
   return mods
 }
 
-// Pairs of counted mods that share a repo owner and a manifest name and are not on the list.
 export function suspectDuplicates(mods) {
-  const groups = new Map()
+  const byOwner = new Map(), byTree = new Map()
+  const group = (index, key, mod) => {
+    if (!index.has(key)) index.set(key, [])
+    index.get(key).push(mod)
+  }
+  const owner = mod => mod.repo.split('/')[0].toLowerCase()
   for (const m of mods) {
     if (m.kind !== 'mod') continue
-    const key = `${m.repo.split('/')[0].toLowerCase()}:${m.name}`
-    groups.set(key, [...(groups.get(key) ?? []), m.id])
+    group(byOwner, JSON.stringify([owner(m), m.name]), m)
+    if (m.name && /^[a-f0-9]{40}$/.test(m.sourceTree ?? '')) {
+      group(byTree, JSON.stringify([m.sourceTree, m.name]), m)
+    }
   }
-  return [...groups.values()].filter(g => g.length > 1).map(g => g.sort())
+  const pairs = []
+  for (const index of [byOwner, byTree]) {
+    for (const members of index.values()) {
+      members.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+      for (let i = 0; i < members.length - 1; i++) {
+        for (const other of members.slice(i + 1)) {
+          // The owner index already reported this pair, even if its trees also match.
+          if (index === byTree && owner(members[i]) === owner(other)) continue
+          const ids = [members[i].id, other.id]
+          const reason = index === byTree ? 'share a manifest name and an identical plugin tree' : 'share an owner and a name'
+          pairs.push({ ids, reason })
+        }
+      }
+    }
+  }
+  return pairs
 }
 
 export function exactMovePairs(mods, freshIds, checkedRepos, pluginTrees, currentName = new Map()) {

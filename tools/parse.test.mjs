@@ -269,7 +269,7 @@ test('a listed duplicate collapses onto its successor; an unlisted same-owner sa
   const list = new Map([['o/queue-plugin:.', 'o/mono:queue']])
   const applied = applyDuplicates(mods(), list)
   assert.deepEqual(applied.filter(m => m.kind === 'duplicate').map(m => [m.id, m.duplicateOf]), [['o/queue-plugin:.', 'o/mono:queue']])
-  assert.deepEqual(suspectDuplicates(applied), [['o/lint:.', 'o/tools:lint']])
+  assert.deepEqual(suspectDuplicates(applied), [{ ids: ['o/lint:.', 'o/tools:lint'], reason: 'share an owner and a name' }])
   const orphaned = applyDuplicates(mods().filter(m => m.id !== 'o/mono:queue'), list)
   assert.equal(orphaned.find(m => m.id === 'o/queue-plugin:.').kind, 'mod')
   const listed = [...readDuplicates('data/duplicates.txt')]
@@ -522,6 +522,28 @@ test('scan review compares individual suspect pairs as an unresolved group chang
   assert.equal(summarize({ mods: [first, { ...second, name: 'other' }] }, known).decisions.length, 1)
 })
 
+test('cross-owner copies require an exact plugin tree and do not link unrelated members of an owner group', () => {
+  const record = (repo, tree) => ({ ...base.mods[0], id: repo + ':.', repo, sourceTree: tree })
+  const original = record('author/one', 'a'.repeat(40))
+  const variant = record('author/two', 'b'.repeat(40))
+  const copy = record('mirror/one', original.sourceTree)
+  const before = { mods: [original, variant] }, after = { mods: [copy, ...before.mods] }
+  const [reason] = summarize(before, after).decisions
+  assert.match(reason, /author\/one.*mirror\/one.*identical plugin tree/)
+  assert.equal(summarize(before, after).decisions.length, 1)
+  assert.deepEqual(summarize(after, after).decisions, [])
+  const distinct = [{ trees: { [copy.id]: copy.sourceTree, [original.id]: original.sourceTree }, reason: 'Reviewed source attribution.' }]
+  assert.deepEqual(summarize(before, after, distinct).decisions, [])
+  for (const sourceTree of [null, '', 'abc', 'x'.repeat(40)]) {
+    const invalid = [original, copy].map(m => ({ ...m, sourceTree }))
+    assert.deepEqual(suspectDuplicates(invalid), [])
+  }
+  assert.deepEqual(suspectDuplicates([original, { ...copy, name: 'different' }]), [])
+  assert.deepEqual(suspectDuplicates([original, { ...copy, kind: 'fixture' }]), [])
+  applyDuplicates(after.mods, new Map([[copy.id, original.id]]))
+  assert.deepEqual(summarize(before, after).decisions, [])
+})
+
 test('a distinct review binds both IDs to their reviewed trees and never covers another pair, move or removal', () => {
   const first = { ...base.mods[0], id: 'o/r:first', repo: 'o/r', sourceTree: 'a'.repeat(40) }
   const second = { ...first, id: 'o/r:second', sourceTree: 'b'.repeat(40) }
@@ -663,6 +685,18 @@ test('idle-arcade keeps all seven marketplace mods and unrelated private-looking
   for (const name of ['idle-arcade', 'fish-shooter', 'brick-breaker', 'snake', 'space-shooter', 'tap-flyer', 'jump-runner', '_new-game']) {
     assert.equal(kindOf('beasaltfish/idle-arcade', `plugins/${name}`, { name }), 'mod', name)
   }
+})
+
+test('Autopilot keeps its two moved experiment plugins out of the catalogue', () => {
+  const repo = 'cookys/autopilot'
+  for (const path of ['evidence/2026-10-03-mods-spikes/artifacts/S4', 'evidence/2026-10-06-tui-band/spike-plugin']) {
+    assert.equal(kindOf(repo, path, {}), 'fixture')
+    assert.equal(kindOf(repo, 'docs/plans/' + path, {}), 'fixture')
+    assert.equal(kindOf(repo, path + '-product', {}), 'mod')
+    assert.equal(kindOf('another/autopilot', path, {}), 'mod')
+  }
+  assert.equal(kindOf(repo, '.', {}), 'mod')
+  assert.equal(kindOf(repo, 'evidence/other-plugin', {}), 'mod')
 })
 
 test('development probes stay out while their products and unrelated paths count', () => {

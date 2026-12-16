@@ -199,6 +199,13 @@ test('scanner reports partial repositories so passing siblings can publish alone
   assert.match(result.skipped[0].reason, /not fully inspected/)
 })
 
+test('a new seed with the same complete plugin tree as another owner is held', () => {
+  const plugin = { sourceTree: 'a'.repeat(40) }
+  const prior = inventory([mod('existing/repo', 'one', plugin)])
+  const candidate = inventory([mod('new/repo', 'one', plugin)])
+  skippedFor(append(candidate, prior), /identical plugin tree/)
+})
+
 test('only duplicate suspicions involving new entries keep a seed unpublished', () => {
   const prior = inventory([mod('same/one'), mod('same/two')])
   assert.equal(append(scan(), prior).inventory.mods.length, 4)

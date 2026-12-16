@@ -12,6 +12,7 @@ const REPO_FIXTURES = new Map([
   ['beasaltfish/idle-arcade', /^plugins\/(?:_probe|_shared-tests)(?:\/|$)/],
   ['capibara-html/guildflow', /^poc\/plugin(?:\/|$)/],
   ['cdeust/claude-mods', /^scripts\/replay-dispatch(?:\/|$)/],
+  ['cookys/autopilot', /^evidence\/(?:2026-10-03-mods-spikes\/artifacts\/S4|2026-10-06-tui-band\/spike-plugin)$/],
   ['cyclopseyeteam/cyclops-fresheye', /^acceptance\/driver(?:\/|$)/],
   ['danielpg95/modster-hunter', /^spikes\/p5-39-desktop-art\/mod(?:\/|$)/],
   ['gaius-codius/ostrakon', /^tools\/(?:experiments\/(?:spc|spw|spx|spx0)|gallery|mockups)(?:\/|$)/],

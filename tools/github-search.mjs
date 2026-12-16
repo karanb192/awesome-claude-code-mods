@@ -46,6 +46,7 @@ const seconds = value => value != null && value !== '' && Number.isFinite(Number
 export function createSearchRequest({ run = ghSearchPage, wait = sleep, now = Date.now, random = Math.random, log = console.error, attempts = 7, pause = 10, maxWait = 1800, label = 'code search' } = {}) {
   let requests = 0, waited = 0
   return (query, page) => {
+    let backoff = 0
     for (let attempt = 1; attempt <= attempts; attempt++) {
       if (requests++) wait(pause)
       try {
@@ -65,12 +66,12 @@ export function createSearchRequest({ run = ghSearchPage, wait = sleep, now = Da
         const fail = reason => new Error(`${label} failed for ${query}: ${reason}; ${error.message}`, { cause: error })
         if (!retryable) throw fail('not retryable')
         if (attempt === attempts) throw fail('retry attempts exhausted')
-        const delay = Math.ceil(Math.max(
-          Math.min(60 * 2 ** (attempt - 1), 480),
-          retryAfter ?? 0,
-          exhausted && reset !== null ? Math.max(0, reset - now() / 1000) : 0,
-          hint ? Number(hint[1]) : 0,
-        )) + 1 + Math.floor(random() * 5)
+        const resetWait = exhausted && reset !== null ? reset - now() / 1000 : 0
+        const serverWait = Math.max(retryAfter ?? 0, resetWait)
+        // With no usable header, GitHub calls for at least a minute. Keep repeated failures backing off.
+        const minimum = serverWait > 0 ? Math.min(serverWait, 60) : 60
+        backoff = Math.max(minimum, Math.min(480, backoff * 2))
+        const delay = Math.ceil(Math.max(backoff, serverWait, hint ? Number(hint[1]) : 0)) + 1 + Math.floor(random() * 5)
         if (waited + delay > maxWait) throw fail(`cooldown ${delay}s exceeds remaining retry-wait budget ${maxWait - waited}s`)
         log(`waiting ${delay}s before retry; retry-wait budget ${waited + delay}/${maxWait}s`)
         waited += delay

@@ -67,6 +67,9 @@ dvakatsiienko/frame:home/.claude/plugin-x/mods/guard dvakatsiienko/frame:home/.c
 dvakatsiienko/frame:home/.claude/plugin-x/mods/redact dvakatsiienko/frame:home/.claude/plugin-x/mods/x-mod-redact
 dvakatsiienko/frame:home/.claude/plugin-x/mods/stash dvakatsiienko/frame:home/.claude/plugin-x/mods/x-mod-stash
 natsume-777/claude-mods:plugins/token-ledger natsume-777/claude-mods:plugins/usage-ledger
+jurczykpawel/claude-code-mods:collision-guard nateherkai/claude-code-mods:collision-guard
+jurczykpawel/claude-code-mods:recording-mode nateherkai/claude-code-mods:recording-mode
+meatball-cat/my-mods:recording-mode nateherkai/claude-code-mods:recording-mode
 inematds/claude-mods-starter-kit:plugins/auto-handoff promptadvisers/claude-mods-starter-kit:plugins/auto-handoff
 inematds/claude-mods-starter-kit:plugins/changes-receipt promptadvisers/claude-mods-starter-kit:plugins/changes-receipt
 inematds/claude-mods-starter-kit:plugins/context-meter promptadvisers/claude-mods-starter-kit:plugins/context-meter
@@ -182,6 +185,12 @@ DiogoHSM/claude-mods:agentes-pixel DiogoHSM/claude-mods:pixel-agents
 DiogoHSM/claude-mods:polimento-visual DiogoHSM/claude-mods:visual-polish
 aidan-nunn-sys/claude-config:mods/review-watch hamzafer/claude-code-mods:mods/review-watch
 aidan-nunn-sys/claude-config:mods/secret-box ray-amjad/claude-code-mods:plugins/secret-box
+thorstenalpers/claude-code-mods:mods/blast-radius hamzafer/claude-code-mods:mods/blast-radius
+thorstenalpers/claude-code-mods:mods/replay-theater hamzafer/claude-code-mods:mods/replay-theater
+thorstenalpers/claude-code-mods:mods/snake hamzafer/claude-code-mods:mods/snake
+miguelrisero/better-shunt:plugins/shunt pleaseai/shunt:plugins/shunt
+m2ai-portfolio/claude-mods:flight-recorder promptadvisers/claude-mods-starter-kit:plugins/flight-recorder
+mtmtian/cc-mods:mods/md-prompt/plugins/md-prompt nogu66/md-prompt:plugins/md-prompt
 samuelbirocchi/ai-tools:plugins/pr-tracker samuelbirocchi/ai-tools:archive/pr-tracker
 marulimo/ask-codex:. marulimo/claude-code-mods:mods/ask-codex
 Leechael/claude-code-mod-agent-skills:. Leechael/claude-code-mod-agent-skills:plugins/agents-skills
@@ -207,3 +216,7 @@ GambetaClub/claude-mods:. GambetaClub/claude-plugins:mods/model-router-slim
 thkt/dotclaude:.ja/mods/redact thkt/dotclaude:mods/redact
 takosasi-dev/claude-code-dev-rpg:mods/dev-rpg takosasi-dev/claude-code-mods:mods/dev-rpg
 takosasi-dev/claude-code-dev-rpg:mods/turn-gacha takosasi-dev/claude-code-mods:mods/turn-gacha
+mrkhachaturov/ccode-personal-plugins:plugins/claude-security anthropics/claude-plugins-official:plugins/claude-security
+mrkhachaturov/ccode-personal-plugins:plugins/code-modernization anthropics/claude-plugins-official:plugins/code-modernization
+mrkhachaturov/ccode-personal-plugins:plugins/theme-examples anthropics/claude-plugins-official:plugins/theme-examples
+localixai/tokendoctor:. localixai/plugins:plugins/tokendoctor
