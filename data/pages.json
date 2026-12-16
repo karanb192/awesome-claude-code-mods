@@ -5071,6 +5071,7 @@
   "elharchaoui--claude-mods--understand-mode": {"id":"elharchaoui/claude-mods:plugins/understand-mode"},
   "eliezerord--codex-bridge--codex-bridge": {"id":"eliezerord/codex-bridge:."},
   "elijah-rou--agent-kit--trial-tools": {"id":"elijah-rou/agent-kit:claude/mods/trial-tools"},
+  "eliot117--live-inventory--live-inventory": {"id":"eliot117/live-inventory:."},
   "elkinaguas--claude-mods--pi": {"id":"elkinaguas/claude-mods:pi"},
   "elkinaguas--claude-mods--pixelbar": {"id":"elkinaguas/claude-mods:pixelbar"},
   "elkinaguas--claude-mods--todo": {"id":"elkinaguas/claude-mods:todo"},
