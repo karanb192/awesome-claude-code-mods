@@ -22,7 +22,7 @@ import { readDuplicates, applyDuplicates, applyDuplicatesWithRenames, suspectDup
 import { kindOf, readCatalogs, readFixtureExceptions } from './kind.mjs'
 import { parseArgs } from 'node:util'
 import { readRepos, mergeRepos } from './candidates.mjs'
-import { reconcile, checkRequired } from './inventory.mjs'
+import { reconcile, checkRequired, keepValidated } from './inventory.mjs'
 import { metaBatch } from './meta.mjs'
 import { readDirectory, applyDirectory } from './directory.mjs'
 
@@ -154,7 +154,7 @@ await Promise.all(Array.from({ length: Math.min(CONCURRENCY, repos.length) }, as
     byRepo[i] = await scanRepo(repos[i])
   }
 }))
-let mods = byRepo.flat()
+let mods = keepValidated(previous, byRepo.flat(), id => console.log(`kept     ${id}: the validator timed out; the result recorded at this commit stays`))
 console.log(`scanned ${repos.length} repos in ${Math.round((Date.now() - started) / 1000)}s, ${CONCURRENCY} at a time; ${reused} unchanged since a cached scan; checkouts held ${Math.round(downloadedKb / 1024)} MB`)
 if (inspectionFailures.size) console.error(`inspection incomplete for ${inspectionFailures.size} repositories: ${repos.filter(repo => inspectionFailures.has(repo)).join(', ')}`)
 if (args.cache) {

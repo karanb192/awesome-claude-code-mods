@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { describeCoverage, search as discover } from './discover.mjs'
 import { createSearchRequest } from './github-search.mjs'
 import { mergeRepos, newSeeds, prScanRepos, readRepos } from './candidates.mjs'
-import { reconcile, checkRequired } from './inventory.mjs'
+import { reconcile, checkRequired, keepValidated } from './inventory.mjs'
 import { TRUNCATED_FOOTPRINT } from './grade.mjs'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, chmodSync } from 'node:fs'
@@ -105,6 +105,34 @@ test('daily absence is unverified, fresh weekly absence retires, and failed clon
   assert.equal(reconcile([prior], [], new Map(), true).mods.length, 1)
   const failed = { ...prior, validate: { status: 'failed' } }
   assert.deepEqual(reconcile([prior], [failed], checked, true).mods, [failed])
+})
+
+test('a validator timeout keeps the result recorded at the same commit by the same validator, and nothing else', () => {
+  const rated = {
+    id: 'o/r:.', repo: 'o/r', kind: 'mod', sourceCommit: 'c1', stars: 1, modules: ['./a.js'], marketplaces: [],
+    footprint: { status: 'reported' }, hooks: [{ event: 'turn.start', matcher: {} }], calls: ['$.fs.read'], surfaceModules: ['a.js'],
+    validate: { status: 'warnings', claudeVersion: '2', errors: [] }, compatibility: { runtime: 'not-tested', warnings: [{ code: 'w' }] },
+    reach: { level: 1, name: 'reads', labels: ['reads files'] }, sees: ['every turn'], draws: ['Pane'],
+  }
+  const timedOut = {
+    ...rated, stars: 2, modules: ['./b.js'], footprint: { status: 'unavailable' }, hooks: [], calls: [], surfaceModules: [],
+    validate: { status: 'unknown', claudeVersion: '2', errors: ['ETIMEDOUT'] }, compatibility: { runtime: 'not-tested', warnings: [] },
+    reach: { level: null, name: 'unknown', labels: [], minimumLevel: 0 }, sees: [], draws: [],
+  }
+  const kept = []
+  const [mod] = keepValidated([rated], [timedOut], id => kept.push(id))
+  assert.deepEqual(mod, { ...rated, stars: 2, modules: ['./b.js'] })
+  assert.deepEqual(kept, ['o/r:.'])
+  const same = (previous, current) => assert.equal(keepValidated([previous], [current])[0], current)
+  same(rated, { ...timedOut, sourceCommit: 'c2' })
+  same(rated, { ...timedOut, validate: { ...timedOut.validate, claudeVersion: '3' } })
+  same(rated, { ...timedOut, validate: { status: 'unknown', claudeVersion: '2', errors: ['spawn failed'] } })
+  same(rated, { ...timedOut, validate: { status: 'failed', claudeVersion: '2', errors: ['x'] } })
+  same({ ...rated, id: 'o/other:.' }, timedOut)
+  same({ ...rated, sourceCommit: undefined }, { ...timedOut, sourceCommit: undefined })
+  same({ ...rated, footprint: { status: 'unavailable' } }, timedOut)
+  same({ ...rated, validate: { status: 'unknown', claudeVersion: '2', errors: ['Not found in this scan; retained pending weekly retirement review.'] } }, timedOut)
+  assert.deepEqual(keepValidated([], []), [])
 })
 
 test('new-seed requirements reject absent, failed and unscanned plugins and say which', () => {
