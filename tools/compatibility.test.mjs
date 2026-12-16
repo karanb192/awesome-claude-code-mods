@@ -146,7 +146,8 @@ else if (process.argv.at(-1).endsWith('marketplace.json')) {
   execFileSync(process.execPath, [fileURLToPath(new URL('./scan.mjs', import.meta.url)), '--clones', join(dir, 'clones'), '--repos', join(dir, 'repos.txt'), '--out', out], { cwd: dir, env: { ...process.env, PATH: join(dir, 'bin') + ':' + process.env.PATH }, stdio: 'pipe' })
   const data = JSON.parse(readFileSync(out, 'utf8'))
   assert.equal(data.mods.length, 3)
-  assert.equal(readFileSync(join(dir, 'marketplace-calls'), 'utf8'), 'called\n')
+  // Once per inspection: the interrupted plugin's unfinished validation has the repository inspected a second time.
+  assert.equal(readFileSync(join(dir, 'marketplace-calls'), 'utf8'), 'called\ncalled\n')
   const interrupted = data.mods.find(m => m.name === 'interrupted')
   assert.equal(interrupted.validate.status, 'unknown')
   assert.match(interrupted.validate.errors.join('\n'), /exited with status 2/)

@@ -159,6 +159,8 @@ await Promise.all(Array.from({ length: Math.min(CONCURRENCY, repos.length) }, as
 for (const [i, repo] of repos.entries()) {
   if (!byRepo[i].some(mod => mod.validate.status === 'unknown')) continue
   console.log(`retrying ${repo}: a validation did not finish`)
+  // --clones keeps the first checkout, and clone() refuses a folder that already exists.
+  rmSync(join(CLONES, repo.replace('/', '__')), { recursive: true, force: true })
   const again = await scanRepo(repo)
   if (again.length) byRepo[i] = again
 }
