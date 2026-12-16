@@ -992,6 +992,7 @@
   "IT-Shelter-Labs--Claude-Mods--handoff": {"id":"IT-Shelter-Labs/Claude-Mods:plugins/handoff"},
   "IT-Shelter-Labs--Claude-Mods--session-hub": {"id":"IT-Shelter-Labs/Claude-Mods:plugins/session-hub"},
   "IT-Shelter-Labs--Claude-Mods--threads": {"id":"IT-Shelter-Labs/Claude-Mods:plugins/threads"},
+  "IamAliSufyan--dictation-display--dictation-display": {"id":"IamAliSufyan/dictation-display:."},
   "IanTerHaar--ith-mods--context-bar": {"id":"IanTerHaar/ith-mods:plugins/context-bar"},
   "IanTerHaar--ith-mods--file-tree": {"id":"IanTerHaar/ith-mods:plugins/file-tree"},
   "IanTerHaar--ith-mods--heads-up": {"id":"IanTerHaar/ith-mods:plugins/heads-up"},
