@@ -1004,6 +1004,43 @@ test('confirmed November moves and copies count their keeper only while it exist
   }
 })
 
+test('confirmed December moves and copies count their keeper only while it exists', () => {
+  const pairs = [
+    ['bengous/claude-code-plugins:vellum', 'bengous/claude-code-plugins:archive/vellum'],
+    ['florian101010/cache-meter:.', 'florian101010/cache-meter:plugin'],
+    ['CristianRojas-SoftwareEngineer/EvolutiveX-Agents:.', 'CristianRojas-SoftwareEngineer/EvolutiveX-Agents:plugins/evolutivex-agents'],
+    ...['projector', 'secret-mask'].map(name => [`mashabek/skills:plugins/${name}`, `mashabek/skills:plugins/mods/${name}`]),
+    ...['matrix-rain', 'token-meter'].map(name => [`an80sPWNstar/claude-mods:${name}`, `an80sPWNstar/ui-mods:claude-code/${name}`]),
+    ['Piped-Creations/agent-dimensions:directory-plugin', 'Piped-Creations/agent-dimensions:plugin'],
+    ['rezzminator/forward-compaction:plugins/forward-compaction', 'rezzminator/handoff-compaction:plugins/handoff-compaction'],
+    ['mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
+    ['Alexander-Tyagunov/magician:.', 'Alexander-Tyagunov/magician:extras/magician-hud'],
+    ['jurczykpawel/claude-code-mods:goal-meter', 'nateherkai/claude-code-mods:goal-meter'],
+  ]
+  const list = readDuplicates('data/duplicates.txt')
+  for (const [copy, keeper] of pairs) {
+    assert.equal(list.get(copy), keeper, copy)
+    const result = applyDuplicates([{ id: copy, kind: 'mod' }, { id: keeper, kind: 'mod' }], list)
+    assert.equal(result[0].kind, 'duplicate', copy)
+    assert.equal(result[0].duplicateOf, keeper, copy)
+    assert.equal(result[1].kind, 'mod', keeper)
+    for (const kind of [null, 'fixture', 'catalog', 'duplicate']) {
+      const unavailable = [{ id: copy, kind: 'mod' }]
+      if (kind) unavailable.push({ id: keeper, kind })
+      assert.equal(applyDuplicates(unavailable, list)[0].kind, 'mod', `${copy}: ${kind}`)
+    }
+  }
+  // Each retained alias of a renamed plugin ends at the plugin that counts.
+  const aliases = [
+    ['rezzminator/sub-agent-compact:plugins/forward-compaction', 'rezzminator/forward-compaction:plugins/forward-compaction', 'rezzminator/handoff-compaction:plugins/handoff-compaction'],
+    ['mihazip/adhd:plugins/usage-weather', 'mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
+  ]
+  for (const [alias, old, keeper] of aliases) {
+    const mods = applyDuplicates([{ id: alias, kind: 'duplicate', duplicateOf: old }, { id: old, kind: 'mod' }, { id: keeper, kind: 'mod' }], list)
+    assert.deepEqual(mods.map(mod => [mod.kind, mod.duplicateOf]), [['duplicate', old], ['duplicate', keeper], ['mod', undefined]], alias)
+  }
+})
+
 test('the crew API spike stays out without excluding installable mods or unrelated spikes', () => {
   const repo = 'PeterTing/claude-mod'
   for (const path of ['spikes/crew', 'spikes/crew/nested']) {
