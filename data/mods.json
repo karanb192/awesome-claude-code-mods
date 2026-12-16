@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4993,
+  "repos": 4997,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1247962,6 +1247962,778 @@
       "stars": 0,
       "pushedAt": "2026-12-15T14:45:19Z",
       "createdAt": "2026-12-10T10:55:33Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "koomai/claude-kit:plugins/agent-panel",
+      "repo": "koomai/claude-kit",
+      "path": "plugins/agent-panel",
+      "sourceCommit": "5264acb3b7e6c8a38e95416ca496145abb82bb73",
+      "sourceTree": "f0d1e7eed398ecabe494ace954467a170480d4c1",
+      "name": "agent-panel",
+      "description": "Agent panels and ping-pong planning with Claude subagents at a chosen model and effort",
+      "author": "koomai",
+      "homepage": "https://github.com/koomai/claude-kit",
+      "url": "https://github.com/koomai/claude-kit/tree/main/plugins/agent-panel",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "agent.offer",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "panel-stop"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "panel"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "pingpong"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__agent-panel__panel"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__agent-panel__pingpong"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__agent-panel__git"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__agent-panel__verdict"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__agent-panel__pingpong_merge"
+          }
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "panel-preset"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "panel-design"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "panel-view"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "panel-close"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "panel}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "pingpong}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "panel-preset}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "panel-design}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "panel-stop}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "panel-view}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput",
+            "props has {command": "panel-close}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "agent-panel"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.register",
+        "$.agent.spawn",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.list",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.process.run",
+        "$.prompt.submit",
+        "$.session.root",
+        "$.session.send",
+        "$.state.get",
+        "$.state.set",
+        "$.tool.register",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "claude-kit",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every prompt",
+        "every tool call",
+        "mcp__agent-panel__panel calls",
+        "mcp__agent-panel__pingpong calls",
+        "mcp__agent-panel__git calls",
+        "mcp__agent-panel__verdict calls",
+        "mcp__agent-panel__pingpong_merge calls"
+      ],
+      "draws": [
+        "CommandOutput",
+        "Pane"
+      ],
+      "stars": 4,
+      "pushedAt": "2026-12-14T14:13:51Z",
+      "createdAt": "2026-09-06T01:41:16Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "koomai/claude-kit:plugins/decisions",
+      "repo": "koomai/claude-kit",
+      "path": "plugins/decisions",
+      "sourceCommit": "5264acb3b7e6c8a38e95416ca496145abb82bb73",
+      "sourceTree": "88ad33ffb5cc166034f1d5bf69fe8b40d5dba496",
+      "name": "decisions",
+      "description": "A pane beside the chat that lists the session's open decisions, takes answers and comments, and sends them back to Claude",
+      "author": "koomai",
+      "homepage": "https://github.com/koomai/claude-kit",
+      "url": "https://github.com/koomai/claude-kit/tree/main/plugins/decisions",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "decisions"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__decisions__post"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__decisions__resolve"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "requestId": "decisions"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ToolUse",
+            "props has {tool": "mcp__decisions__post}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ToolUse",
+            "props has {tool": "mcp__decisions__resolve}"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "decisions"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.prompt.submit",
+        "$.state.get",
+        "$.state.set",
+        "$.tool.register",
+        "$.ui.focus",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "claude-kit",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "drives Claude",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "mcp__decisions__post calls",
+        "mcp__decisions__resolve calls"
+      ],
+      "draws": [
+        "ToolUse",
+        "Pane"
+      ],
+      "stars": 4,
+      "pushedAt": "2026-12-14T14:13:51Z",
+      "createdAt": "2026-09-06T01:41:16Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "parjanyaacoder/claudetones:.",
+      "repo": "parjanyaacoder/claudetones",
+      "path": ".",
+      "sourceCommit": "824fac0324332d823b4c5f973ce40fc600846b7a",
+      "sourceTree": "492abe72bb36fdbca072496c6c84375a139c0172",
+      "name": "claudetones",
+      "description": "Sound effects & notification sounds for Claude Code across Desktop & Terminal — 26 lifecycle hooks, 1,802 clips, 100% free & open source",
+      "author": "Parjanya Shukla",
+      "homepage": "https://www.claudetones.com",
+      "url": "https://github.com/parjanyaacoder/claudetones",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "turn.abort",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "permission.request",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "claudetones"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "oops"
+          }
+        }
+      ],
+      "calls": [
+        "$.audio.play",
+        "$.clock.after",
+        "$.command.register",
+        "$.store.get",
+        "$.store.set"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "claudetones",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "plays audio",
+          "persists state"
+        ]
+      },
+      "sees": [
+        "every tool call"
+      ],
+      "draws": [],
+      "stars": 4,
+      "pushedAt": "2026-12-15T20:13:39Z",
+      "createdAt": "2026-10-14T14:10:32Z",
+      "license": null,
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "maksam07/session-favorites:.",
+      "repo": "maksam07/session-favorites",
+      "path": ".",
+      "sourceCommit": "de32bc8cd37f11a5b5850b4017a35cf83dbd8055",
+      "sourceTree": "c08e0e6481f7fb14949a4c7c414ea303dec8d764",
+      "name": "session-favorites",
+      "description": "Mark Claude Code sessions as favorites with /fav and /unfav: favorites get a \"* \" name prefix, show up in /resume when you type *, and /favs lists them by project in a pane where you search, open and remove them",
+      "author": "maksam07",
+      "homepage": "https://github.com/maksam07/session-favorites",
+      "url": "https://github.com/maksam07/session-favorites",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.load",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "cd"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "fav"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "unfav"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "favs"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {}
+        },
+        {
+          "event": "ui.key",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "session-favorites",
+            "key": "delete|backspace"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "rename"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.command.register",
+        "$.command.run",
+        "$.env.get",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.process.run",
+        "$.session.id",
+        "$.session.info",
+        "$.session.load",
+        "$.session.root",
+        "$.session.surfaces",
+        "$.settings.read",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.ui.ask",
+        "$.ui.close",
+        "$.ui.copy",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "session-favorites",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "drives Claude",
+          "writes the clipboard",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "persists state",
+          "draws",
+          "other: $.session.load"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-13T19:51:26Z",
+      "createdAt": "2026-12-11T23:10:49Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "watagit/claude-code-pin:.",
+      "repo": "watagit/claude-code-pin",
+      "path": ".",
+      "sourceCommit": "6e36b19b22cf90b1e30602d00884053ecfcf95f4",
+      "sourceTree": "841b2abe526c686fa6171e8c69506d80536fdc2d",
+      "name": "pin",
+      "description": "Pick any of Claude's recent messages and pin it to a side pane",
+      "author": "watagit",
+      "homepage": "https://github.com/watagit/claude-code-pin",
+      "url": "https://github.com/watagit/claude-code-pin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "pin"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "unpin"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "pins"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "requestId": "pin-picker"
+          }
+        },
+        {
+          "event": "ui.key",
+          "matcher": {
+            "requestId": "pin-picker",
+            "key": "up|down"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AssistantMessage"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "pin-picker"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "pins"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.session.messages",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.ask",
+        "$.ui.close",
+        "$.ui.focus",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.scroll"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "claude-code-pin",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads the transcript",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AssistantMessage",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-13T04:01:25Z",
+      "createdAt": "2026-12-10T08:29:20Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
