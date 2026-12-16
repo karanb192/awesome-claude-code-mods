@@ -6437,6 +6437,7 @@
   "kirishimarisano-rgb--Mods-Claude-code-0-powerd-by-claude--context-gauge": {"id":"kirishimarisano-rgb/Mods-Claude-code-0-powerd-by-claude:context-gauge","to":"kirishimarisano-rgb--Claude-code-usage-context-cost-show--context-gauge"},
   "kirishimarisano-rgb--Mods-Claude-code-0-powerd-by-claude--widget-bridge": {"id":"kirishimarisano-rgb/Mods-Claude-code-0-powerd-by-claude:widget-bridge","to":"kirishimarisano-rgb--Claude-code-usage-context-cost-show--widget-bridge"},
   "kit-para-devs--mods--tablero-consumo": {"id":"kit-para-devs/mods:plugins/tablero-consumo"},
+  "kiycoh--loopscope--loopscope": {"id":"kiycoh/loopscope:."},
   "kiycoh--silica-core--silica-core": {"id":"kiycoh/silica-core:.","indexed":true},
   "kj-nakamura--claude-mods--context-remaining": {"id":"kj-nakamura/claude-mods:plugins/context-remaining"},
   "kjhq--haiku-compact--haiku-compact": {"id":"kjhq/haiku-compact:."},

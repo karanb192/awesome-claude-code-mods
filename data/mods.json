@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-01T19:41:47.280Z",
   "claudeVersion": "2.1.333",
-  "repos": 4999,
+  "repos": 5000,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1249028,6 +1249028,256 @@
       "stars": 0,
       "pushedAt": "2026-12-14T09:30:10Z",
       "createdAt": "2026-12-09T01:02:51Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "kiycoh/loopscope:.",
+      "repo": "kiycoh/loopscope",
+      "path": ".",
+      "sourceCommit": "de42b01ae68fa84183a2d5d7466e4d97336fb564",
+      "sourceTree": "bc5713f66b329630fccace6a9eb06b70567f78e3",
+      "name": "loopscope",
+      "description": "See what Claude Code is doing while it works, and get told when it is stuck in a loop. A live pane beside the chat shows which tool it is calling, what each turn costs, what fills the context, which files changed and who decided each permission. It only watches, and makes no network requests.",
+      "author": "kiycoh",
+      "homepage": "https://github.com/kiycoh/loopscope",
+      "url": "https://github.com/kiycoh/loopscope",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "loopscope"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "tool.judge",
+          "matcher": {}
+        },
+        {
+          "event": "agent.spawn",
+          "matcher": {}
+        },
+        {
+          "event": "agent.report",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "classic.SessionStart",
+          "matcher": {}
+        },
+        {
+          "event": "classic.UserPromptSubmit",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostToolUse",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostToolUseFailure",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostToolBatch",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PermissionDenied",
+          "matcher": {}
+        },
+        {
+          "event": "classic.Stop",
+          "matcher": {}
+        },
+        {
+          "event": "classic.StopFailure",
+          "matcher": {}
+        },
+        {
+          "event": "classic.Interrupt",
+          "matcher": {}
+        },
+        {
+          "event": "classic.SubagentStart",
+          "matcher": {}
+        },
+        {
+          "event": "classic.SubagentStop",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PreCompact",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostCompact",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AgentRow"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "StatusLine"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "loopscope"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "loopscope-diff"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.stat",
+        "$.process.run",
+        "$.session.id",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.scroll",
+        "$.ui.view"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.333",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "kiycoh",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "hooks/files.ts",
+                "line": 26
+              },
+              {
+                "file": "hooks/files.ts",
+                "line": 34
+              },
+              {
+                "file": "hooks/files.ts",
+                "line": 67
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads files",
+          "reads env vars",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "subagent spawns",
+        "compaction",
+        "classic hooks"
+      ],
+      "draws": [
+        "AgentRow",
+        "AbovePrompt",
+        "StatusLine",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-15T12:41:26Z",
+      "createdAt": "2026-12-08T19:46:54Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
