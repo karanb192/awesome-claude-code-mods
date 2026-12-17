@@ -242,3 +242,5 @@ mihazip/hyperfocus:plugins/usage-weather mihazip/hyperfocus:plugins/taximeter
 Alexander-Tyagunov/magician:. Alexander-Tyagunov/magician:extras/magician-hud
 # goal-meter at 0162dd4107d3226d9cff0ecc47b8c94f9501baea is Nate Herk's at 33a936f2ec6bbfea5a30a1a4d71d992487a5c769 with a two-line fix.
 jurczykpawel/claude-code-mods:goal-meter nateherkai/claude-code-mods:goal-meter
+# claude-mods' codex-imagegen at 8a85e07a6b9c3dca852e4345c3e9f83e2f556203 is the code of the standalone repository at 401e788a7aa493406c9acbcfb59de7789273f6d2, packed with the author's other mods.
+bngxyz/claude-mods:mods/codex-imagegen bngxyz/codex-imagegen:.
