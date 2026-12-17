@@ -1,264 +1,585 @@
 {
-  "checkedAt": "2026-11-30T03:33:37.562Z",
+  "checkedAt": "2026-12-17T12:08:13.124Z",
   "plugins": [
     {
-      "id": "r3dbars/transcripted:Tools/TranscriptedLive/claude-mod",
-      "repo": "r3dbars/transcripted",
-      "revision": "b6d7bb0be195a390852acfa5724686f35c5ddea2",
+      "id": "modu-ai/moai-adk:mods/moai-board",
+      "repo": "modu-ai/moai-adk",
+      "revision": "8ff06c0b41fe3a4e8b385552a9e8ee26ddae7fc3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "saadshahd/moo.md:hold",
+      "id": "modu-ai/moai-adk:mods/moai-status",
+      "repo": "modu-ai/moai-adk",
+      "revision": "8ff06c0b41fe3a4e8b385552a9e8ee26ddae7fc3",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "rsmdt/the-startup:plugins/start",
+      "repo": "rsmdt/the-startup",
+      "revision": "b06e721057089f917a88d220910e29dd8b5fb9e5",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "yonatangross/orchestkit:mods/promote-lights",
+      "repo": "yonatangross/orchestkit",
+      "revision": "7571ec2715d4891205265ef5933fd6fa0b515a18",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "localixai/tokendoctor:.",
+      "repo": "localixai/tokendoctor",
+      "revision": "bfb6304c04c23af95682ac134416d0c24894d7ae",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/memory-fork",
+      "repo": "ray-amjad/awesome-claude-code-function-hooks",
+      "revision": "7d1755256199d0903c3d13009f0d2dd9fb729b6b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "ray-amjad/claude-code-mods:plugins/memory-fork",
+      "repo": "ray-amjad/claude-code-mods",
+      "revision": "7d1755256199d0903c3d13009f0d2dd9fb729b6b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "drobins25/craft:.",
+      "repo": "drobins25/craft",
+      "revision": "5481d34855be17237aa427b1d4d56a698eb888ea",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "saadshahd/moo.md:hum",
       "repo": "saadshahd/moo.md",
-      "revision": "9af4ad740f0260272673bcd5dd159bddd5101b44",
+      "revision": "2242a922ceb9c9a8540868bc9707000d428f2dae",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "Nongfsq/frank-claude-cockpit:pr-pane",
-      "repo": "Nongfsq/frank-claude-cockpit",
-      "revision": "07dd0ba4b5715f9511b43a3328576c7a09dcdbe6",
+      "id": "melodic-software/claude-code-plugins:plugins/session-telemetry",
+      "repo": "melodic-software/claude-code-plugins",
+      "revision": "3662b97a1f7d0e35d3cacf67524bb49bf8d54e9c",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "p2p2sp/p2p2.claude:viber",
-      "repo": "p2p2sp/p2p2.claude",
-      "revision": "0edd9ca7cb586988bd48fa970919315cc1a35ef4",
+      "id": "bendrucker/claude:plugins/herdr",
+      "repo": "bendrucker/claude",
+      "revision": "e992289b8b35184a3b07eebfa0934f9dd5824a6f",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "p2p2sp/viber:viber",
-      "repo": "p2p2sp/viber",
-      "revision": "0edd9ca7cb586988bd48fa970919315cc1a35ef4",
+      "id": "Alexander-Tyagunov/magician:.",
+      "repo": "Alexander-Tyagunov/magician",
+      "revision": "fd3a66a31bf9cd0a6c0c65cfb12b09a58ac4c9d0",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "jmgirard/cairn:.",
-      "repo": "jmgirard/cairn",
-      "revision": "67ea80c9f5be47cc6f63ac437e5e9e8d1ed720a4",
+      "id": "alonbaron/claude-skills:mods/workflow-watch",
+      "repo": "alonbaron/claude-skills",
+      "revision": "95df5769456045c094eca4dc53cbf3bac346f69d",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "xsyetopz/claudetto:reports/2026-11-18-research/handover-probes/probe-a/p",
-      "repo": "xsyetopz/claudetto",
-      "revision": "b7c77db7c75706471b9bd1921b97dd390d1f90e3",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/ask-autopick",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "xsyetopz/claudetto:reports/2026-11-18-research/handover-probes/probe-j/p",
-      "repo": "xsyetopz/claudetto",
-      "revision": "b7c77db7c75706471b9bd1921b97dd390d1f90e3",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/commit-cadence",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "xsyetopz/claudetto:reports/2026-11-24-research/pin-2-1-329/reload/plugin",
-      "repo": "xsyetopz/claudetto",
-      "revision": "b7c77db7c75706471b9bd1921b97dd390d1f90e3",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/contract-watch",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "xsyetopz/dotclaude:reports/2026-11-18-research/handover-probes/probe-a/p",
-      "repo": "xsyetopz/dotclaude",
-      "revision": "b7c77db7c75706471b9bd1921b97dd390d1f90e3",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/council",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "xsyetopz/dotclaude:reports/2026-11-18-research/handover-probes/probe-j/p",
-      "repo": "xsyetopz/dotclaude",
-      "revision": "b7c77db7c75706471b9bd1921b97dd390d1f90e3",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/disk-janitor",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "xsyetopz/dotclaude:reports/2026-11-24-research/pin-2-1-329/reload/plugin",
-      "repo": "xsyetopz/dotclaude",
-      "revision": "b7c77db7c75706471b9bd1921b97dd390d1f90e3",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/doc-drift-watch",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "dayfinggg/anthropic-claude-code-agent-skills:plugins/concise",
-      "repo": "dayfinggg/anthropic-claude-code-agent-skills",
-      "revision": "d6a7da34dbd30c9c7e90af6b035af939e68fe8f5",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/edit-loop",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "badaniya/.stowed:claude/.claude/plugins/marketplaces/claude-plugins-official/plugins/code-modernization",
-      "repo": "badaniya/.stowed",
-      "revision": "443546497a2cca761c3de1777f81db98b1947411",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/flaky-memory",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "badaniya/.stowed:claude/.claude/plugins/marketplaces/claude-plugins-official/plugins/theme-examples",
-      "repo": "badaniya/.stowed",
-      "revision": "443546497a2cca761c3de1777f81db98b1947411",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/gemini-advisor",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "ChaseSunstrom/foreman:mods/foreman-ui",
-      "repo": "ChaseSunstrom/foreman",
-      "revision": "d015a72aa6b84903024c199d464641da57a395ea",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/gemini-compact",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "ChaseSunstrom/sampo:mods/foreman-ui",
-      "repo": "ChaseSunstrom/sampo",
-      "revision": "d015a72aa6b84903024c199d464641da57a395ea",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/gemini-core",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "robinade/claude-mods-ko:basic-claude",
-      "repo": "robinade/claude-mods-ko",
-      "revision": "8669db7af15628492b4be8a533da2d3333614f9f",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/gemini-plan-review",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "robinade/claude-mods-ko:idea-shelf",
-      "repo": "robinade/claude-mods-ko",
-      "revision": "8669db7af15628492b4be8a533da2d3333614f9f",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/gemini-review",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "robinade/claude-mods-ko:session-monitor",
-      "repo": "robinade/claude-mods-ko",
-      "revision": "8669db7af15628492b4be8a533da2d3333614f9f",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/mcp-doctor",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "robinade/claude-mods-ko:session-tracker",
-      "repo": "robinade/claude-mods-ko",
-      "revision": "8669db7af15628492b4be8a533da2d3333614f9f",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/orphan-server",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "alanrsoares/claude-mods:ste100",
-      "repo": "alanrsoares/claude-mods",
-      "revision": "d6c6bff307aee2b7f8c5619fc194573baed46b8c",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/output-flood",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "Egoushka/claude-mods:mods/handoff-autopilot",
-      "repo": "Egoushka/claude-mods",
-      "revision": "1385dfbc61977197ee243d900d6f48e041f5cdcb",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/prompt-offload",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "Gagaismo/orca-stack:mods/puente-gentle",
-      "repo": "Gagaismo/orca-stack",
-      "revision": "d8a6eaa4cddd1682f6f8cd857e10bef73ce0c384",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/storage-guard",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "monkfrodo/claude-mods:plugins/painel-controle",
-      "repo": "monkfrodo/claude-mods",
-      "revision": "cf72adb49c378f104ada3990535a683e83d07672",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/tool-coach",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "monkfrodo/claude-mods:plugins/time-agentes",
-      "repo": "monkfrodo/claude-mods",
-      "revision": "cf72adb49c378f104ada3990535a683e83d07672",
+      "id": "KilimcininKorOglu/claude-code-mods:plugins/ua-fallback",
+      "repo": "KilimcininKorOglu/claude-code-mods",
+      "revision": "a8f533e63d2eae96066871a32cd99167f188d8c3",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "netgfx/claude-clipboard-mod:plugins/clipboard-paste",
-      "repo": "netgfx/claude-clipboard-mod",
-      "revision": "49a319254734bcea9b5898a17e99da9ce61ebf28",
+      "id": "thkt/dotclaude:.ja/mods/redact",
+      "repo": "thkt/dotclaude",
+      "revision": "d147acb4afc8aeec92fbc5f3356d3d0ea8623820",
       "reason": "hook module no longer present in a fresh checkout"
     },
     {
-      "id": "ubunatic/harnez:canary/646-session-compact",
-      "repo": "ubunatic/harnez",
-      "revision": "4f435e87a779ad6a06af12c4e206254536e7e8f7",
+      "id": "thkt/dotclaude:mods/redact",
+      "repo": "thkt/dotclaude",
+      "revision": "d147acb4afc8aeec92fbc5f3356d3d0ea8623820",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "cookys/autopilot:docs/plans/evidence/2026-10-03-mods-spikes/artifacts/S4",
+      "repo": "cookys/autopilot",
+      "revision": "17b25fca9f23c092c115c8b3e43317312a4b3c0b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "cookys/autopilot:docs/plans/evidence/2026-10-06-tui-band/spike-plugin",
+      "repo": "cookys/autopilot",
+      "revision": "17b25fca9f23c092c115c8b3e43317312a4b3c0b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "luvpame/dotfiles:config/claude/mods/ascii-sharks-light",
+      "repo": "luvpame/dotfiles",
+      "revision": "e20bebb6d2350132f357a3f83e9e132cbab6e371",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "bengous/claude-code-plugins:vellum",
+      "repo": "bengous/claude-code-plugins",
+      "revision": "d2434a7ec966c6e51e8430c757ce6bbb9a19b77a",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "ukwhatn/.claude:skills/idle-compact",
+      "repo": "ukwhatn/.claude",
+      "revision": "67437a86f0457e8c832f68e61b8990da1da28fb7",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "leeovery/portal:.claude/skills/ledger-gates",
+      "repo": "leeovery/portal",
+      "revision": "ae923d56974bf3fa590d7d6736ab99687baed1c0",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "leeovery/portal:.claude/skills/ledger-gates-rows",
+      "repo": "leeovery/portal",
+      "revision": "ae923d56974bf3fa590d7d6736ab99687baed1c0",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "leeovery/portal:.claude/skills/workflow-gates",
+      "repo": "leeovery/portal",
+      "revision": "ae923d56974bf3fa590d7d6736ab99687baed1c0",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "leeovery/portal:.claude/skills/workflow-gates-rows",
+      "repo": "leeovery/portal",
+      "revision": "ae923d56974bf3fa590d7d6736ab99687baed1c0",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "llkhacquan/claude-mods:plugins/auto-approve",
+      "repo": "llkhacquan/claude-mods",
+      "revision": "b4de55e3a7cee9aef6134f0a56b39d1aa00ab4f3",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "llkhacquan/claude-mods:plugins/qboard",
+      "repo": "llkhacquan/claude-mods",
+      "revision": "b4de55e3a7cee9aef6134f0a56b39d1aa00ab4f3",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "llkhacquan/claude-mods:plugins/session-memory",
+      "repo": "llkhacquan/claude-mods",
+      "revision": "b4de55e3a7cee9aef6134f0a56b39d1aa00ab4f3",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "llkhacquan/claude-mods:plugins/sidebar",
+      "repo": "llkhacquan/claude-mods",
+      "revision": "b4de55e3a7cee9aef6134f0a56b39d1aa00ab4f3",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "florian101010/cache-meter:.",
+      "repo": "florian101010/cache-meter",
+      "revision": "46c25498f544daca57c15338dcd7227660103c2f",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "kuan0808/cliproxy-kit:mod/tests/claude-check/press",
+      "repo": "kuan0808/cliproxy-kit",
+      "revision": "8a6a6507a93f364bc22133eee117f9f555a2555e",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "leeovery/tick:.claude/skills/ledger-gates",
+      "repo": "leeovery/tick",
+      "revision": "9d2a122d489b0ac795985e57062f10f06563fa9a",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "leeovery/tick:.claude/skills/ledger-gates-rows",
+      "repo": "leeovery/tick",
+      "revision": "9d2a122d489b0ac795985e57062f10f06563fa9a",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "KitTran1307/kit-claude-mods:plugins/kit-pet",
+      "repo": "KitTran1307/kit-claude-mods",
+      "revision": "643484d5d3668e45a4b300f156e96d5016611fba",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "KitTran1307/kit-claude-mods:plugins/kit-safety",
+      "repo": "KitTran1307/kit-claude-mods",
+      "revision": "643484d5d3668e45a4b300f156e96d5016611fba",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "KitTran1307/kit-claude-mods:plugins/kit-themes",
+      "repo": "KitTran1307/kit-claude-mods",
+      "revision": "643484d5d3668e45a4b300f156e96d5016611fba",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "KitTran1307/kit-claude-mods:plugins/usage-bar",
+      "repo": "KitTran1307/kit-claude-mods",
+      "revision": "643484d5d3668e45a4b300f156e96d5016611fba",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "void2610/dotfiles:.claude/mods/ship-hud",
+      "repo": "void2610/dotfiles",
+      "revision": "ce71e07f0628f8707109ccb71daa01b6bde2d55f",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "zchee/claude-code-mods:mods/gateway-switch",
+      "repo": "zchee/claude-code-mods",
+      "revision": "4fa9389d8c30dcc9085d2115203c5fc70ea8834b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "allorders1studio/claude-code-mods:fehler-loop",
+      "repo": "allorders1studio/claude-code-mods",
+      "revision": "6e23fa5c1f8bc6b0836145c3b403035eaeecbd45",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "allorders1studio/claude-code-mods:todos",
+      "repo": "allorders1studio/claude-code-mods",
+      "revision": "6e23fa5c1f8bc6b0836145c3b403035eaeecbd45",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "allorders1studio/claude-code-mods:worktrees",
+      "repo": "allorders1studio/claude-code-mods",
+      "revision": "6e23fa5c1f8bc6b0836145c3b403035eaeecbd45",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "an80sPWNstar/claude-mods:matrix-rain",
+      "repo": "an80sPWNstar/claude-mods",
+      "revision": "bdf8b32f07cbd77d4e14d9eb8af635b20a5f504f",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "an80sPWNstar/claude-mods:token-meter",
+      "repo": "an80sPWNstar/claude-mods",
+      "revision": "bdf8b32f07cbd77d4e14d9eb8af635b20a5f504f",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "Black-coffe/litopys:.claude/mods/vulyk-pulse",
+      "repo": "Black-coffe/litopys",
+      "revision": "91ab6544dee0526898532e48eb94990780d98102",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "CristianRojas-SoftwareEngineer/Agent-Voice-InterConnector:.",
+      "repo": "CristianRojas-SoftwareEngineer/Agent-Voice-InterConnector",
+      "revision": "8a83932225db16527cea22bd8d0fc3507b44e0c4",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "CristianRojas-SoftwareEngineer/claude-voice-interconnector:.",
+      "repo": "CristianRojas-SoftwareEngineer/claude-voice-interconnector",
+      "revision": "8a83932225db16527cea22bd8d0fc3507b44e0c4",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "CristianRojas-SoftwareEngineer/EvolutiveX-Agents:.",
+      "repo": "CristianRojas-SoftwareEngineer/EvolutiveX-Agents",
+      "revision": "8a83932225db16527cea22bd8d0fc3507b44e0c4",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "elijah-rou/agent-kit:claude/mods/trial-tools",
+      "repo": "elijah-rou/agent-kit",
+      "revision": "5f779fb23b013391ff82041400bb436b3b4f2cac",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "fllag/claude-mods:semana",
+      "repo": "fllag/claude-mods",
+      "revision": "dd9c45a593c357c88c6b6d3ea8d709f2cb6447d8",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "GambetaClub/claude-mods:.",
+      "repo": "GambetaClub/claude-mods",
+      "revision": "4ddf221383ff8c984f0e5a1f64ec9eafe6ac9b62",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "GambetaClub/model-router:.",
+      "repo": "GambetaClub/model-router",
+      "revision": "4ddf221383ff8c984f0e5a1f64ec9eafe6ac9b62",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "MarcusJellinghaus/claude-mode-gate:.",
+      "repo": "MarcusJellinghaus/claude-mode-gate",
+      "revision": "01735588d2e067753ba32b831a6c8e8157895dad",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "mashabek/claude-mods:plugins/projector",
+      "repo": "mashabek/claude-mods",
+      "revision": "ad4db762f8541497622758b95fe9527f409ae731",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "mashabek/claude-mods:plugins/secret-mask",
+      "repo": "mashabek/claude-mods",
+      "revision": "ad4db762f8541497622758b95fe9527f409ae731",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "mashabek/skills:plugins/projector",
+      "repo": "mashabek/skills",
+      "revision": "ad4db762f8541497622758b95fe9527f409ae731",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "mashabek/skills:plugins/secret-mask",
+      "repo": "mashabek/skills",
+      "revision": "ad4db762f8541497622758b95fe9527f409ae731",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "mihazip/adhd:plugins/usage-weather",
+      "repo": "mihazip/adhd",
+      "revision": "72bce13d4d530bc87195f7bbe3e7996e1dcc9326",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "mihazip/hyperfocus:plugins/usage-weather",
+      "repo": "mihazip/hyperfocus",
+      "revision": "72bce13d4d530bc87195f7bbe3e7996e1dcc9326",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "nonbiri1004/baibai-mods:puppy-console",
+      "repo": "nonbiri1004/baibai-mods",
+      "revision": "f86db75b61c4c16c15cb0f9abf7a849ccc6fe196",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "nonbiri1004/puppy-mods:puppy-console",
+      "repo": "nonbiri1004/puppy-mods",
+      "revision": "f86db75b61c4c16c15cb0f9abf7a849ccc6fe196",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "rezzminator/forward-compaction:plugins/forward-compaction",
+      "repo": "rezzminator/forward-compaction",
+      "revision": "ddeafbe8859ac121b2be486d15c50f11f49e3445",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "rezzminator/sub-agent-compact:plugins/forward-compaction",
+      "repo": "rezzminator/sub-agent-compact",
+      "revision": "ddeafbe8859ac121b2be486d15c50f11f49e3445",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "shou6/claude-mods:pr-watch",
+      "repo": "shou6/claude-mods",
+      "revision": "e7f3cd743fbc4b6e238f857f2609249d4f76222b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "shou6/claude-mods:work-ledger",
+      "repo": "shou6/claude-mods",
+      "revision": "e7f3cd743fbc4b6e238f857f2609249d4f76222b",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "skypedumont/claude-code-mods:fehler-loop",
+      "repo": "skypedumont/claude-code-mods",
+      "revision": "6e23fa5c1f8bc6b0836145c3b403035eaeecbd45",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "skypedumont/claude-code-mods:todos",
+      "repo": "skypedumont/claude-code-mods",
+      "revision": "6e23fa5c1f8bc6b0836145c3b403035eaeecbd45",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "skypedumont/claude-code-mods:worktrees",
+      "repo": "skypedumont/claude-code-mods",
+      "revision": "6e23fa5c1f8bc6b0836145c3b403035eaeecbd45",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "tomoyankun/claude-mods-plugins:mods/notify-on-wait",
+      "repo": "tomoyankun/claude-mods-plugins",
+      "revision": "5af188f178cd8eb7422ced883cc5da4e919ae601",
+      "reason": "hook module no longer present in a fresh checkout"
+    },
+    {
+      "id": "tomoyankun/oziji-claude-plugins:mods/notify-on-wait",
+      "repo": "tomoyankun/oziji-claude-plugins",
+      "revision": "5af188f178cd8eb7422ced883cc5da4e919ae601",
       "reason": "hook module no longer present in a fresh checkout"
     }
   ],
   "repos": [
     {
-      "repo": "3DMolier/3D-Models",
-      "revision": "c3010dc8be69ffa2293de23d60193add54b6a703",
+      "repo": "alonbaron/claude-skills",
+      "revision": "95df5769456045c094eca4dc53cbf3bac346f69d",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "badaniya/.stowed",
-      "revision": "443546497a2cca761c3de1777f81db98b1947411",
+      "repo": "Black-coffe/litopys",
+      "revision": "91ab6544dee0526898532e48eb94990780d98102",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "blauwtje/exo",
-      "revision": "0f47a958f457e17202c104040b0915400319f09f",
+      "repo": "DylanMerigaud/trimwrit",
+      "revision": "3fd764901469680e003d6b10d034de9d3c4c55cf",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "cpeaustriajc/cj-stack",
-      "revision": "2299f97ed76ac5fa26f41bf6f6d27c21c33494a8",
+      "repo": "elijah-rou/agent-kit",
+      "revision": "5f779fb23b013391ff82041400bb436b3b4f2cac",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "cpeaustriajc/dotfiles",
-      "revision": "2299f97ed76ac5fa26f41bf6f6d27c21c33494a8",
+      "repo": "fllag/claude-mods",
+      "revision": "dd9c45a593c357c88c6b6d3ea8d709f2cb6447d8",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "daanqq/agent-config",
-      "revision": "2ff6725cb27eb312290853775d44a64c813b9064",
+      "repo": "leeovery/portal",
+      "revision": "ae923d56974bf3fa590d7d6736ab99687baed1c0",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "hsuanshao/AgentMemory",
-      "revision": "ef0cf52e2c39367f2ebbe1f7efc08115b2d6ff20",
+      "repo": "leeovery/tick",
+      "revision": "9d2a122d489b0ac795985e57062f10f06563fa9a",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "jmgirard/cairn",
-      "revision": "67ea80c9f5be47cc6f63ac437e5e9e8d1ed720a4",
+      "repo": "thkt/dotclaude",
+      "revision": "d147acb4afc8aeec92fbc5f3356d3d0ea8623820",
       "reason": "no hook modules in a fresh checkout"
     },
     {
-      "repo": "mthds-ai/mthds-plugins",
-      "revision": "4d31448867a069f7700cdc5f66891dbda777e357",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "p2p2sp/p2p2.claude",
-      "revision": "0edd9ca7cb586988bd48fa970919315cc1a35ef4",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "p2p2sp/viber",
-      "revision": "0edd9ca7cb586988bd48fa970919315cc1a35ef4",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "qwang07/milestone-mod",
-      "revision": "2f55aeaa292a750a93762944405e2066f738b0ff",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "r3dbars/transcripted",
-      "revision": "b6d7bb0be195a390852acfa5724686f35c5ddea2",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "rjmurillo/ai-agents",
-      "revision": "85545aea38f199af2ee0fe443a8d41e756f96556",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "superfly/sprites-claude-plugin",
-      "revision": "f610489b71dfe65f1aafb7ca72a9b4eebc7e023e",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "thaithienvanid/aidd",
-      "revision": "950ca1aedd4484d12af26134cf711f77f4e35611",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "tomada1114/tomada-claude-plugins",
-      "revision": "5cc1860d456872ffe8fccc76695ea84b7609b91e",
-      "reason": "no hook modules in a fresh checkout"
-    },
-    {
-      "repo": "ubunatic/harnez",
-      "revision": "4f435e87a779ad6a06af12c4e206254536e7e8f7",
+      "repo": "ukwhatn/.claude",
+      "revision": "67437a86f0457e8c832f68e61b8990da1da28fb7",
       "reason": "no hook modules in a fresh checkout"
     }
   ]
