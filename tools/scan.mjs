@@ -154,16 +154,6 @@ await Promise.all(Array.from({ length: Math.min(CONCURRENCY, repos.length) }, as
     byRepo[i] = await scanRepo(repos[i])
   }
 }))
-// A validator that timed out or crashed while many ran at once usually answers when it runs alone, so a
-// repository with such a result is inspected once more, by itself, before the unknown result counts.
-for (const [i, repo] of repos.entries()) {
-  if (!byRepo[i].some(mod => mod.validate.status === 'unknown')) continue
-  console.log(`retrying ${repo}: a validation did not finish`)
-  // --clones keeps the first checkout, and clone() refuses a folder that already exists.
-  rmSync(join(CLONES, repo.replace('/', '__')), { recursive: true, force: true })
-  const again = await scanRepo(repo)
-  if (again.length) byRepo[i] = again
-}
 let mods = byRepo.flat()
 console.log(`scanned ${repos.length} repos in ${Math.round((Date.now() - started) / 1000)}s, ${CONCURRENCY} at a time; ${reused} unchanged since a cached scan; checkouts held ${Math.round(downloadedKb / 1024)} MB`)
 if (inspectionFailures.size) console.error(`inspection incomplete for ${inspectionFailures.size} repositories: ${repos.filter(repo => inspectionFailures.has(repo)).join(', ')}`)
