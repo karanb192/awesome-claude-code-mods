@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/Oualid0/claude-mods">Oualid0/claude-mods</a></p>
 <p class="lede">A dark look for the Claude desktop app: a small neon solar system with soft trails in turquoise and purple</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">neon-orbit reaches L0 (draws and remembers) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 2</li><li>API methods referenced: 4</li><li>Access from classified calls: L0, draws and remembers: draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">neon-orbit reaches L0 (draws and remembers) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 2</li><li>API methods referenced: 5</li><li>Access from classified calls: L0, draws and remembers: draws</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install neon-orbit --marketplace Oualid0/claude-mods</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L0 Draws &amp; remembers</span><span class="track" aria-label="Reach level 0: Draws & remembers"><i class="on l0"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="labels">draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -25,13 +25,13 @@
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
     <dt>Hooks</dt><dd><code>session.start, ui.render {component=Backdrop}</code></dd>
-    <dt>API calls</dt><dd><code>$.theme.set, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.session.surfaces, $.theme.set, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/Oualid0/claude-mods/tree/ce23b53163349f05bb2f5927f937a0d0f2c26bc1"><code>ce23b5316334</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/Oualid0/claude-mods/blob/ce23b53163349f05bb2f5927f937a0d0f2c26bc1/.claude-plugin/marketplace.json">claude-mods</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/Oualid0/claude-mods/tree/5517fb1294da6441ab072f38c85cf30efa624f6d"><code>5517fb1294da</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/Oualid0/claude-mods/blob/5517fb1294da6441ab072f38c85cf30efa624f6d/.claude-plugin/marketplace.json">claude-mods</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 <section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">More from Oualid0/claude-mods</h2><ul><li><a href="/mods/Oualid0--claude-mods--agent-board/">agent-board</a><span>A row above the prompt for the subagents Claude starts: running and done per model, a token bar, and a workin…</span></li><li><a href="/mods/Oualid0--claude-mods--usage-ring/">usage-ring</a><span>A band above the prompt for your limits, this chat's context, prompt cache and todos, and its token total and…</span></li></ul></section>
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/Oualid0--claude-mods--neon-orbit-reach.svg" alt="Reach badge for neon-orbit"> <img src="/badges/Oualid0--claude-mods--neon-orbit-validates.svg" alt="Validation badge for neon-orbit"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/Oualid0--claude-mods--neon-orbit-reach.svg)](https://mods.aidojo.si/mods/Oualid0--claude-mods--neon-orbit/)
