@@ -10,6 +10,7 @@ const NOT_A_MOD = [/\/tests?\//, /\/fixtures?\//, /\/probes?\//, /\/examples?\//
 const REPO_FIXTURES = new Map([
   ['alexei-led/claude-router', /^experiments\/fork-effort-check(?:\/|$)/],
   ['andrey342/foreman', /^spike\/(?:mod|v02)(?:\/|$)/],
+  ['arm-pz/skills-site', /^reports\/runs\/\d{4}-\d{2}-\d{2}\/[^/]+\/files\/mods(?:\/|$)/],
   ['beasaltfish/idle-arcade', /^plugins\/(?:_probe|_shared-tests)(?:\/|$)/],
   ['capibara-html/guildflow', /^poc\/plugin(?:\/|$)/],
   ['cdeust/claude-mods', /^scripts\/replay-dispatch(?:\/|$)/],
