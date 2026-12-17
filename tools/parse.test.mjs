@@ -1019,6 +1019,7 @@ test('confirmed December moves and copies count their keeper only while it exist
     ['mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
     ['Alexander-Tyagunov/magician:.', 'Alexander-Tyagunov/magician:extras/magician-hud'],
     ['jurczykpawel/claude-code-mods:goal-meter', 'nateherkai/claude-code-mods:goal-meter'],
+    ['bngxyz/claude-mods:mods/codex-imagegen', 'bngxyz/codex-imagegen:.'],
   ]
   const list = readDuplicates('data/duplicates.txt')
   for (const [copy, keeper] of pairs) {
