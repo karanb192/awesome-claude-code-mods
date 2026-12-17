@@ -92,5 +92,6 @@ Maintained by [Karan Bansal](https://karanbansal.in/), who writes [engineering a
 
 - [claude-code-hooks](https://github.com/karanb192/claude-code-hooks) - Shell-hook plugins for safety, cost, observability and productivity, the layer mods are replacing.
 - [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) - The general Claude Code list.
+- [moss-configs](https://github.com/Evergre7n/moss-configs) - Drop-in Claude Code, Cursor, Cline, Cherry Studio, Continue and Open WebUI configs for MOSS, one OpenAI/Anthropic-compatible key for 42 models.
 
 [catalogue]: https://mods.aidojo.si/#directory
