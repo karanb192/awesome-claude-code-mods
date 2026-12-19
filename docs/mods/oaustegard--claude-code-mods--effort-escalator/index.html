@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/oaustegard/claude-code-mods">oaustegard/claude-code-mods</a></p>
 <p class="lede">Raises the rest of a turn to xhigh when the escalating-effort skill is invoked, and shows the effort each request goes out at</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">effort-escalator reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 7</li><li>Access from classified calls: L3, network: network, writes files, reads env vars, reads the transcript, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">effort-escalator reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 4</li><li>API methods referenced: 8</li><li>Access from classified calls: L3, network: network, writes files, reads env vars, reads the transcript, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">network, writes files, reads env vars, reads the transcript, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -25,12 +25,12 @@
 
     <dt>Observed events</dt><dd>every prompt, Skill calls, every tool call</dd>
     <dt>Hooks</dt><dd><code>prompt.submit, turn.step, tool.call {tool=Skill}, tool.call, turn.complete</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.sleep, $.env.get, $.fs.write, $.http.fetch, $.session.messages, $.ui.status, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.sleep, $.env.get, $.fs.write, $.http.fetch, $.session.messages, $.session.model, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/oaustegard/claude-code-mods/tree/ed22fe1c81869fb431ceb7741b70942a3e32c32e"><code>ed22fe1c8186</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/oaustegard/claude-code-mods/tree/0fbc2f19100b6fa58421169ce0ea5695aea31c23"><code>0fbc2f19100b</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 <section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">More from oaustegard/claude-code-mods</h2><ul><li><a href="/mods/oaustegard--claude-code-mods--model-advisor/">model-advisor</a><span>Classifies a session's first prompt with Jev and, when it needs a stronger model than the session is on, offe…</span></li><li><a href="/mods/oaustegard--claude-code-mods--tripwire/">tripwire</a><span>Catches recurring agent failures from past transcripts: whole-disk find, foreground poll loops, errors masked…</span></li><li><a href="/mods/oaustegard--claude-code-mods--usage-dollars/">usage-dollars</a><span>Shows spend in dollars for today and the month so far against a monthly budget, in the status line and /spend</span></li></ul></section>
