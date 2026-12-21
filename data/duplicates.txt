@@ -244,3 +244,15 @@ Alexander-Tyagunov/magician:. Alexander-Tyagunov/magician:extras/magician-hud
 jurczykpawel/claude-code-mods:goal-meter nateherkai/claude-code-mods:goal-meter
 # claude-mods' codex-imagegen at 8a85e07a6b9c3dca852e4345c3e9f83e2f556203 is the code of the standalone repository at 401e788a7aa493406c9acbcfb59de7789273f6d2, packed with the author's other mods.
 bngxyz/claude-mods:mods/codex-imagegen bngxyz/codex-imagegen:.
+# bahaospanov/skills moved every mod into mods/ in f39226a5235fd70459304c354e1c7c41fbb1dc38.
+bahaospanov/skills:git-gates bahaospanov/skills:mods/git-gates
+bahaospanov/skills:git-tidy bahaospanov/skills:mods/git-tidy
+bahaospanov/skills:lean-comments bahaospanov/skills:mods/lean-comments
+bahaospanov/skills:lean-docs bahaospanov/skills:mods/lean-docs
+bahaospanov/skills:lean-scripts bahaospanov/skills:mods/lean-scripts
+bahaospanov/skills:lean-tests bahaospanov/skills:mods/lean-tests
+bahaospanov/skills:traffic-light bahaospanov/skills:mods/traffic-light
+# xray-mod moved its plugin into plugins/xray-mod in 38a4f295732d27283343361f10de9a313b6f7fd8.
+jagp/xray-mod:. jagp/xray-mod:plugins/xray-mod
+# m3l-prompt-optimizer vendors subagent-rows from m3l-groundwork, its source ("update groundwork baseline", 7cffe8ef).
+monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
