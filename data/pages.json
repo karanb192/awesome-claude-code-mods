@@ -9454,6 +9454,7 @@
   "soenkenils--claude-code-mods--token-weather": {"id":"soenkenils/claude-code-mods:token-weather"},
   "sofanaja44--slash--slash": {"id":"sofanaja44/slash:."},
   "sofimoshe-ctrl--claude-mods--fluffies": {"id":"sofimoshe-ctrl/claude-mods:fluffies"},
+  "sofumel--reinwatch--reinwatch": {"id":"sofumel/reinwatch:.","indexed":true},
   "sohi2212--claude-agent-radar--agent-radar": {"id":"sohi2212/claude-agent-radar:."},
   "sohryuu101--fast-jev-compaction--fast-jev-compaction": {"id":"sohryuu101/fast-jev-compaction:."},
   "sohryuu101--jev-vault-gate--jev-vault-gate": {"id":"sohryuu101/jev-vault-gate:."},

@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-23T07:30:31.793Z",
   "claudeVersion": "2.1.357",
-  "repos": 5309,
+  "repos": 5310,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1339635,6 +1339635,172 @@
       "stars": 1,
       "pushedAt": "2026-12-08T14:53:25Z",
       "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "sofumel/reinwatch:.",
+      "repo": "sofumel/reinwatch",
+      "path": ".",
+      "sourceCommit": "80cbade4fd60df8507d708eb96d876d8704dfafa",
+      "sourceTree": "9e62c3d0ee583aa524092bcfd97db886fa29f1ff",
+      "name": "reinwatch",
+      "description": "A token and runaway watchdog for the subagents, teammates and workflow agents Claude Code runs: per-agent tokens, warnings, notifications and history, with a way to stop one.",
+      "author": "sofumel",
+      "homepage": "https://github.com/sofumel/reinwatch",
+      "url": "https://github.com/sofumel/reinwatch",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "reinwatch"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "reinwatch"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "agent.spawn",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {
+            "agentId": "/\".\"/"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "agentId": "/\".\"/"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "agentId": "/\".\"/"
+          }
+        },
+        {
+          "event": "tool.run",
+          "matcher": {
+            "agentId": "/\".\"/"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.session.send",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.invalidate",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast",
+        "$.ui.view"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "reinwatch",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "hooks/fingerprint.ts",
+                "line": 36
+              },
+              {
+                "file": "hooks/fingerprint.ts",
+                "line": 37
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "drives Claude",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "subagent spawns",
+        "every tool call"
+      ],
+      "draws": [
+        "Pane",
+        "AbovePrompt"
+      ],
+      "stars": 3,
+      "pushedAt": "2026-12-10T01:48:02Z",
+      "createdAt": "2026-11-11T04:08:08Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
