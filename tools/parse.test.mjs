@@ -1019,6 +1019,9 @@ test('confirmed December moves and copies count their keeper only while it exist
     ['mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
     ['Alexander-Tyagunov/magician:.', 'Alexander-Tyagunov/magician:extras/magician-hud'],
     ['jurczykpawel/claude-code-mods:goal-meter', 'nateherkai/claude-code-mods:goal-meter'],
+    ...['git-gates', 'git-tidy', 'lean-comments', 'lean-docs', 'lean-scripts', 'lean-tests', 'traffic-light'].map(name => [`bahaospanov/skills:${name}`, `bahaospanov/skills:mods/${name}`]),
+    ['jagp/xray-mod:.', 'jagp/xray-mod:plugins/xray-mod'],
+    ['monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows', 'monte3l/m3l-groundwork:.claude/skills/subagent-rows'],
     ['bngxyz/claude-mods:mods/codex-imagegen', 'bngxyz/codex-imagegen:.'],
   ]
   const list = readDuplicates('data/duplicates.txt')
@@ -1271,6 +1274,23 @@ test('the reclassify command reads the old rules from a commit and writes only r
   const mods = JSON.parse(readFileSync(join(root, 'data/mods.json'), 'utf8')).mods
   assert.deepEqual(mods.map(m => [m.id, m.kind, m.duplicateOf]), [['o/a:.', 'duplicate', 'o/b:x'], ['o/b:x', 'mod', undefined], ['o/c:.', 'mod', undefined]])
   assert.notEqual(spawnSync(process.execPath, ['tools/reclassify.mjs', '--base', 'main'], { cwd: root, encoding: 'utf8' }).status, 0)
+})
+
+test('whole test-bench and experiment folders are fixtures while the products beside them count', () => {
+  const folders = [
+    ['synaptik-app/synaptik', ['testbench/fault-mod', 'testbench/neighbour-mod']],
+    ...['ysys143/conjev', 'ysys143/context-harness'].map(repo => [repo, ['experiments/fold-recovery/chx', 'experiments/long-task/device_fixture', 'experiments/long-task/device_sink', 'experiments/long-task/observer']]),
+  ]
+  for (const [repo, paths] of folders) {
+    for (const path of paths) {
+      assert.equal(kindOf(repo, path, {}), 'fixture', `${repo}:${path}`)
+      assert.equal(kindOf(repo.toUpperCase(), path, {}), 'fixture', `${repo}:${path}`)
+      assert.equal(kindOf(repo, path, {}, new Set(), new Set([`${repo}:${path}`])), 'mod', `${repo}:${path}`)
+    }
+  }
+  for (const [repo, path] of [['synaptik-app/synaptik', 'hosts/claude-code'], ['synaptik-app/synaptik', 'testbenches/x'], ['ysys143/conjev', '.'], ['ysys143/conjev', 'mods/experiments'], ['ysys143/context-harness', '.'], ['another/product', 'testbench/fault-mod']]) {
+    assert.equal(kindOf(repo, path, {}), 'mod', `${repo}:${path}`)
+  }
 })
 
 test('hwanyong verification probes are fixtures beside the shipped mods', () => {
