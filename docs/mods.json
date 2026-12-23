@@ -338921,7 +338921,7 @@
       "author": "cephalofoil",
       "homepage": "https://github.com/cephalofoil/kitt",
       "url": "https://github.com/cephalofoil/kitt/tree/master/pr-watch",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -339077,7 +339077,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.351",
         "errors": []
-      }
+      },
+      "duplicateOf": "cephalofoil/kitt:plugin"
     },
     {
       "id": "cesarnml/speakit:mod",
@@ -470451,7 +470452,7 @@
       "author": "simota",
       "homepage": "https://github.com/simota/claude-mods",
       "url": "https://github.com/simota/claude-mods/tree/main/mods/review-mods",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -470591,7 +470592,8 @@
         "status": "passed",
         "claudeVersion": "2.1.351",
         "errors": []
-      }
+      },
+      "duplicateOf": "simota/claude-mods:mods/bug-review"
     },
     {
       "id": "simota/claude-mods:mods/rule-promote",
@@ -984110,7 +984112,7 @@
       "author": "Sujeet Kc",
       "homepage": "https://github.com/kcsujeet/kc-claude-kit",
       "url": "https://github.com/kcsujeet/kc-claude-kit/tree/main/plugins/kc-usage-band",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -984205,7 +984207,8 @@
         "status": "passed",
         "claudeVersion": "2.1.351",
         "errors": []
-      }
+      },
+      "duplicateOf": "kcsujeet/kc-claude-kit:plugins/kc-status-bar"
     },
     {
       "id": "ke11/claude-mods:pixbar",
