@@ -3658,6 +3658,7 @@
   "akagaya--claude-code-mods--token-limit": {"id":"akagaya/claude-code-mods:plugins/token-limit"},
   "akaike-byob--cache-boom--cache-boom": {"id":"akaike-byob/cache-boom:."},
   "akaike-byob--cache-warmer--cache-warmer": {"id":"akaike-byob/cache-warmer:."},
+  "akalongman--claude-laterbox--laterbox": {"id":"akalongman/claude-laterbox:."},
   "akasecurity--ai-tc--aka": {"id":"akasecurity/ai-tc:plugins/claude-code","indexed":true},
   "akaz01--claude-mods--agent-board": {"id":"akaz01/claude-mods:plugins/agent-board"},
   "akaz01--claude-mods--auto-model": {"id":"akaz01/claude-mods:plugins/auto-model"},
