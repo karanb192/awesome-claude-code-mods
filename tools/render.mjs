@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, rmSync
 import { LEVEL_NAMES, grade, hasFootprint } from './grade.mjs'
 import { renderSite, renderSitemap, renderRobots, renderLlms, reviewNotes, css, browseKeys, lowerBound } from './site.mjs'
 import { renderBrowsePage } from './browse.mjs'
-import { assignPages, formatRegistry, idOf, indexedPages, readRegistry, renderModPage, renderNotFound, renderRedirect } from './pages.mjs'
+import { assignPages, formatRegistry, idOf, indexedPages, readRegistry, renderModPage, renderNotFound, renderRedirect, renderUncounted, uncountedPages } from './pages.mjs'
 import { siteAnchors } from './slug.mjs'
 import { readDuplicates } from './dedupe.mjs'
 import { ACCESS_PATH, renderAccessPage } from './access.mjs'
@@ -151,7 +151,8 @@ mkdirSync('docs/directory')
 parts.forEach((part, i) => { checkSize(`docs/directory/${i + 1}.json`, part); writeFileSync(`docs/directory/${i + 1}.json`, part + '\n') })
 writeFileSync('docs/mods.json', JSON.stringify(data, null, 2) + '\n')
 // Everything under docs/mods/ is generated, so a folder this render does not write belongs to a retired mod.
-const pageFolders = new Set([...identity.pages.values(), ...identity.redirects.keys()])
+const uncounted = uncountedPages(identity, data.mods)
+const pageFolders = new Set([...identity.pages.values(), ...identity.redirects.keys(), ...uncounted.keys()])
 for (const entry of readdirSync('docs/mods')) if (!pageFolders.has(entry)) rmSync(`docs/mods/${entry}`, { recursive: true, force: true })
 if (new Set(identity.pages.values()).size !== records.length) throw new Error('two mods were given the same page path')
 for (const m of records) {
@@ -163,6 +164,10 @@ for (const m of records) {
 for (const [from, to] of identity.redirects) {
   mkdirSync(`docs/mods/${from}`, { recursive: true })
   writeFileSync(`docs/mods/${from}/index.html`, renderRedirect(to))
+}
+for (const [page, m] of uncounted) {
+  mkdirSync(`docs/mods/${page}`, { recursive: true })
+  writeFileSync(`docs/mods/${page}/index.html`, renderUncounted(m, (byRepo.get(m.repo) ?? []).map(other => ({ mod: other, slug: pageOf(other) }))))
 }
 writeFileSync('docs/site.css', css + readFileSync(new URL('./page.css', import.meta.url), 'utf8'))
 mkdirSync('docs/browse', { recursive: true })

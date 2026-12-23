@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { accessLine, assignPages, describable, formatRegistry, indexedPages, installLine, readRegistry, renderModPage, renderRedirect, scanSummary } from './pages.mjs'
+import { accessLine, assignPages, describable, formatRegistry, indexedPages, installLine, readRegistry, renderModPage, renderRedirect, renderUncounted, scanSummary, uncountedPages } from './pages.mjs'
 import { grade } from './grade.mjs'
 import { verifyScanPages } from './verify-scan-pages.mjs'
 
@@ -254,6 +254,16 @@ test('a redirect stub sends visitors and crawlers to the keeper', () => {
   const html = renderRedirect('new--name--tool')
   assert.match(html, /<meta http-equiv="refresh" content="0; url=\/mods\/new--name--tool\/">/)
   assert.match(html, /<link rel="canonical" href="https:\/\/mods\.aidojo\.si\/mods\/new--name--tool\/">/)
+})
+
+test('only published paths of records filed as uncounted get an explanatory page', () => {
+  const clip = mod('a/one', 'clip'), old = mod('a/one', 'old', { kind: 'duplicate', duplicateOf: clip.id })
+  const kit = mod('A/One', 'kit', { kind: 'fixture' }), never = mod('a/one', 'never', { kind: 'catalog' })
+  const result = assign([clip], { old: { id: old.id }, kit: { id: 'a/one:kit' }, gone: { id: 'a/one:gone' } }, [clip, old, kit, never])
+  assert.deepEqual([...uncountedPages(result, [clip, old, kit, never])], [['kit', kit]])
+  const pointed = assign([clip], { kit: { id: 'a/one:kit', to: 'a--one--clip' }, 'a--one--clip': { id: clip.id } }, [clip, kit])
+  assert.equal(uncountedPages(pointed, [clip, kit]).size, 0, 'a hand-set redirect wins')
+  assert.doesNotMatch(renderUncounted({ ...kit, name: '<img src=x>' }), /<img src=x>/)
 })
 
 test('a mod page offers README badges that link back to it, and built-ins do not', () => {
