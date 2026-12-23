@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-23T07:30:31.793Z",
   "claudeVersion": "2.1.357",
-  "repos": 5305,
+  "repos": 5307,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1338199,6 +1338199,453 @@
       "stars": 0,
       "pushedAt": "2026-12-20T20:51:09Z",
       "createdAt": "2026-10-15T06:30:10Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "nk-batman21/afar:plugin",
+      "repo": "nk-batman21/afar",
+      "path": "plugin",
+      "sourceCommit": "9f0d5cd6c82c532d2a356361d4904bafe95f92cf",
+      "sourceTree": "9d75379970620fcbaefc47962698fb3b61ded179",
+      "name": "afar",
+      "description": "Control your Claude Code sessions from your phone and let Claude work in your real, signed-in Chrome. End-to-end encrypted, no new logins on the phone or in Chrome.",
+      "author": "nk-batman21",
+      "homepage": "https://github.com/nk-batman21/afar",
+      "url": "https://github.com/nk-batman21/afar/tree/main/plugin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {
+            "surface": "terminal|desktop|null"
+          }
+        },
+        {
+          "event": "classic.SessionStart",
+          "matcher": {}
+        },
+        {
+          "event": "classic.UserPromptSubmit",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PostModelSwitch",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "rename"
+          }
+        },
+        {
+          "event": "session.*",
+          "matcher": {
+            "status": "idle|busy|waiting"
+          }
+        },
+        {
+          "event": "classic.Elicitation",
+          "matcher": {}
+        },
+        {
+          "event": "classic.PermissionRequest",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "AskUserQuestion"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "afar"
+          }
+        },
+        {
+          "event": "state.set",
+          "matcher": {
+            "plugin": "engine",
+            "key": "mode"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.edit",
+          "matcher": {}
+        },
+        {
+          "event": "session.append",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "agent.spawn",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "classic.StopFailure",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "TaskCreate|TaskUpdate|TodoWrite|?"
+          }
+        },
+        {
+          "event": "session.compact",
+          "matcher": {
+            "trigger": "manual|auto|plugin"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {
+            "isInteractive": "true|false"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {
+            "reason": "answer|aborted|refusal|error"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {
+            "reason": "clear|resume|logout|prompt_input_exit|other"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "afar"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "afar"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "?"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.clock.sleep",
+        "$.command.list",
+        "$.command.register",
+        "$.command.run",
+        "$.config.list",
+        "$.config.set",
+        "$.env.get",
+        "$.fs.copy",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.remove",
+        "$.fs.rename",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.http.fetch",
+        "$.mcp.call",
+        "$.mcp.connect",
+        "$.process.hookEnv",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.submit",
+        "$.session.append",
+        "$.session.cwd",
+        "$.session.id",
+        "$.session.identity",
+        "$.session.info",
+        "$.session.machine",
+        "$.session.messages",
+        "$.session.model",
+        "$.session.root",
+        "$.session.surface",
+        "$.session.surfaces",
+        "$.session.usage",
+        "$.session.version",
+        "$.settings.read",
+        "$.state.get",
+        "$.state.set",
+        "$.store.delete",
+        "$.store.get",
+        "$.store.keys",
+        "$.store.set",
+        "$.tool.call",
+        "$.tool.check",
+        "$.tool.register",
+        "$.turn.abort",
+        "$.ui.ask",
+        "$.ui.copy",
+        "$.ui.focus",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "afar",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugin/hooks/register.js",
+                "line": 30
+              },
+              {
+                "file": "plugin/hooks/register.js",
+                "line": 44
+              },
+              {
+                "file": "plugin/hooks/register.js",
+                "line": 65
+              },
+              {
+                "file": "plugin/hooks/register.js",
+                "line": 75
+              },
+              {
+                "file": "plugin/hooks/register.js",
+                "line": 125
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "MCP servers",
+          "runs processes",
+          "writes files",
+          "changes config",
+          "drives Claude",
+          "writes the clipboard",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "reads the transcript",
+          "reads mod state",
+          "reads your sign-in",
+          "persists state",
+          "draws",
+          "other: $.fs.copy",
+          "other: $.fs.remove",
+          "other: $.fs.rename"
+        ]
+      },
+      "sees": [
+        "classic hooks",
+        "AskUserQuestion calls",
+        "every prompt",
+        "subagent spawns",
+        "every tool call",
+        "? calls",
+        "TaskCreate|TaskUpdate|TodoWrite|? calls",
+        "compaction"
+      ],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 23,
+      "pushedAt": "2026-12-17T05:51:26Z",
+      "createdAt": "2026-12-13T16:20:06Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "OhMyGodItIsMe/task-progress-widget:task-progress-bar",
+      "repo": "OhMyGodItIsMe/task-progress-widget",
+      "path": "task-progress-bar",
+      "sourceCommit": "9ae353972ba26781e04cef3cc413f939a0560772",
+      "sourceTree": "acc47f03709cb727e068e39995b8879a63e7b32f",
+      "name": "task-progress-bar",
+      "description": "Reports each Claude session's task-list progress and waiting state to the floating task progress widget.",
+      "author": "OhMyGodItIsMe",
+      "homepage": "https://github.com/OhMyGodItIsMe/task-progress-widget",
+      "url": "https://github.com/OhMyGodItIsMe/task-progress-widget/tree/main/task-progress-bar",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__ccd_turn__update_plan"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.env.get",
+        "$.fs.write",
+        "$.session.id",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "writes files",
+          "reads env vars",
+          "reads mod state",
+          "persists state"
+        ]
+      },
+      "sees": [
+        "every tool call",
+        "every prompt",
+        "mcp__ccd_turn__update_plan calls"
+      ],
+      "draws": [],
+      "stars": 7,
+      "pushedAt": "2026-12-23T05:12:36Z",
+      "createdAt": "2026-11-21T13:26:05Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
