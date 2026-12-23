@@ -254,5 +254,7 @@ bahaospanov/skills:lean-tests bahaospanov/skills:mods/lean-tests
 bahaospanov/skills:traffic-light bahaospanov/skills:mods/traffic-light
 # xray-mod moved its plugin into plugins/xray-mod in 38a4f295732d27283343361f10de9a313b6f7fd8.
 jagp/xray-mod:. jagp/xray-mod:plugins/xray-mod
+# ravn-core moved x-reader from plugins/mods into plugins/agent in 4f586db20385fc466762a535959f2f3304fdf796.
+ravnhq/ravn-core:plugins/mods/x-reader ravnhq/ravn-core:plugins/agent/x-reader
 # m3l-prompt-optimizer vendors subagent-rows from m3l-groundwork, its source ("update groundwork baseline", 7cffe8ef).
 monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
