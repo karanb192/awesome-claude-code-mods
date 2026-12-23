@@ -79547,7 +79547,7 @@
       "author": "Claude Code DevRel",
       "homepage": "https://github.com/michalstrnadel/AgentBar",
       "url": "https://github.com/michalstrnadel/AgentBar/tree/main/Tests/Fixtures/plugin-inventory/plugins/blast-radius",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./blast-radius.mjs"
@@ -79597,7 +79597,7 @@
       "author": "Claude Code DevRel",
       "homepage": "https://github.com/michalstrnadel/AgentBar",
       "url": "https://github.com/michalstrnadel/AgentBar/tree/main/Tests/Fixtures/plugin-inventory/plugins/replay-theater",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./replay-theater.mjs"
@@ -79647,7 +79647,7 @@
       "author": "Claude Code DevRel",
       "homepage": "https://github.com/michalstrnadel/AgentBar",
       "url": "https://github.com/michalstrnadel/AgentBar/tree/main/Tests/Fixtures/plugin-inventory/plugins/token-weather",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./token-weather.mjs"
