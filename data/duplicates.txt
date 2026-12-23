@@ -258,3 +258,9 @@ jagp/xray-mod:. jagp/xray-mod:plugins/xray-mod
 ravnhq/ravn-core:plugins/mods/x-reader ravnhq/ravn-core:plugins/agent/x-reader
 # m3l-prompt-optimizer vendors subagent-rows from m3l-groundwork, its source ("update groundwork baseline", 7cffe8ef).
 monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
+# kc-claude-kit renamed kc-usage-band to kc-status-bar in ef9d5300abf6d291be762e70628b26ca1e8ff873.
+kcsujeet/kc-claude-kit:plugins/kc-usage-band kcsujeet/kc-claude-kit:plugins/kc-status-bar
+# kitt folded pr-watch and its lanes skill into one plugin, plugin/, in cb21d582a5a2b686bc348ce208cfb91ec2380383.
+cephalofoil/kitt:pr-watch cephalofoil/kitt:plugin
+# claude-mods renamed review-mods to bug-review in 3938ba5ccb25f88d7b9993a4ac19ef9da2073270.
+simota/claude-mods:mods/review-mods simota/claude-mods:mods/bug-review

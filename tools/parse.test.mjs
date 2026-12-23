@@ -1022,6 +1022,9 @@ test('confirmed December moves and copies count their keeper only while it exist
     ...['git-gates', 'git-tidy', 'lean-comments', 'lean-docs', 'lean-scripts', 'lean-tests', 'traffic-light'].map(name => [`bahaospanov/skills:${name}`, `bahaospanov/skills:mods/${name}`]),
     ['jagp/xray-mod:.', 'jagp/xray-mod:plugins/xray-mod'],
     ['ravnhq/ravn-core:plugins/mods/x-reader', 'ravnhq/ravn-core:plugins/agent/x-reader'],
+    ['kcsujeet/kc-claude-kit:plugins/kc-usage-band', 'kcsujeet/kc-claude-kit:plugins/kc-status-bar'],
+    ['cephalofoil/kitt:pr-watch', 'cephalofoil/kitt:plugin'],
+    ['simota/claude-mods:mods/review-mods', 'simota/claude-mods:mods/bug-review'],
     ['monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows', 'monte3l/m3l-groundwork:.claude/skills/subagent-rows'],
     ['bngxyz/claude-mods:mods/codex-imagegen', 'bngxyz/codex-imagegen:.'],
   ]
@@ -1042,6 +1045,7 @@ test('confirmed December moves and copies count their keeper only while it exist
   const aliases = [
     ['rezzminator/sub-agent-compact:plugins/forward-compaction', 'rezzminator/forward-compaction:plugins/forward-compaction', 'rezzminator/handoff-compaction:plugins/handoff-compaction'],
     ['mihazip/adhd:plugins/usage-weather', 'mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
+    ['kcsujeet/kc-claude-kit:plugins/usage-band', 'kcsujeet/kc-claude-kit:plugins/kc-usage-band', 'kcsujeet/kc-claude-kit:plugins/kc-status-bar'],
   ]
   for (const [alias, old, keeper] of aliases) {
     const mods = applyDuplicates([{ id: alias, kind: 'duplicate', duplicateOf: old }, { id: old, kind: 'mod' }, { id: keeper, kind: 'mod' }], list)
