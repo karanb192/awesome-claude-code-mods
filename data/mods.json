@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-23T07:30:31.793Z",
   "claudeVersion": "2.1.357",
-  "repos": 5307,
+  "repos": 5309,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1338649,6 +1338649,992 @@
       "stars": 7,
       "pushedAt": "2026-12-23T05:12:36Z",
       "createdAt": "2026-11-21T13:26:05Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "scintle/scintle:.",
+      "repo": "scintle/scintle",
+      "path": ".",
+      "sourceCommit": "867e77d0c4964cd079f43a7b6401b9da2ffae06c",
+      "sourceTree": "ea14f00a67c296a3268de411e5fce3a3bf02c85d",
+      "name": "scintle",
+      "description": "Your AI chats, turned into a history of your ideas, found on their own.",
+      "author": "scintle contributors",
+      "homepage": "https://scintle.github.io/scintle/",
+      "url": "https://github.com/scintle/scintle",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./companion.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "scintle"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "scintle:plan"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "scintle-plan"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "UserMessage"
+          }
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"^mcp__scintle__search_ideas$\"/"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"^mcp__scintle__idea_history$\"/"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"^mcp__scintle__flag_dead_end$\"/"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "ExitPlanMode"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.command.run",
+        "$.fs.read",
+        "$.http.fetch",
+        "$.process.run",
+        "$.prompt.fill",
+        "$.prompt.suggest",
+        "$.session.cwd",
+        "$.session.id",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.tool.register",
+        "$.ui.close",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "runs processes",
+          "drives Claude",
+          "writes the prompt box",
+          "reads files",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "compaction",
+        "/\"^mcp__scintle__search_ideas$\"/ calls",
+        "/\"^mcp__scintle__idea_history$\"/ calls",
+        "/\"^mcp__scintle__flag_dead_end$\"/ calls",
+        "ExitPlanMode calls",
+        "every prompt"
+      ],
+      "draws": [
+        "Pane",
+        "AbovePrompt",
+        "UserMessage"
+      ],
+      "stars": 2,
+      "pushedAt": "2026-12-03T22:12:48Z",
+      "createdAt": "2026-11-25T02:17:34Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/awake",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/awake",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "e86b2b526e6d9c879143d5a44f4c5df0ba52f1b7",
+      "name": "awake",
+      "description": "Keeps the computer awake while Claude works and lets it sleep the moment the turn ends. The hold is tied to Claude Code's own process, so a crash can't leave the machine awake. macOS and Linux.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/awake",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "awake"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.process.close",
+        "$.process.open",
+        "$.process.read",
+        "$.process.spawn",
+        "$.session.id",
+        "$.session.machine",
+        "$.ui.status"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads files",
+          "reads env vars",
+          "reads machine details",
+          "draws",
+          "other: $.process.close",
+          "other: $.process.open",
+          "other: $.process.read"
+        ]
+      },
+      "sees": [],
+      "draws": [],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/blast-radius",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/blast-radius",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "e4cbf94f48befc0abbcc6097f04d080926738a42",
+      "name": "blast-radius",
+      "description": "Says where a command reaches while Claude Code asks you about it: outside the repo, the network, secrets, a force push, a delete, sudo. Informs, never holds or answers a call.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/blast-radius",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Ask"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ToolUse"
+          }
+        }
+      ],
+      "calls": [
+        "$.env.get",
+        "$.session.cwd",
+        "$.ui.invalidate",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/blast-radius/hooks/blast.js",
+                "line": 244
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads env vars",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Ask",
+        "ToolUse"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/clawd",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/clawd",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "50f6ff657bb59da0bc7233f81acfe5841117be4d",
+      "name": "clawd",
+      "description": "Clawd the crab, AgentBar's mascot, in a pane beside the chat, acting out what the session is doing: thinking, editing, running tests, waiting on you, done. With AgentBar, the busiest of all your agents' sessions.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/clawd",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "clawd"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.status"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads files",
+          "reads env vars",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every tool call",
+        "compaction"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/collision-radar",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/collision-radar",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "5dcab472498e89bd75fc92a26fec75840368b5b5",
+      "name": "collision-radar",
+      "description": "A line above the prompt while another agent session, of any vendor, is editing a file this session edited or works in the same git tree. Shows, never blocks.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/collision-radar",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Edit|Write|/\"^MultiEdit$\"/|NotebookEdit"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.remove",
+        "$.fs.rename",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.process.run",
+        "$.session.cwd",
+        "$.session.id",
+        "$.ui.invalidate",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/collision-radar/hooks/register.ts",
+                "line": 183
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "reads files",
+          "reads env vars",
+          "draws",
+          "other: $.fs.remove",
+          "other: $.fs.rename"
+        ]
+      },
+      "sees": [
+        "Edit|Write|/\"^MultiEdit$\"/|NotebookEdit calls"
+      ],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/fleet",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/fleet",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "d4b1bde636e18dbd61cd8f114b51070e4e032e09",
+      "name": "fleet",
+      "description": "One line above the prompt while another agent session needs you: Claude, Codex, Gemini, Cursor, Copilot and the rest waiting on an approval or a question, or just finished. Shows, never answers.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/fleet",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Ask"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.remove",
+        "$.fs.rename",
+        "$.fs.write",
+        "$.process.run",
+        "$.session.cwd",
+        "$.session.id",
+        "$.ui.invalidate",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "reads files",
+          "reads env vars",
+          "draws",
+          "other: $.fs.remove",
+          "other: $.fs.rename"
+        ]
+      },
+      "sees": [
+        "every prompt",
+        "every tool call"
+      ],
+      "draws": [
+        "Ask",
+        "AbovePrompt"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/forecast",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/forecast",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "810b38b750a47e0f7b9d02d6402b9dd5389ae46b",
+      "name": "forecast",
+      "description": "A status line that says when your Claude rate limit runs out at the pace you're going: '5h limit 64% · runs out ~16:40 at this pace', or that it lasts past the reset. From Claude Code's own rate_limits, no network.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/forecast",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.session.usage",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.status"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/receipt",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/receipt",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "dd02c672ac878f29436d9e37dd196d755bacb257",
+      "name": "receipt",
+      "description": "/receipt: a till receipt of everything Claude Code allowed or refused without asking you today, and who decided each one.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/receipt",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "receipt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.session.cwd",
+        "$.session.id",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "writes files",
+          "reads files",
+          "reads env vars",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every tool call"
+      ],
+      "draws": [
+        "CommandOutput"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "michalstrnadel/agentbar-mods:plugins/wrapped",
+      "repo": "michalstrnadel/agentbar-mods",
+      "path": "plugins/wrapped",
+      "sourceCommit": "404712c8fa92a8195f1902dea6233b19c87db915",
+      "sourceTree": "e003bbb9f18086c7f9ed92637e233d0ddf37ba8d",
+      "name": "wrapped",
+      "description": "/wrapped: your year with every coding agent, from local transcripts. Claude vs Codex vs Gemini in the Agent Arena, and a card worth sharing.",
+      "author": "Michal Strnadel",
+      "homepage": "https://github.com/michalstrnadel/agentbar-mods",
+      "url": "https://github.com/michalstrnadel/agentbar-mods/tree/main/plugins/wrapped",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "wrapped"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.copy",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "agentbar-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/wrapped/hooks/scan.js",
+                "line": 356
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "writes files",
+          "writes the clipboard",
+          "reads files",
+          "reads env vars",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "CommandOutput"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-08T14:53:25Z",
+      "createdAt": "2026-12-08T10:29:55Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
