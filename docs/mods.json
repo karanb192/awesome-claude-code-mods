@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-17T12:08:14.127Z",
   "claudeVersion": "2.1.351",
-  "repos": 5176,
+  "repos": 5180,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1303499,6 +1303499,589 @@
       "pushedAt": "2026-10-22T01:18:26Z",
       "createdAt": "2026-10-22T01:09:55Z",
       "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "nanafy/memhole:claude/plugin",
+      "repo": "nanafy/memhole",
+      "path": "claude/plugin",
+      "sourceCommit": "80ed5fb42b54b0b23a68d7e6fefa75fcde4b6ff7",
+      "sourceTree": "c617cfa23d968065ce2dca03f721f23e05268761",
+      "name": "memhole",
+      "description": "Your agent knows everything you ever did with it, with receipts: the exact words and the date. Searches every Claude Code, Codex, Antigravity, Hermes, pi and opencode chat on your machine. No account, no API key.",
+      "author": "nanafy",
+      "homepage": "https://github.com/nanafy/memhole",
+      "url": "https://github.com/nanafy/memhole/tree/master/claude/plugin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./mod.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "?"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "mem"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "/\"^mcp__plugin_memhole_memhole__memory_(search|timeline|rerank|zoom|about|repeats|stats)$\"/"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "tool.check",
+          "matcher": {
+            "tool": "/\"^mcp__plugin_memhole_memhole__memory_repeats_mark$\"/"
+          }
+        },
+        {
+          "event": "tool.describe",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"^mcp__plugin_memhole_memhole__memory_(search|timeline|rerank|zoom|about|repeats|stats)$\"/"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "SessionMode"
+          }
+        },
+        {
+          "event": "skill.prompt",
+          "matcher": {
+            "skill": "/\"^(memhole:)?checkpoint$\"/"
+          }
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.now",
+        "$.command.register",
+        "$.command.run",
+        "$.model.classify",
+        "$.model.complete",
+        "$.process.run",
+        "$.prompt.fill",
+        "$.session.cwd",
+        "$.session.id",
+        "$.session.model",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.selection",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.351",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "nanafy",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "drives Claude",
+          "writes the prompt box",
+          "reads the selection",
+          "draws"
+        ]
+      },
+      "sees": [
+        "/\"^mcp__plugin_memhole_memhole__memory_(search|timeline|rerank|zoom|about|repeats|stats)$\"/ calls",
+        "? calls",
+        "every prompt",
+        "the /\"^(memhole:)?checkpoint$\"/ skill",
+        "compaction"
+      ],
+      "draws": [
+        "Pane",
+        "SessionMode"
+      ],
+      "stars": 124,
+      "pushedAt": "2026-12-23T02:30:18Z",
+      "createdAt": "2026-12-03T13:17:10Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "defaultBranch": "master",
+      "directory": null
+    },
+    {
+      "id": "fonecc/skill-trigger:.",
+      "repo": "fonecc/skill-trigger",
+      "path": ".",
+      "sourceCommit": "a5d530df2f17a07c812dfb034157829b163edc17",
+      "sourceTree": "2d10a44d54d93d7830dd19dbedb42b571dbff9d7",
+      "name": "skill-trigger",
+      "description": "Lint SKILL.md after Claude Code edits it.",
+      "author": "fonecc",
+      "homepage": "https://github.com/fonecc/skill-trigger",
+      "url": "https://github.com/fonecc/skill-trigger",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Edit"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Write"
+          }
+        }
+      ],
+      "calls": [
+        "$.process.run",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.351",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "draws"
+        ]
+      },
+      "sees": [
+        "Edit calls",
+        "Write calls"
+      ],
+      "draws": [],
+      "stars": 7,
+      "pushedAt": "2026-12-22T08:51:11Z",
+      "createdAt": "2026-12-14T12:59:06Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "Adonis0123/sideby:mods/claude",
+      "repo": "Adonis0123/sideby",
+      "path": "mods/claude",
+      "sourceCommit": "f45def0dce6f431960395a7ca1147c1072098d71",
+      "sourceTree": "2a7e85197a155fba5f11fd9d08a2b1810651f00f",
+      "name": "sideby",
+      "description": "Shows which sideby account and session this is, tells you when a sideby Message arrives, and lists your running sessions with /sessions.",
+      "author": "sideby",
+      "homepage": "https://github.com/Adonis0123/sideby",
+      "url": "https://github.com/Adonis0123/sideby/tree/main/mods/claude",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.receive",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "sessions"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "sideby-sessions"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.process.run",
+        "$.session.id",
+        "$.ui.copy",
+        "$.ui.invalidate",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.351",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes the clipboard",
+          "reads env vars",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 4,
+      "pushedAt": "2026-12-23T02:42:03Z",
+      "createdAt": "2026-10-04T20:53:58Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "ymur-studio/skyggn:mod",
+      "repo": "ymur-studio/skyggn",
+      "path": "mod",
+      "sourceCommit": "2004240df51400eac405e07279fe441aa142938a",
+      "sourceTree": "a130152da9162e29b58cb5317e2d327e7f5e9a28",
+      "name": "skyggn",
+      "description": "A layered, holographic view of running agents and workflows: a glance above the prompt, detail on demand",
+      "author": "ymur-dev",
+      "homepage": "https://github.com/ymur-studio/skyggn",
+      "url": "https://github.com/ymur-studio/skyggn/tree/main/mod",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "classic.Stop",
+          "matcher": {}
+        },
+        {
+          "event": "agent.spawn",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skyggn"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skyggn-clear"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skyggn-demo"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skyggn-walkthrough"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skyggn-grafana"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "skyggn"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Backdrop"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.http.fetch",
+        "$.session.id",
+        "$.session.root",
+        "$.session.send",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.theme.clear",
+        "$.theme.set",
+        "$.tool.call",
+        "$.ui.invalidate",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast",
+        "$.ui.view"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.351",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "skyggn",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "drives Claude",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every tool call",
+        "every prompt",
+        "classic hooks",
+        "subagent spawns"
+      ],
+      "draws": [
+        "AbovePrompt",
+        "Pane",
+        "Backdrop"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-18T03:25:05Z",
+      "createdAt": "2026-12-09T16:23:34Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "ymur-studio/skyggn:scripts/fixtures/backdrop-probe",
+      "repo": "ymur-studio/skyggn",
+      "path": "scripts/fixtures/backdrop-probe",
+      "sourceCommit": "2004240df51400eac405e07279fe441aa142938a",
+      "sourceTree": "8765927422334ccc901f0398a0a676fee67a4825",
+      "name": "backdrop-probe",
+      "description": "A fixture of scripts/backdrop-check.mjs, never loaded with the mod: says whether a theme stands, by the reason a clear answers.",
+      "author": null,
+      "homepage": "https://github.com/ymur-studio/skyggn",
+      "url": "https://github.com/ymur-studio/skyggn/tree/main/scripts/fixtures/backdrop-probe",
+      "kind": "fixture",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "backdrop-probe"
+          }
+        }
+      ],
+      "calls": [
+        "$.command.register",
+        "$.session.id",
+        "$.theme.clear"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.351",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [],
+      "stars": 0,
+      "pushedAt": "2026-12-18T03:25:05Z",
+      "createdAt": "2026-12-09T16:23:34Z",
+      "license": "Apache-2.0",
       "archived": false,
       "defaultBranch": "main",
       "directory": null
