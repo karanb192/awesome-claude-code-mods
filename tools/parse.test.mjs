@@ -1021,6 +1021,7 @@ test('confirmed December moves and copies count their keeper only while it exist
     ['jurczykpawel/claude-code-mods:goal-meter', 'nateherkai/claude-code-mods:goal-meter'],
     ...['git-gates', 'git-tidy', 'lean-comments', 'lean-docs', 'lean-scripts', 'lean-tests', 'traffic-light'].map(name => [`bahaospanov/skills:${name}`, `bahaospanov/skills:mods/${name}`]),
     ['jagp/xray-mod:.', 'jagp/xray-mod:plugins/xray-mod'],
+    ['ravnhq/ravn-core:plugins/mods/x-reader', 'ravnhq/ravn-core:plugins/agent/x-reader'],
     ['monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows', 'monte3l/m3l-groundwork:.claude/skills/subagent-rows'],
     ['bngxyz/claude-mods:mods/codex-imagegen', 'bngxyz/codex-imagegen:.'],
   ]
