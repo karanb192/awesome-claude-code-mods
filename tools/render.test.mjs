@@ -771,6 +771,29 @@ test('retired mods lose their page, renamed ones leave a redirect, and their pat
   assert.match(modPage(dir, 'example--mods--mod-2'), /url=\/mods\/example--renamed--mod-2\//, 'the redirect survives retirement of the old record')
 })
 
+test('a listed mod refiled as test material keeps an address that says so, outside the count and the sitemap', t => {
+  const dir = fixture(t, [mod(0), mod(1), mod(2, 'passed', 'fixture')])
+  render(dir)
+  assert.equal(existsSync(join(dir, 'docs/mods/example--mods--mod-2')), false, 'a record that was never listed gets no page')
+  const data = JSON.parse(readFileSync(join(dir, 'data/mods.json'), 'utf8'))
+  data.mods = [mod(0), { ...mod(1), kind: 'fixture' }]
+  writeFileSync(join(dir, 'data/mods.json'), JSON.stringify(data))
+  render(dir)
+  const page = modPage(dir, 'example--mods--mod-1')
+  assert.match(page, /<h1>mod-1 is not a listed mod\.<\/h1>/)
+  assert.match(page, /example\/mods\/plugins\/mod-1<\/a> as test, example or other development material/)
+  assert.match(page, /content="noindex"/)
+  assert.match(page, /href="\/mods\/example--mods--mod-0\/"/, 'it links the mods the repository does list')
+  assert.doesNotMatch(page, /http-equiv="refresh"|-reach\.svg/)
+  assert.doesNotMatch(readFileSync(join(dir, 'docs/sitemap.xml'), 'utf8'), /mod-1\//)
+  assert.match(readFileSync(join(dir, 'README.md'), 'utf8'), /\*\*1 mods\*\*/)
+  assert.equal(existsSync(join(dir, 'badges/example--mods--mod-1-reach.svg')), false)
+  data.mods = [mod(0), mod(1)]
+  writeFileSync(join(dir, 'data/mods.json'), JSON.stringify(data))
+  render(dir)
+  assert.match(modPage(dir, 'example--mods--mod-1'), /<h1>mod-1<\/h1>/, 'a mod that counts again gets its own page back')
+})
+
 test('a renamed repository\'s old badge files keep serving the renamed mod, and a retired mod loses its badges', t => {
   const dir = fixture(t, [mod(0), mod(1), mod(2)])
   render(dir)

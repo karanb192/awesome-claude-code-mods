@@ -110,6 +110,22 @@ export function assignPages(records, registry, all, confirmedMoves = new Map()) 
   return { pages, redirects, registry: Object.fromEntries(entries) }
 }
 
+const UNCOUNTED = {
+  fixture: 'test, example or other development material',
+  catalog: 'a copy kept in a collection of other mods',
+  mirror: 'a copy of a mod built into Claude Code',
+}
+
+// Published paths whose record is still scanned but no longer counts, each with that record. Without a page
+// of their own these addresses would break when a rule refiles them; a retired record has none to describe.
+export function uncountedPages({ pages, redirects, registry }, all) {
+  const live = new Set([...pages.values(), ...redirects.keys()])
+  const filed = new Map(all.filter(mod => Object.hasOwn(UNCOUNTED, mod.kind)).map(mod => [identity(idOf(mod)), mod]))
+  return new Map(Object.entries(registry)
+    .filter(([slug, entry]) => !live.has(slug) && filed.has(identity(entry.id)))
+    .map(([slug, entry]) => [slug, filed.get(identity(entry.id))]))
+}
+
 // A page worth listing: failed mods stay in, since "fails validation" answers a search for that mod. Retained
 // records carry a footprint from an older scan, and an empty description leaves nothing to tell one page
 // from another.
@@ -340,6 +356,18 @@ export function renderRedirect(target) {
 <meta http-equiv="refresh" content="0; url=/mods/${esc(target)}/"><link rel="canonical" href="${esc(url)}"></head>
 <body><p>This mod has moved to <a href="/mods/${esc(target)}/">${esc(url)}</a>.</p></body></html>
 `
+}
+
+export function renderUncounted(mod, siblings = []) {
+  return shell({
+    title: `${mod.name}, not a listed mod | Awesome Claude Code Mods`, robots: 'noindex',
+    body: `<main class="shell mod-page" id="main">
+<h1>${esc(mod.name)} is not a listed mod.</h1>
+<p class="lede uncounted">The scan files <a href="${esc(sourceOf(mod))}">${esc(mod.path === '.' ? mod.repo : `${mod.repo}/${mod.path}`)}</a> as ${UNCOUNTED[mod.kind]}, so the collection does not count it.</p>
+${siblings.length ? `<section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">Mods from ${esc(mod.repo)}</h2><ul>${siblings.slice(0, 20).map(({ mod: other, slug }) => `<li><a href="/mods/${esc(slug)}/">${esc(other.name)}</a></li>`).join('')}</ul></section>` : ''}
+<p class="actions"><a href="/#directory">Browse all mods ${arrow}</a></p>
+</main>`,
+  })
 }
 
 export function renderNotFound() {
