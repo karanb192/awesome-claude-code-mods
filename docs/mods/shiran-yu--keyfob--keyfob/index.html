@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every prompt, mcp__keyfob__keyfob_status calls, mcp__keyfob__keyfob_request calls</dd>
-    <dt>Hooks</dt><dd><code>session.start, prompt.submit, command.run {command=keyfob}, ui.close, tool.call {tool=mcp__keyfob__keyfob_status}, tool.call {tool=mcp__keyfob__keyfob_request}, ui.render {component=Pane, requestId=keyfob}</code></dd>
+    <dt>Observed events</dt><dd>every prompt, Bash calls, Read calls, mcp__keyfob__keyfob_status calls, mcp__keyfob__keyfob_request calls</dd>
+    <dt>Hooks</dt><dd><code>session.start, prompt.submit, tool.call {tool=Bash}, tool.call {tool=Read}, command.run {command=keyfob}, ui.close, tool.call {tool=mcp__keyfob__keyfob_status}, tool.call {tool=mcp__keyfob__keyfob_request}, ui.render {component=Pane, requestId=keyfob}</code></dd>
     <dt>API calls</dt><dd><code>$.command.register, $.process.run, $.prompt.submit, $.tool.register, $.ui.close, $.ui.invalidate, $.ui.open, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/shiran-yu/keyfob/tree/e5248dc22169a6ae0ceeb9cba8cad1a49f9203e4"><code>e5248dc22169</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/shiran-yu/keyfob/blob/e5248dc22169a6ae0ceeb9cba8cad1a49f9203e4/.claude-plugin/marketplace.json">keyfob</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/shiran-yu/keyfob/tree/c720e180b530e24a6ad6066d0a9c7a394a3edbbf"><code>c720e180b530</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/shiran-yu/keyfob/blob/c720e180b530e24a6ad6066d0a9c7a394a3edbbf/.claude-plugin/marketplace.json">keyfob</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/shiran-yu--keyfob--keyfob-reach.svg" alt="Reach badge for keyfob"> <img src="/badges/shiran-yu--keyfob--keyfob-validates.svg" alt="Validation badge for keyfob"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/shiran-yu--keyfob--keyfob-reach.svg)](https://mods.aidojo.si/mods/shiran-yu--keyfob--keyfob/)

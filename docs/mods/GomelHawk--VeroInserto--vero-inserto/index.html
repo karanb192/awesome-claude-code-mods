@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/GomelHawk/VeroInserto">GomelHawk/VeroInserto</a></p>
 <p class="lede">From tree to prompt. Type @@ in the prompt, pick a file or folder from your project tree, and its @path lands at the cursor.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">vero-inserto reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 10</li><li>API methods referenced: 18</li><li>Access from classified calls: L2, writes or runs: drives Claude, writes the prompt box, reads files, reads env vars, reads settings, reads the prompt box, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">vero-inserto reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 10</li><li>API methods referenced: 19</li><li>Access from classified calls: L2, writes or runs: drives Claude, writes the prompt box, reads files, reads env vars, reads settings, reads the prompt box, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">drives Claude, writes the prompt box, reads files, reads env vars, reads settings, reads the prompt box, reads mod state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -25,12 +25,12 @@
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
     <dt>Hooks</dt><dd><code>session.start, session.end, turn.start, command.run {command=vero-inserto}, ui.render {component=AbovePrompt}, prompt.edit, ui.close, ui.scroll, ui.message, ui.focus, ui.render {component=Pane, requestId=vero-inserto}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.now, $.clock.sleep, $.command.list, $.command.register, $.command.run, $.env.get, $.fs.exists, $.fs.list, $.prompt.fill, $.prompt.read, $.settings.read, $.state.get, $.state.set, $.ui.close, $.ui.invalidate, $.ui.open, $.ui.resolve, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.now, $.clock.sleep, $.command.list, $.command.register, $.command.run, $.env.get, $.fs.exists, $.fs.list, $.prompt.fill, $.prompt.read, $.session.cwd, $.settings.read, $.state.get, $.state.set, $.ui.close, $.ui.invalidate, $.ui.open, $.ui.resolve, $.ui.toast</code></dd>
     <dt>Surface modules</dt><dd><code>hooks/pane.ts</code></dd>
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/GomelHawk/VeroInserto/tree/7671d59bf709c5ee77c1b391fd817dcdd9eb51a8"><code>7671d59bf709</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/GomelHawk/VeroInserto/tree/4cc4d0f9995b09cf147700814afa63abbdddf4db"><code>4cc4d0f9995b</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
