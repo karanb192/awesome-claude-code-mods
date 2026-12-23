@@ -15,9 +15,9 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/ajbarea/techne">ajbarea/techne</a></p>
 <p class="lede">Opt-in Claude Code hooks: refuse attribution lines in commits and PRs, refuse staging COMMITS.md, refuse commits and pushes that carry a secret, refuse issue and PR bodies past their length budget, warn on commits in a main checkout, refuse a subagent call that would silently inherit the session's model, restart idle sessions onto an updated Claude Code, and route work to cheaper models while the usage allowance burns too fast.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">phylax reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 2</li><li>API methods referenced: 5</li><li>Access from classified calls: L2, writes or runs: runs processes, sets env vars, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">phylax reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 2</li><li>API methods referenced: 6</li><li>Access from classified calls: L2, writes or runs: runs processes, sets env vars, reads settings, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install phylax --marketplace ajbarea/techne</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, sets env vars, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, sets env vars, reads settings, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/ajbarea/techne/tree/main/plugins/phylax">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#ajbarea--techne--phylax">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
@@ -25,13 +25,13 @@
 
     <dt>Observed events</dt><dd>Bash calls</dd>
     <dt>Hooks</dt><dd><code>attribution.text {kind=commit|pr}, tool.call {tool=Bash}</code></dd>
-    <dt>API calls</dt><dd><code>$.env.set, $.process.run, $.session.cwd, $.session.id, $.ui.log</code></dd>
+    <dt>API calls</dt><dd><code>$.env.set, $.process.run, $.session.cwd, $.session.id, $.settings.read, $.ui.log</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/ajbarea/techne/tree/47535545c7c3a6b7c745de5727ff3e39b562b50e"><code>47535545c7c3</code></a></dd>
-    <dt>Marketplace warnings</dt><dd><a href="https://github.com/ajbarea/techne/blob/47535545c7c3a6b7c745de5727ff3e39b562b50e/.claude-plugin/marketplace.json">techne</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/ajbarea/techne/tree/985e4f60df88497a6171a3b252a750d53bc0da3f"><code>985e4f60df88</code></a></dd>
+    <dt>Marketplace warnings</dt><dd><a href="https://github.com/ajbarea/techne/blob/985e4f60df88497a6171a3b252a750d53bc0da3f/.claude-plugin/marketplace.json">techne</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/ajbarea--techne--phylax-reach.svg" alt="Reach badge for phylax"> <img src="/badges/ajbarea--techne--phylax-validates.svg" alt="Validation badge for phylax"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/ajbarea--techne--phylax-reach.svg)](https://mods.aidojo.si/mods/ajbarea--techne--phylax/)
