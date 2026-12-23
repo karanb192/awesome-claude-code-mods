@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/Shuffzord/RoadRaven">Shuffzord/RoadRaven</a></p>
 <p class="lede">RoadRaven pane in Claude Code: live agents on roadmap nodes, batched UAT sign-off, and a backlog you can start or prioritise</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">roadraven-hud reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 6</li><li>API methods referenced: 19</li><li>Access from classified calls: L3, network: MCP servers, drives Claude, reads files, reads env vars, reads settings, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">roadraven-hud reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 22</li><li>Access from classified calls: L3, network: MCP servers, drives Claude, reads files, reads env vars, reads settings, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install roadraven-hud --marketplace Shuffzord/RoadRaven</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">MCP servers, drives Claude, reads files, reads env vars, reads settings, reads mod state, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every tool call, subagent spawns</dd>
-    <dt>Hooks</dt><dd><code>session.start, command.run {command=roadraven}, tool.call, agent.spawn, turn.complete, ui.render {component=Spinner}, ui.render {component=Pane, requestId=roadraven}</code></dd>
-    <dt>API calls</dt><dd><code>$.agent.spawn, $.clock.every, $.command.register, $.env.get, $.fs.exists, $.fs.read, $.mcp.call, $.prompt.submit, $.session.append, $.settings.read, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.log, $.ui.open, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
+    <dt>Observed events</dt><dd>every tool call, subagent spawns, classic hooks</dd>
+    <dt>Hooks</dt><dd><code>session.start, command.run {command=roadraven}, tool.call, agent.spawn, turn.complete, classic.SessionStart, ui.render {component=Spinner}, ui.render {component=Pane, requestId=roadraven}</code></dd>
+    <dt>API calls</dt><dd><code>$.agent.list, $.agent.spawn, $.clock.every, $.clock.sleep, $.command.register, $.env.get, $.fs.exists, $.fs.read, $.mcp.call, $.prompt.submit, $.session.append, $.session.root, $.settings.read, $.state.get, $.state.set, $.store.get, $.store.set, $.ui.log, $.ui.open, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
     <dt>Surface modules</dt><dd><code>hooks/bar.tsx, hooks/raven-mark.tsx</code></dd>
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/Shuffzord/RoadRaven/tree/bf061a71b30dade75dc0ca08b010787df6786515"><code>bf061a71b30d</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/Shuffzord/RoadRaven/blob/bf061a71b30dade75dc0ca08b010787df6786515/.claude-plugin/marketplace.json">roadraven</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/Shuffzord/RoadRaven/tree/a8f87ae4de14f0ef0dda23ce7626276e0663b7f7"><code>a8f87ae4de14</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/Shuffzord/RoadRaven/blob/a8f87ae4de14f0ef0dda23ce7626276e0663b7f7/.claude-plugin/marketplace.json">roadraven</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/Shuffzord--RoadRaven--roadraven-hud-reach.svg" alt="Reach badge for roadraven-hud"> <img src="/badges/Shuffzord--RoadRaven--roadraven-hud-validates.svg" alt="Validation badge for roadraven-hud"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/Shuffzord--RoadRaven--roadraven-hud-reach.svg)](https://mods.aidojo.si/mods/Shuffzord--RoadRaven--roadraven-hud/)

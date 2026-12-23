@@ -306,8 +306,15 @@ test('incomplete footprints, failures and retained records are worded for what t
     assert.ok(kept.html.includes(`Last recorded footprint, revision <code>abcdef1</code>: ${reason}`))
     assert.doesNotMatch(kept.html, /last successful/i)
   }
-  const keptPartial = scanSummary(scanned(['$.ui.open'], { footprint: { status: 'unavailable' }, validate: { status: 'unknown', errors: ['Repository could not be scanned; showing the last known footprint.'] } }))
+  const keptPartial = scanSummary(scanned(['$.ui.open'], { footprint: { status: 'unavailable' }, validate: { status: 'unknown', errors: ['Repository could not be scanned; showing the last known footprint.'] }, lastKnownValidate: { status: 'unknown', errors: [] } }))
   assert.match(text(keptPartial.html), /^In its last recorded footprint, the scan could not record a complete footprint/)
+  for (const errors of [[], ['ETIMEDOUT']]) {
+    const fresh = scanSummary(scanned(['$.ui.open'], { sourceCommit: 'abcdef1234567', footprint: { status: 'reported' }, validate: { status: 'unknown', claudeVersion: '2.1.351', errors } }))
+    assert.match(text(fresh.html), /^tool reaches L0 \(draws and remembers\) and has no validation result from the latest scan\./)
+    assert.ok(fresh.html.includes(`Validation: <code>claude plugin validate</code> gave no result in the latest scan${errors.length ? ' (ETIMEDOUT)' : ''}`))
+    assert.doesNotMatch(fresh.html + fresh.short, /last recorded|not rescanned/i)
+    assert.equal(fresh.short, 'Scan: L0 draws and remembers, not validated.')
+  }
 })
 
 test('events are counted once however many hooks share them, and generated copy has no dashes', () => {

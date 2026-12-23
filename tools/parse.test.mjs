@@ -715,6 +715,10 @@ test('development probes stay out while their products and unrelated paths count
     ['kopylow/wobbly-volley', 'prototypes/p2-client-court'],
     ['kopylow/wobbly-volley', 'prototypes/p4-key-helper'],
     ['partalemre/MODZ', 'tools/kit-gallery'],
+    ['partalemre/MODZ', 'tools/bench-links'],
+    ['alexei-led/claude-router', 'experiments/fork-effort-check'],
+    ['qualixar/modstage', 'scripts/scroll-repro'],
+    ['arm-pz/skills-site', 'reports/runs/2026-11-13/skill-to-mod/files/mods'],
   ]
   for (const [repo, path] of probes) {
     assert.equal(kindOf(repo, path, {}), 'fixture')
@@ -726,6 +730,10 @@ test('development probes stay out while their products and unrelated paths count
   }
   assert.equal(kindOf('capibara-html/GuildFlow', 'guildflow', {}), 'mod')
   assert.equal(kindOf('kopylow/wobbly-volley', '.', {}), 'mod')
+  assert.equal(kindOf('alexei-led/claude-router', 'experiments/fork-effort-check/mod', {}), 'fixture')
+  assert.equal(kindOf('arm-pz/skills-site', 'reports/runs/2026-11-13/skill-to-mod/files/mods/changelog-guard-mod', {}), 'fixture')
+  for (const path of ['.', 'reports/runs', 'reports/runs/2026-11-13/skill-to-mod', 'reports/runs/latest/skill-to-mod/files/mods/x', 'mods/changelog-guard-mod']) assert.equal(kindOf('arm-pz/skills-site', path, {}), 'mod', path)
+  for (const [repo, path] of [['alexei-led/claude-router', '.'], ['alexei-led/claude-router', 'experiments/mod-router'], ['qualixar/modstage', '.'], ['partalemre/MODZ', 'mods/modz']]) assert.equal(kindOf(repo, path, {}), 'mod')
   assert.equal(kindOf('kopylow/wobbly-volley', 'prototypes/new-game', {}), 'mod')
   assert.equal(kindOf('fran343/claude-mods', 'pruebas-e2e', {}), 'mod')
   assert.equal(kindOf('danielpg95/modster-hunter', 'modster-hunter', {}), 'mod')
@@ -1007,6 +1015,52 @@ test('confirmed November moves and copies count their keeper only while it exist
   }
 })
 
+test('confirmed December moves and copies count their keeper only while it exists', () => {
+  const pairs = [
+    ['bengous/claude-code-plugins:vellum', 'bengous/claude-code-plugins:archive/vellum'],
+    ['florian101010/cache-meter:.', 'florian101010/cache-meter:plugin'],
+    ['CristianRojas-SoftwareEngineer/EvolutiveX-Agents:.', 'CristianRojas-SoftwareEngineer/EvolutiveX-Agents:plugins/evolutivex-agents'],
+    ...['projector', 'secret-mask'].map(name => [`mashabek/skills:plugins/${name}`, `mashabek/skills:plugins/mods/${name}`]),
+    ...['matrix-rain', 'token-meter'].map(name => [`an80sPWNstar/claude-mods:${name}`, `an80sPWNstar/ui-mods:claude-code/${name}`]),
+    ['Piped-Creations/agent-dimensions:directory-plugin', 'Piped-Creations/agent-dimensions:plugin'],
+    ['rezzminator/forward-compaction:plugins/forward-compaction', 'rezzminator/handoff-compaction:plugins/handoff-compaction'],
+    ['mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
+    ['Alexander-Tyagunov/magician:.', 'Alexander-Tyagunov/magician:extras/magician-hud'],
+    ['jurczykpawel/claude-code-mods:goal-meter', 'nateherkai/claude-code-mods:goal-meter'],
+    ...['git-gates', 'git-tidy', 'lean-comments', 'lean-docs', 'lean-scripts', 'lean-tests', 'traffic-light'].map(name => [`bahaospanov/skills:${name}`, `bahaospanov/skills:mods/${name}`]),
+    ['jagp/xray-mod:.', 'jagp/xray-mod:plugins/xray-mod'],
+    ['ravnhq/ravn-core:plugins/mods/x-reader', 'ravnhq/ravn-core:plugins/agent/x-reader'],
+    ['kcsujeet/kc-claude-kit:plugins/kc-usage-band', 'kcsujeet/kc-claude-kit:plugins/kc-status-bar'],
+    ['cephalofoil/kitt:pr-watch', 'cephalofoil/kitt:plugin'],
+    ['simota/claude-mods:mods/review-mods', 'simota/claude-mods:mods/bug-review'],
+    ['monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows', 'monte3l/m3l-groundwork:.claude/skills/subagent-rows'],
+    ['bngxyz/claude-mods:mods/codex-imagegen', 'bngxyz/codex-imagegen:.'],
+  ]
+  const list = readDuplicates('data/duplicates.txt')
+  for (const [copy, keeper] of pairs) {
+    assert.equal(list.get(copy), keeper, copy)
+    const result = applyDuplicates([{ id: copy, kind: 'mod' }, { id: keeper, kind: 'mod' }], list)
+    assert.equal(result[0].kind, 'duplicate', copy)
+    assert.equal(result[0].duplicateOf, keeper, copy)
+    assert.equal(result[1].kind, 'mod', keeper)
+    for (const kind of [null, 'fixture', 'catalog', 'duplicate']) {
+      const unavailable = [{ id: copy, kind: 'mod' }]
+      if (kind) unavailable.push({ id: keeper, kind })
+      assert.equal(applyDuplicates(unavailable, list)[0].kind, 'mod', `${copy}: ${kind}`)
+    }
+  }
+  // Each retained alias of a renamed plugin ends at the plugin that counts.
+  const aliases = [
+    ['rezzminator/sub-agent-compact:plugins/forward-compaction', 'rezzminator/forward-compaction:plugins/forward-compaction', 'rezzminator/handoff-compaction:plugins/handoff-compaction'],
+    ['mihazip/adhd:plugins/usage-weather', 'mihazip/hyperfocus:plugins/usage-weather', 'mihazip/hyperfocus:plugins/taximeter'],
+    ['kcsujeet/kc-claude-kit:plugins/usage-band', 'kcsujeet/kc-claude-kit:plugins/kc-usage-band', 'kcsujeet/kc-claude-kit:plugins/kc-status-bar'],
+  ]
+  for (const [alias, old, keeper] of aliases) {
+    const mods = applyDuplicates([{ id: alias, kind: 'duplicate', duplicateOf: old }, { id: old, kind: 'mod' }, { id: keeper, kind: 'mod' }], list)
+    assert.deepEqual(mods.map(mod => [mod.kind, mod.duplicateOf]), [['duplicate', old], ['duplicate', keeper], ['mod', undefined]], alias)
+  }
+})
+
 test('the crew API spike stays out without excluding installable mods or unrelated spikes', () => {
   const repo = 'PeterTing/claude-mod'
   for (const path of ['spikes/crew', 'spikes/crew/nested']) {
@@ -1233,6 +1287,23 @@ test('the reclassify command reads the old rules from a commit and writes only r
   const mods = JSON.parse(readFileSync(join(root, 'data/mods.json'), 'utf8')).mods
   assert.deepEqual(mods.map(m => [m.id, m.kind, m.duplicateOf]), [['o/a:.', 'duplicate', 'o/b:x'], ['o/b:x', 'mod', undefined], ['o/c:.', 'mod', undefined]])
   assert.notEqual(spawnSync(process.execPath, ['tools/reclassify.mjs', '--base', 'main'], { cwd: root, encoding: 'utf8' }).status, 0)
+})
+
+test('whole test-bench and experiment folders are fixtures while the products beside them count', () => {
+  const folders = [
+    ['synaptik-app/synaptik', ['testbench/fault-mod', 'testbench/neighbour-mod']],
+    ...['ysys143/conjev', 'ysys143/context-harness'].map(repo => [repo, ['experiments/fold-recovery/chx', 'experiments/long-task/device_fixture', 'experiments/long-task/device_sink', 'experiments/long-task/observer']]),
+  ]
+  for (const [repo, paths] of folders) {
+    for (const path of paths) {
+      assert.equal(kindOf(repo, path, {}), 'fixture', `${repo}:${path}`)
+      assert.equal(kindOf(repo.toUpperCase(), path, {}), 'fixture', `${repo}:${path}`)
+      assert.equal(kindOf(repo, path, {}, new Set(), new Set([`${repo}:${path}`])), 'mod', `${repo}:${path}`)
+    }
+  }
+  for (const [repo, path] of [['synaptik-app/synaptik', 'hosts/claude-code'], ['synaptik-app/synaptik', 'testbenches/x'], ['ysys143/conjev', '.'], ['ysys143/conjev', 'mods/experiments'], ['ysys143/context-harness', '.'], ['another/product', 'testbench/fault-mod']]) {
+    assert.equal(kindOf(repo, path, {}), 'mod', `${repo}:${path}`)
+  }
 })
 
 test('hwanyong verification probes are fixtures beside the shipped mods', () => {

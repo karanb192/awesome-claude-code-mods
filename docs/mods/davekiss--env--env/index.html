@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every tool call, mcp__env__list calls, mcp__env__request calls, mcp__env__generate calls, mcp__env__copy calls, mcp__env__remove calls, mcp__env__push calls, mcp__env__pull calls</dd>
-    <dt>Hooks</dt><dd><code>session.start, command.run {command=env}, ui.close, tool.call, session.append, session.send, tool.call {tool=mcp__env__list}, tool.call {tool=mcp__env__request}, tool.call {tool=mcp__env__generate}, tool.call {tool=mcp__env__copy}, tool.call {tool=mcp__env__remove}, tool.call {tool=mcp__env__push}, tool.call {tool=mcp__env__pull}, ui.render {component=AbovePrompt}, ui.render {component=Pane, requestId=env}</code></dd>
+    <dt>Observed events</dt><dd>every tool call, mcp__env__list calls, mcp__env__request calls, mcp__env__generate calls, mcp__env__set calls, mcp__env__copy calls, mcp__env__remove calls, mcp__env__push calls, mcp__env__pull calls</dd>
+    <dt>Hooks</dt><dd><code>session.start, command.run {command=env}, ui.close, tool.call, session.append, session.send, tool.call {tool=mcp__env__list}, tool.call {tool=mcp__env__request}, tool.call {tool=mcp__env__generate}, tool.call {tool=mcp__env__set}, tool.call {tool=mcp__env__copy}, tool.call {tool=mcp__env__remove}, tool.call {tool=mcp__env__push}, tool.call {tool=mcp__env__pull}, ui.render {component=AbovePrompt}, ui.render {component=Pane, requestId=env}</code></dd>
     <dt>API calls</dt><dd><code>$.clock.every, $.command.register, $.env.get, $.fs.exists, $.fs.list, $.fs.read, $.fs.write, $.process.run, $.prompt.submit, $.state.get, $.state.set, $.tool.register, $.ui.ask, $.ui.copy, $.ui.open, $.ui.panes, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/davekiss/env/tree/95218d5eed9861cce8bbc61f1e8df78d64bf48d4"><code>95218d5eed98</code></a></dd>
-    <dt>UI rewrite review</dt><dd>UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call. <a href="https://github.com/davekiss/env/blob/95218d5eed9861cce8bbc61f1e8df78d64bf48d4/hooks/dotenv.ts#L47">hooks/dotenv.ts:47</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/davekiss/env/tree/45ec18661f6f7d77f88e2039475dee0090633cb6"><code>45ec18661f6f</code></a></dd>
+    <dt>UI rewrite review</dt><dd>UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call. <a href="https://github.com/davekiss/env/blob/45ec18661f6f7d77f88e2039475dee0090633cb6/hooks/dotenv.ts#L47">hooks/dotenv.ts:47</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/davekiss--env--env-reach.svg" alt="Reach badge for env"> <img src="/badges/davekiss--env--env-validates.svg" alt="Validation badge for env"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/davekiss--env--env-reach.svg)](https://mods.aidojo.si/mods/davekiss--env--env/)

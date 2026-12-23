@@ -8,7 +8,9 @@ import { readFileSync } from 'node:fs'
 const NOT_A_MOD = [/\/tests?\//i, /\/fixtures?\//i, /\/probes?\//i, /\/examples?\//i, /\/upstreams?\//i, /\/docs?\//i, /\/templates?\//i, /\/canary\//i, /\/bench(?:marks?)?\//i, /\/stubs?\//i]
 // These repositories keep test material outside conventional fixture folders alongside installable mods.
 const REPO_FIXTURES = new Map([
+  ['alexei-led/claude-router', /^experiments\/fork-effort-check(?:\/|$)/],
   ['andrey342/foreman', /^spike\/(?:mod|v02)(?:\/|$)/],
+  ['arm-pz/skills-site', /^reports\/runs\/\d{4}-\d{2}-\d{2}\/[^/]+\/files\/mods(?:\/|$)/],
   ['beasaltfish/idle-arcade', /^plugins\/(?:_probe|_shared-tests)(?:\/|$)/],
   ['capibara-html/guildflow', /^poc\/plugin(?:\/|$)/],
   ['cdeust/claude-mods', /^scripts\/replay-dispatch(?:\/|$)/],
@@ -27,15 +29,19 @@ const REPO_FIXTURES = new Map([
   ['milocosmopolitan/redacton', /^qualification(?:\/|$)/],
   ['ninondev/cc-coco', /^source(?:\/|$)/],
   ['ninondev/claude-sama', /^source(?:\/|$)/],
-  ['partalemre/modz', /^tools\/kit-gallery(?:\/|$)/],
+  ['partalemre/modz', /^tools\/(?:bench-links|kit-gallery)(?:\/|$)/],
   ['partalemre/transceiver', /^spike\/tx-probe(?:\/|$)/],
   ['peterting/claude-mod', /^spikes\/crew(?:\/|$)/],
+  ['qualixar/modstage', /^scripts\/scroll-repro(?:\/|$)/],
   ['reesmehorst/claude-mods', /^theme-builder\/skills\/theme-builder\/template-live(?:\/|$)/],
   ['robgruhl/claude-mod-learnings', /^experiments\/(?:e[1-7]-[^/]+|claude-lookalike|latency|live-probe)(?:\/|$)/],
   ['ruesato/claude-mods-fathom-progress', /^plugins\/fathom-probe(?:\/|$)/],
+  ['synaptik-app/synaptik', /^testbench(?:\/|$)/],
   ['tatimblin/sub-human', /^scripts\/record-fixtures(?:\/|$)/],
   ['tinesoft/claude-mods', /^libs\/mod-kit(?:\/|$)/],
   ...['xsyetopz/dotclaude', 'xsyetopz/claudetto'].map(repo => [repo, /^(?:openspec\/changes\/(?:archive\/[^/]+-)?release-2-1-319\/evidence\/tmp\/(?:probe-141\/arm-reorder|probe-17-1-lab|probe-tui\/plug)|reports\/\d{4}-\d{2}-\d{2}-research)(?:\/|$)/]),
+  ['ysys143/conjev', /^experiments(?:\/|$)/],
+  ['ysys143/context-harness', /^experiments(?:\/|$)/],
 ])
 
 const readList = path => {

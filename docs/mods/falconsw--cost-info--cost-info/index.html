@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/falconsw/cost-info">falconsw/cost-info</a></p>
 <p class="lede">What this session has cost so far, and the tokens it took, live.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">cost-info reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 9</li><li>API methods referenced: 12</li><li>Access from classified calls: L3, network: network, reads env vars, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">cost-info reaches L3 (network) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 9</li><li>API methods referenced: 13</li><li>Access from classified calls: L3, network: network, reads env vars, reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install cost-info --marketplace falconsw/cost-info</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L3 Uses the network</span><span class="track" aria-label="Reach level 3: Uses the network"><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i><i class="on l3"></i></span><span class="labels">network, reads env vars, reads mod state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -26,13 +26,13 @@
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
     <dt>Hooks</dt><dd><code>session.start, session.measure, turn.start, turn.step, turn.complete, session.end, session.attach {surface=vscode}, command.run {command=spend}, ui.render {component=SessionMode}, ui.render {component=Pane, requestId=cost-info}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.env.get, $.http.fetch, $.session.surfaces, $.session.usage, $.state.get, $.state.set, $.ui.open, $.ui.resolve, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.command.register, $.env.get, $.http.fetch, $.session.surfaces, $.session.usage, $.state.get, $.state.set, $.ui.notify, $.ui.open, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/falconsw/cost-info/tree/5ddc3f676f77db51e8157a064c2e24b7a9a592ef"><code>5ddc3f676f77</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/falconsw/cost-info/blob/5ddc3f676f77db51e8157a064c2e24b7a9a592ef/.claude-plugin/marketplace.json">falconsw-mods</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/falconsw/cost-info/tree/2b7981f7c15a6b36d1cc0678c91034a5135896a2"><code>2b7981f7c15a</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/falconsw/cost-info/blob/2b7981f7c15a6b36d1cc0678c91034a5135896a2/.claude-plugin/marketplace.json">falconsw-mods</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/falconsw--cost-info--cost-info-reach.svg" alt="Reach badge for cost-info"> <img src="/badges/falconsw--cost-info--cost-info-validates.svg" alt="Validation badge for cost-info"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/falconsw--cost-info--cost-info-reach.svg)](https://mods.aidojo.si/mods/falconsw--cost-info--cost-info/)

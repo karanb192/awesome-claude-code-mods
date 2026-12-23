@@ -220,3 +220,47 @@ mrkhachaturov/ccode-personal-plugins:plugins/claude-security anthropics/claude-p
 mrkhachaturov/ccode-personal-plugins:plugins/code-modernization anthropics/claude-plugins-official:plugins/code-modernization
 mrkhachaturov/ccode-personal-plugins:plugins/theme-examples anthropics/claude-plugins-official:plugins/theme-examples
 localixai/tokendoctor:. localixai/plugins:plugins/tokendoctor
+# vellum was archived under archive/ in f2ff48f6bc4d23824c8d05d2b7bf54e1c18df7d5.
+bengous/claude-code-plugins:vellum bengous/claude-code-plugins:archive/vellum
+# cache-meter moved from the repository root to plugin/ in 61f1203d724fd9ad24195f8554c1d056e04e74a6.
+florian101010/cache-meter:. florian101010/cache-meter:plugin
+# evolutivex-agents moved from the repository root to plugins/evolutivex-agents in 9c6c604f3fcc306c68cec35e101f29e4082d1047.
+CristianRojas-SoftwareEngineer/EvolutiveX-Agents:. CristianRojas-SoftwareEngineer/EvolutiveX-Agents:plugins/evolutivex-agents
+# mashabek/skills moved its mods under plugins/mods/ in 5e0f8ae3a10ed1f4faa9565d52304d494e274661.
+mashabek/skills:plugins/projector mashabek/skills:plugins/mods/projector
+mashabek/skills:plugins/secret-mask mashabek/skills:plugins/mods/secret-mask
+# claude-mods was renamed ui-mods and its mods moved under claude-code/ in 586c6bb1efd58d1bf87ff9b3024aeaba1ec145c3.
+an80sPWNstar/claude-mods:matrix-rain an80sPWNstar/ui-mods:claude-code/matrix-rain
+an80sPWNstar/claude-mods:token-meter an80sPWNstar/ui-mods:claude-code/token-meter
+# directory-plugin/ is the build of plugin/ generated for Anthropic's plugin directory (2a06fb475ac9fb13e1432bc26a99dcc9587b7751).
+Piped-Creations/agent-dimensions:directory-plugin Piped-Creations/agent-dimensions:plugin
+# forward-compaction was renamed handoff-compaction, with its repository, in 142a877b3d21454a7290da132d551d6fdce944a9.
+rezzminator/forward-compaction:plugins/forward-compaction rezzminator/handoff-compaction:plugins/handoff-compaction
+# usage-weather was renamed taximeter in 677df94818dfccd29c88959b7e2b6c1fc53446e2.
+mihazip/hyperfocus:plugins/usage-weather mihazip/hyperfocus:plugins/taximeter
+# magician's hooks module moved out of the main plugin into extras/magician-hud in 7eede63598c555478ab542fc49b13e0bc6d0b9a4.
+Alexander-Tyagunov/magician:. Alexander-Tyagunov/magician:extras/magician-hud
+# goal-meter at 0162dd4107d3226d9cff0ecc47b8c94f9501baea is Nate Herk's at 33a936f2ec6bbfea5a30a1a4d71d992487a5c769 with a two-line fix.
+jurczykpawel/claude-code-mods:goal-meter nateherkai/claude-code-mods:goal-meter
+# claude-mods' codex-imagegen at 8a85e07a6b9c3dca852e4345c3e9f83e2f556203 is the code of the standalone repository at 401e788a7aa493406c9acbcfb59de7789273f6d2, packed with the author's other mods.
+bngxyz/claude-mods:mods/codex-imagegen bngxyz/codex-imagegen:.
+# bahaospanov/skills moved every mod into mods/ in f39226a5235fd70459304c354e1c7c41fbb1dc38.
+bahaospanov/skills:git-gates bahaospanov/skills:mods/git-gates
+bahaospanov/skills:git-tidy bahaospanov/skills:mods/git-tidy
+bahaospanov/skills:lean-comments bahaospanov/skills:mods/lean-comments
+bahaospanov/skills:lean-docs bahaospanov/skills:mods/lean-docs
+bahaospanov/skills:lean-scripts bahaospanov/skills:mods/lean-scripts
+bahaospanov/skills:lean-tests bahaospanov/skills:mods/lean-tests
+bahaospanov/skills:traffic-light bahaospanov/skills:mods/traffic-light
+# xray-mod moved its plugin into plugins/xray-mod in 38a4f295732d27283343361f10de9a313b6f7fd8.
+jagp/xray-mod:. jagp/xray-mod:plugins/xray-mod
+# ravn-core moved x-reader from plugins/mods into plugins/agent in 4f586db20385fc466762a535959f2f3304fdf796.
+ravnhq/ravn-core:plugins/mods/x-reader ravnhq/ravn-core:plugins/agent/x-reader
+# m3l-prompt-optimizer vendors subagent-rows from m3l-groundwork, its source ("update groundwork baseline", 7cffe8ef).
+monte3l/m3l-prompt-optimizer:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
+# kc-claude-kit renamed kc-usage-band to kc-status-bar in ef9d5300abf6d291be762e70628b26ca1e8ff873.
+kcsujeet/kc-claude-kit:plugins/kc-usage-band kcsujeet/kc-claude-kit:plugins/kc-status-bar
+# kitt folded pr-watch and its lanes skill into one plugin, plugin/, in cb21d582a5a2b686bc348ce208cfb91ec2380383.
+cephalofoil/kitt:pr-watch cephalofoil/kitt:plugin
+# claude-mods renamed review-mods to bug-review in 3938ba5ccb25f88d7b9993a4ac19ef9da2073270.
+simota/claude-mods:mods/review-mods simota/claude-mods:mods/bug-review
