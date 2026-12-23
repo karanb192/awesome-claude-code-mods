@@ -637,5 +637,32 @@
     ],
     "reason": "The NUL joins an agent name and a session ID into a Map key that keeps the newest record per session. The key is not drawn. The CommandOutput hook draws its own summary or passes the original event to next(e).",
     "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/wrapped/hooks/scan.js#L350-L358"
+  },
+  {
+    "id": "akalongman/claude-laterbox:.",
+    "sourceCommit": "6e00fbe9b8413981ebe52aa4b692a037290ae6e4",
+    "claudeVersion": "2.1.357",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "hooks/register.tsx",
+            "line": 264
+          },
+          {
+            "file": "hooks/register.tsx",
+            "line": 501
+          },
+          {
+            "file": "hooks/register.tsx",
+            "line": 721
+          }
+        ]
+      }
+    ],
+    "reason": "Each finding is an includes('\\0') check that refuses a model answer, the engine's input or a typed note holding a NUL. A refused note is echoed in the mod's own status line and command reply. Every next() call passes the original event, so none of these strings reaches props.text.",
+    "source": "https://github.com/akalongman/claude-laterbox/blob/6e00fbe9b8413981ebe52aa4b692a037290ae6e4/hooks/register.tsx#L721-L723"
   }
 ]
