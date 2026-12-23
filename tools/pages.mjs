@@ -183,7 +183,10 @@ const STATE_NOTE = 'the scan does not record whose state, so this does not show 
 // A retained record describes its last recorded footprint and why it was not rescanned.
 export function scanSummary(mod) {
   const name = esc(mod.name)
-  const retained = mod.validate.status === 'unknown'
+  // The scan keeps a last known result only on a record it could not check again. A record found in this scan
+  // whose validator gave no answer has a fresh footprint, so it is not worded as retained.
+  const unknown = mod.validate.status === 'unknown'
+  const retained = unknown && Boolean(mod.lastKnownValidate)
   const result = retained ? mod.lastKnownValidate : mod.validate
   // Only a retained record names a validator version: that version is fixed with its last footprint. A
   // rescanned mod names none, so a new validator release does not rewrite every page.
@@ -192,7 +195,7 @@ export function scanSummary(mod) {
   const validation = result?.status === 'passed' ? `passed <code>claude plugin validate</code>${at}`
     : result?.status === 'warnings' ? `passed <code>claude plugin validate</code> with warnings${at}`
     : result?.status === 'failed' ? `fails <code>claude plugin validate</code>${at}${result.errors?.length ? `: ${esc(firstLine(result.errors[0]))}` : ''}`
-    : 'has no recorded validation result'
+    : unknown ? 'has no validation result from the latest scan' : 'has no recorded validation result'
   const on = pinned ? ` on ${pinned}` : ''
   const shortValidation = result?.status === 'passed' ? `passes validation${on}` : result?.status === 'warnings' ? `passes validation with warnings${on}` : result?.status === 'failed' ? `fails validation${on}` : 'not validated'
   const facts = accessFacts(mod)
@@ -223,6 +226,7 @@ export function scanSummary(mod) {
     ...(complete && c.foreign.length ? [`${FOREIGN}: ${c.foreign.length} (${callList(c.foreign)}), full access unknown`] : []),
     ...(complete && c.labels.includes('reads mod state') ? [`Reads mod state: ${STATE_NOTE}`] : []),
     ...(retained ? [`Last recorded footprint${mod.sourceCommit ? `, revision <code>${esc(mod.sourceCommit.slice(0, 7))}</code>` : ''}: ${esc(mod.validate.errors[0] ?? 'not rescanned in the latest scan.')}`] : []),
+    ...(unknown && !retained ? [`Validation: <code>claude plugin validate</code> gave no result in the latest scan${mod.validate.errors[0] ? ` (${esc(firstLine(mod.validate.errors[0]))})` : ''}`] : []),
     'Static scan, not a runtime test',
   ]
   return {
