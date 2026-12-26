@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/k-hide10/claude-code-plugins">k-hide10/claude-code-plugins</a></p>
 <p class="lede">依頼の難しさを Haiku が判定し、Claude の考える深さ（effort）を依頼ごとに自動で切り替える mod</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">effort-auto reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 10</li><li>Access from classified calls: L2, writes or runs: writes files, drives Claude, reads files, reads env vars, reads the transcript, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">effort-auto reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 7</li><li>API methods referenced: 12</li><li>Access from classified calls: L2, writes or runs: writes files, drives Claude, reads files, reads env vars, reads the transcript, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install effort-auto --marketplace k-hide10/claude-code-plugins</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">writes files, drives Claude, reads files, reads env vars, reads the transcript, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -25,13 +25,13 @@
 
     <dt>Observed events</dt><dd>every prompt</dd>
     <dt>Hooks</dt><dd><code>session.start, prompt.submit, turn.start, ui.render {component=Spinner}, turn.step, turn.complete, command.run {command=effort-auto}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.now, $.command.register, $.env.get, $.fs.read, $.fs.write, $.model.complete, $.session.messages, $.session.model, $.ui.invalidate, $.ui.status</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.now, $.command.register, $.env.get, $.fs.exists, $.fs.read, $.fs.stat, $.fs.write, $.model.complete, $.session.messages, $.session.model, $.ui.invalidate, $.ui.status</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/k-hide10/claude-code-plugins/tree/4e0f176b19ba68a7274f9d22cfe9bb4a7010fb1f"><code>4e0f176b19ba</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/k-hide10/claude-code-plugins/blob/4e0f176b19ba68a7274f9d22cfe9bb4a7010fb1f/.claude-plugin/marketplace.json">hide10</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/k-hide10/claude-code-plugins/tree/a7e4be350c97324dadd473765f37b5cd30c1ef49"><code>a7e4be350c97</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/k-hide10/claude-code-plugins/blob/a7e4be350c97324dadd473765f37b5cd30c1ef49/.claude-plugin/marketplace.json">hide10</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 <section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">More from k-hide10/claude-code-plugins</h2><ul><li><a href="/mods/k-hide10--claude-code-plugins--dopa-backdrop/">dopa-backdrop</a><span>Claude Code のデスクトップアプリの背景を、ゲームのような演出が出る画面に変える mod。送信で発射、コンボとフィーバー、レベル、今日のクエスト、宝箱から背景の色違いが出る</span></li></ul></section>
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/k-hide10--claude-code-plugins--effort-auto-reach.svg" alt="Reach badge for effort-auto"> <img src="/badges/k-hide10--claude-code-plugins--effort-auto-validates.svg" alt="Validation badge for effort-auto"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/k-hide10--claude-code-plugins--effort-auto-reach.svg)](https://mods.aidojo.si/mods/k-hide10--claude-code-plugins--effort-auto/)

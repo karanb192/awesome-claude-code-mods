@@ -15,22 +15,22 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/alexgreensh/token-optimizer">alexgreensh/token-optimizer</a></p>
 <p class="lede">The Token Optimizer status bar on its own, for its tests. It ships inside the token-optimizer plugin.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">token-optimizer reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 11</li><li>API methods referenced: 21</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, reads files, reads env vars, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">token-optimizer reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 17</li><li>API methods referenced: 28</li><li>Access from classified calls: L2, writes or runs: runs processes, writes files, drives Claude, reads files, reads env vars, reads settings, reads machine details, reads the transcript, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, drives Claude, reads files, reads env vars, reads mod state, persists state, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, writes files, drives Claude, reads files, reads env vars, reads settings, reads machine details, reads the transcript, reads mod state, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/alexgreensh/token-optimizer/tree/main/desktop/token-optimizer-desktop">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#alexgreensh--token-optimizer--token-optimizer">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>classic hooks, every prompt, every tool call, subagent spawns, compaction</dd>
-    <dt>Hooks</dt><dd><code>session.start, classic.SessionStart, prompt.submit, turn.start, turn.step, tool.call, agent.spawn, classic.PermissionRequest, session.compact, turn.complete, ui.render {component=AbovePrompt}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.clock.now, $.command.run, $.env.get, $.fs.list, $.fs.read, $.fs.stat, $.model.fork, $.process.run, $.session.cwd, $.session.id, $.session.usage, $.state.get, $.state.set, $.store.delete, $.store.get, $.store.set, $.ui.log, $.ui.resolve, $.ui.toast</code></dd>
+    <dt>Observed events</dt><dd>Skill|Read|Bash calls, ToolSearch|/&quot;^mcp__&quot;/ calls, classic hooks, every prompt, every tool call, subagent spawns, compaction</dd>
+    <dt>Hooks</dt><dd><code>session.append {door=compaction}, prompt.compose, session.append {door=compaction}, session.append {door=attachment}, ui.offer {kind=suggestion}, prompt.suggest {origin has {kind=suggestion}}, prompt.attachment {type=skill_listing}, prompt.attachment {type=invoked_skills}, tool.call {tool=Skill|Read|Bash}, session.start, prompt.attachment {type=mcp_instructions_delta}, tool.call {tool=ToolSearch|/&quot;^mcp__&quot;/}, tool.describe {tool=?}, prompt.attachment {type=deferred_tools_delta}, classic.SessionStart, prompt.submit, turn.start, turn.step, tool.call, agent.spawn, classic.PermissionRequest, session.compact, turn.complete, ui.render {component=AbovePrompt}</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.clock.now, $.command.list, $.command.run, $.env.get, $.fs.list, $.fs.read, $.fs.stat, $.fs.write, $.model.fork, $.process.run, $.session.cwd, $.session.id, $.session.info, $.session.messages, $.session.model, $.session.usage, $.settings.read, $.state.get, $.state.set, $.store.delete, $.store.get, $.store.set, $.tool.list, $.ui.log, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/alexgreensh/token-optimizer/tree/356c23e4bc0ee90a4024466579c8efb8666c4254"><code>356c23e4bc0e</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/alexgreensh/token-optimizer/tree/201e8ab6c545a3d83bb42ff7f8490c73c5627fb7"><code>201e8ab6c545</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 

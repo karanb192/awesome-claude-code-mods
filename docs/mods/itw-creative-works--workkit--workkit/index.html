@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>classic hooks, every prompt, Bash calls, Edit|Write calls, Read|Grep calls, subagent spawns</dd>
-    <dt>Hooks</dt><dd><code>engine.create, classic.PostToolUse {tool_name=Edit|Write}, classic.SessionStart, prompt.submit, classic.UserPromptSubmit, classic.SubagentStart {agent_type=/&quot;^workkit:&quot;/}, classic.PreToolUse {tool=Task|Agent}, tool.call {tool=Bash}, tool.call {tool=Edit|Write}, tool.call {tool=Read|Grep}, classic.PostToolUse {tool_name=Bash}, classic.PostToolUseFailure {tool_name=Bash}, agent.spawn, classic.Stop, classic.SubagentStop, session.end</code></dd>
+    <dt>Observed events</dt><dd>classic hooks, every prompt, Bash calls, Edit|Write calls, Read|Grep calls, ? calls, subagent spawns</dd>
+    <dt>Hooks</dt><dd><code>engine.create, classic.PostToolUse {tool_name=Edit|Write}, classic.SessionStart, prompt.submit, classic.UserPromptSubmit, classic.SubagentStart {agent_type=/&quot;^workkit:&quot;/}, classic.PreToolUse {tool=Task|Agent}, tool.call {tool=Bash}, tool.call {tool=Edit|Write}, tool.call {tool=Read|Grep}, tool.call {tool=?}, classic.PostToolUse {tool_name=Bash}, classic.PostToolUseFailure {tool_name=Bash}, agent.spawn, classic.Stop, classic.SubagentStop, session.end</code></dd>
     <dt>API calls</dt><dd><code>$.clock.now, $.env.get, $.env.set, $.fs.exists, $.fs.list, $.fs.read, $.fs.stat, $.fs.write, $.model.complete, $.model.fork, $.process.run, $.session.cwd, $.session.id, $.session.messages, $.session.model, $.session.root, $.session.version, $.store.delete, $.store.get, $.store.keys, $.store.set, $.ui.log</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/itw-creative-works/workkit/tree/1700a60a3f021cc2a8e2c6cb4c5ab9049f74b171"><code>1700a60a3f02</code></a></dd>
-    <dt>Marketplace warnings</dt><dd><a href="https://github.com/itw-creative-works/workkit/blob/1700a60a3f021cc2a8e2c6cb4c5ab9049f74b171/.claude-plugin/marketplace.json">workkit</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/itw-creative-works/workkit/tree/45eade1482a23c04ad555bcf5092b2606c9f5c11"><code>45eade1482a2</code></a></dd>
+    <dt>Marketplace warnings</dt><dd><a href="https://github.com/itw-creative-works/workkit/blob/45eade1482a23c04ad555bcf5092b2606c9f5c11/.claude-plugin/marketplace.json">workkit</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/itw-creative-works--workkit--workkit-reach.svg" alt="Reach badge for workkit"> <img src="/badges/itw-creative-works--workkit--workkit-validates.svg" alt="Validation badge for workkit"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/itw-creative-works--workkit--workkit-reach.svg)](https://mods.aidojo.si/mods/itw-creative-works--workkit--workkit/)
