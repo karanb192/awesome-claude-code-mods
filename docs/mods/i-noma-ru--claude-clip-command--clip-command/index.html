@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/i-noma-ru/claude-clip-command">i-noma-ru/claude-clip-command</a></p>
 <p class="lede">When a reply contains a command for you to run (a code block starting with &quot;! &quot;), copies it to the clipboard and places it in the empty prompt input. Pressing Enter on that exact text runs it and sends the output back to the model.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">clip-command reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 3</li><li>API methods referenced: 8</li><li>Access from classified calls: L2, writes or runs: runs processes, writes the prompt box, writes the clipboard, reads env vars, reads the prompt box, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">clip-command reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 8</li><li>Access from classified calls: L2, writes or runs: runs processes, writes the prompt box, writes the clipboard, reads env vars, reads the prompt box, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install clip-command --marketplace i-noma-ru/claude-clip-command</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, writes the prompt box, writes the clipboard, reads env vars, reads the prompt box, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every prompt</dd>
-    <dt>Hooks</dt><dd><code>turn.step, turn.complete, prompt.submit</code></dd>
+    <dt>Observed events</dt><dd>AskUserQuestion calls, every prompt</dd>
+    <dt>Hooks</dt><dd><code>turn.start, turn.step, tool.call {tool=AskUserQuestion}, turn.complete, prompt.submit</code></dd>
     <dt>API calls</dt><dd><code>$.clock.now, $.env.get, $.process.run, $.prompt.fill, $.prompt.read, $.session.cwd, $.ui.copy, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/i-noma-ru/claude-clip-command/tree/3c69c9c9a9576e68c49159e27dcd23fedef5f1dd"><code>3c69c9c9a957</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/i-noma-ru/claude-clip-command/blob/3c69c9c9a9576e68c49159e27dcd23fedef5f1dd/.claude-plugin/marketplace.json">claude-clip-command</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/i-noma-ru/claude-clip-command/tree/d9fa99fca920caa86a9935659e55bc954358e450"><code>d9fa99fca920</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/i-noma-ru/claude-clip-command/blob/d9fa99fca920caa86a9935659e55bc954358e450/.claude-plugin/marketplace.json">claude-clip-command</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/i-noma-ru--claude-clip-command--clip-command-reach.svg" alt="Reach badge for clip-command"> <img src="/badges/i-noma-ru--claude-clip-command--clip-command-validates.svg" alt="Validation badge for clip-command"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/i-noma-ru--claude-clip-command--clip-command-reach.svg)](https://mods.aidojo.si/mods/i-noma-ru--claude-clip-command--clip-command/)

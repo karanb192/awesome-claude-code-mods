@@ -24,14 +24,14 @@
 <dl>
 
     <dt>Observed events</dt><dd>every prompt</dd>
-    <dt>Hooks</dt><dd><code>session.start, prompt.autocomplete, command.run {command=speakit}, tool.run {tool=mcp__speakit__pronounce}, turn.complete, session.end, prompt.submit, ui.message, ui.render {component=AbovePrompt}</code></dd>
+    <dt>Hooks</dt><dd><code>session.start, prompt.autocomplete, command.run {command=speakit}, tool.run {tool=mcp__speakit__pronounce}, turn.complete, session.end, prompt.submit, ui.message, ui.render {component=AbovePrompt}, ui.render {component=BesidePrompt}</code></dd>
     <dt>API calls</dt><dd><code>$.clock.after, $.clock.now, $.clock.sleep, $.command.register, $.env.get, $.fs.exists, $.fs.read, $.fs.remove, $.fs.rename, $.fs.stat, $.fs.write, $.mcp.call, $.mcp.connect, $.process.hookEnv, $.process.run, $.process.spawn, $.prompt.fill, $.prompt.read, $.session.id, $.session.messages, $.state.get, $.state.set, $.store.delete, $.store.get, $.store.set, $.tool.register, $.ui.ask, $.ui.cancelNotify, $.ui.notify, $.ui.resolve</code></dd>
     <dt>Surface modules</dt><dd><code>hooks/clock.tsx, hooks/room.tsx, hooks/scrub.tsx</code></dd>
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/cesarnml/speakit/tree/1307c6243cde35b5fca89d2f9277faf3dde04140"><code>1307c6243cde</code></a></dd>
-    <dt>Marketplace warnings</dt><dd><a href="https://github.com/cesarnml/speakit/blob/1307c6243cde35b5fca89d2f9277faf3dde04140/.claude-plugin/marketplace.json">speakit</a></dd><dt>UI rewrite review</dt><dd>UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call. <a href="https://github.com/cesarnml/speakit/blob/1307c6243cde35b5fca89d2f9277faf3dde04140/mod/hooks/speech.ts#L174">mod/hooks/speech.ts:174</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/cesarnml/speakit/tree/40d8146610ca153907fbb2b1454e40bdd207f309"><code>40d8146610ca</code></a></dd>
+    <dt>Marketplace warnings</dt><dd><a href="https://github.com/cesarnml/speakit/blob/40d8146610ca153907fbb2b1454e40bdd207f309/.claude-plugin/marketplace.json">speakit</a></dd><dt>UI rewrite review</dt><dd>UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call. <a href="https://github.com/cesarnml/speakit/blob/40d8146610ca153907fbb2b1454e40bdd207f309/mod/hooks/speech.ts#L176">mod/hooks/speech.ts:176</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/cesarnml--speakit--speakit-reach.svg" alt="Reach badge for speakit"> <img src="/badges/cesarnml--speakit--speakit-validates.svg" alt="Validation badge for speakit"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/cesarnml--speakit--speakit-reach.svg)](https://mods.aidojo.si/mods/cesarnml--speakit--speakit/)
