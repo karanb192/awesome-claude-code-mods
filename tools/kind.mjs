@@ -42,6 +42,7 @@ const REPO_FIXTURES = new Map([
   ...['xsyetopz/dotclaude', 'xsyetopz/claudetto'].map(repo => [repo, /^(?:openspec\/changes\/(?:archive\/[^/]+-)?release-2-1-319\/evidence\/tmp\/(?:probe-141\/arm-reorder|probe-17-1-lab|probe-tui\/plug)|reports\/\d{4}-\d{2}-\d{2}-research)(?:\/|$)/]),
   ['ysys143/conjev', /^experiments(?:\/|$)/],
   ['ysys143/context-harness', /^experiments(?:\/|$)/],
+  ['zahirinatzuke/local-delegate', /^\.sdd\/changes\/claude-plugin-and-mods\/evidence\/(?:F2-live\/drv|F4-live\/drv2?)$/],
 ])
 
 const readList = path => {

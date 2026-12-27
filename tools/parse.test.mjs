@@ -621,6 +621,18 @@ test('the review file names removals and new suspects and clears on a clean comp
   assert.match(run({ ...base, repos: 6 }, { ...base, repos: 1 }, 2), /^scan looks partial:/)
 })
 
+test('only the three Local Delegate benchmark drivers are fixtures', () => {
+  const repo = 'ZahiriNatZuke/local-delegate'
+  const evidence = '.sdd/changes/claude-plugin-and-mods/evidence/'
+  for (const path of ['F2-live/drv', 'F4-live/drv', 'F4-live/drv2']) {
+    assert.equal(kindOf(repo, evidence + path), 'fixture')
+    assert.equal(kindOf('other/repo', evidence + path), 'mod')
+  }
+  assert.equal(kindOf(repo, evidence + 'F2-live/drv2'), 'mod')
+  assert.equal(kindOf(repo, evidence + 'F4-live/drv20'), 'mod')
+  assert.equal(kindOf(repo, 'src/local_delegate/resources/claude-plugin/local-delegate'), 'mod')
+})
+
 test('kindOf files built-ins, fixtures, mirrors and catalogue copies, and counts the rest', () => {
   const catalogs = new Set(['cat/templates'])
   assert.equal(kindOf('anthropics/claude-code', 'mods/diff', { name: 'diff' }), 'builtin')
