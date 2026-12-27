@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-27T14:53:37.245Z",
   "claudeVersion": "2.1.358",
-  "repos": 5553,
+  "repos": 5554,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1377525,6 +1377525,119 @@
       "stars": 0,
       "pushedAt": "2026-12-27T11:31:11Z",
       "createdAt": "2026-12-26T15:58:11Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "Naor-Yekutiely/naor-kit:plugins/subagents-conductor",
+      "repo": "Naor-Yekutiely/naor-kit",
+      "path": "plugins/subagents-conductor",
+      "sourceCommit": "5f31534f12f6798ed27c3c41d1b3c6b289e6dc39",
+      "sourceTree": "40e3bb636b659713fe749c0affe8253752202771",
+      "name": "subagents-conductor",
+      "description": "Pixel-art stage under the prompt: main conducting its subagents, each one's current action, runtime, model, effort, tokens and health (stuck / zombie)",
+      "author": "Naor-Yekutiely",
+      "homepage": "https://github.com/Naor-Yekutiely/naor-kit/tree/main/plugins/subagents-conductor",
+      "url": "https://github.com/Naor-Yekutiely/naor-kit/tree/main/plugins/subagents-conductor",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "conductor"
+          }
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "agent.report",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AgentRow"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "PromptHint"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.tool.call",
+        "$.ui.resolve",
+        "$.ui.toast",
+        "$.ui.view"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "naor-kit",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "drives Claude",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AgentRow",
+        "AbovePrompt",
+        "PromptHint"
+      ],
+      "stars": 4,
+      "pushedAt": "2026-12-09T09:17:46Z",
+      "createdAt": "2026-12-02T07:27:29Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
