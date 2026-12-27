@@ -2280,6 +2280,7 @@
   "NahumLitvin--prismantis--prismantis": {"id":"NahumLitvin/prismantis:.","to":"NahumLitvin--prismantis--prismantis--2"},
   "NahumLitvin--prismantis--prismantis--2": {"id":"NahumLitvin/prismantis:plugin","indexed":true},
   "NaokiIshimura--claude-code-mod-prompt-templates--prompt-templates": {"id":"NaokiIshimura/claude-code-mod-prompt-templates:."},
+  "Naor-Yekutiely--naor-kit--subagents-conductor": {"id":"Naor-Yekutiely/naor-kit:plugins/subagents-conductor","indexed":true},
   "Naratip-Prasert--ModofClaude--orange-cat": {"id":"Naratip-Prasert/ModofClaude:orange-cat"},
   "Naratip-Prasert--ModofClaude--thai-prompt-kit": {"id":"Naratip-Prasert/ModofClaude:thai-prompt-kit"},
   "Naratip-Prasert--ModofClaude--thai-vibes": {"id":"Naratip-Prasert/ModofClaude:thai-vibes"},
