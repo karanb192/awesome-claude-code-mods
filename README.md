@@ -37,7 +37,7 @@ Access reported by the latest scan (select the badge for details):
 
 ## Featured
 
-Seven picks for everyday tasks. Check each mod's platform requirements and access before installing. [Nominate a mod](contributing.md#nominate-a-featured-mod) for a future selection.
+Eight picks for everyday tasks. Check each mod's platform requirements and access before installing. [Nominate a mod](contributing.md#nominate-a-featured-mod) for a future selection.
 
 - [cache-tax](https://github.com/karanb192/cache-tax) - Keeps the prompt cache warm during breaks and stops a cold send once to show its estimated cost. Warming uses tokens and needs a one-hour cache. Built by the maintainer. [Recording](https://github.com/karanb192/cache-tax/blob/main/site/assets/refusal.gif).
 - [image-view](https://github.com/jarrodwatts/claude-image-view) - Shows thumbnails of pasted images above the prompt so you can check each image before sending. Needs a kitty-graphics terminal such as Ghostty or kitty. [Screenshot](https://github.com/jarrodwatts/claude-image-view/blob/main/claude-image-view.png).
@@ -45,6 +45,7 @@ Seven picks for everyday tasks. Check each mod's platform requirements and acces
 - [flightdeck](https://github.com/scasella/claude-flightdeck) - Shows context, cost, permission checks and subagents in a live dashboard, without changing tool calls. [Demo](https://github.com/scasella/claude-flightdeck/blob/main/docs/media/demo.gif).
 - [filetree](https://github.com/data-goblin/claude-code-filetree) - Shows a file tree with Git status and highlights files as Claude reads or edits them. Selecting a file passes its path to Claude; the terminal sidebar needs fullscreen and at least 110 columns. [Demo](https://github.com/data-goblin/claude-code-filetree/blob/main/media/filetree-shimmer.gif).
 - [prompt-rail](https://github.com/oikon48/prompt-rail) - Adds a strip of past prompts to hover over and reread, with click-to-jump navigation in the terminal. [Demo](https://github.com/oikon48/prompt-rail/blob/main/docs/demo.gif).
+- [busy-clawd](https://github.com/samyin999/busy-clawd) - Shows Clawd acting out commands and edits beside the prompt. A tiny helper appears when a subagent starts. On Claude Code 2.1.334+, use a local session in the desktop Code tab or a fullscreen terminal at least 15 rows tall. [Access](https://mods.aidojo.si/mods/samyin999--busy-clawd--busy-clawd/). [Demo](https://github.com/samyin999/busy-clawd/blob/1b24a4048997bb7916dde8b11c4fc29436404312/docs/terminal.gif).
 - [lot-map](https://github.com/alexeyw/lot-map) - Draws a live map beside the chat where each tool call, model request and hook sends a pulse to one of ten stations, with a ring that fills as the context window does. The drawn map needs the desktop app or VS Code; a terminal shows the same activity as text. [Demo](https://github.com/alexeyw/lot-map/blob/main/docs/demo.gif).
 
 Flightdeck's README also links to this catalogue.
