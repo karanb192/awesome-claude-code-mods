@@ -103,17 +103,31 @@ const normal = text => String(text ?? '').replace(/\s*[—–]\s*/g, ': ').repla
 // The first rule whose pattern matches the mod's name or description. Only counted mods can match.
 export const matchOf = (topic, mod) => mod.kind === 'mod' ? topic.rules.find(({ re }) => re.test(normal(mod.name)) || re.test(normal(mod.description))) : undefined
 
+// A listed id whose record became a copy (a renamed repository, a moved plugin) means the mod that now counts
+// for it, so a rename neither drops an included mod nor lets an excluded one back onto the page.
+export function currentIds(ids, records) {
+  const byId = new Map(records.map(mod => [identity(idOf(mod)), mod]))
+  return ids.map(id => {
+    const seen = new Set()
+    let mod = byId.get(identity(id))
+    while (mod?.kind === 'duplicate' && !seen.has(mod)) { seen.add(mod); mod = byId.get(identity(mod.duplicateOf)) }
+    return mod?.kind === 'mod' ? identity(idOf(mod)) : identity(id)
+  })
+}
+
 // Every counted mod the rule admits: pattern matches minus excluded ids, plus included ids. A stale id names
 // no counted mod; it is reported, not fatal, because a retirement or a rename must not break the render.
 export function topicMembers(topic, records) {
   const counted = records.filter(mod => mod.kind === 'mod')
   const byId = new Map(counted.map(mod => [identity(idOf(mod)), mod]))
-  const excluded = new Set(topic.exclude.map(identity))
+  const excluded = new Set(currentIds(topic.exclude, records))
   const hits = counted.map(mod => ({ mod, pattern: matchOf(topic, mod)?.pattern })).filter(hit => hit.pattern)
   const matched = new Set(hits.map(hit => hit.mod))
-  const included = topic.include.map(identity).filter(id => byId.has(id) && !excluded.has(id)).map(id => byId.get(id)).filter(mod => !matched.has(mod))
+  const included = [...new Set(currentIds(topic.include, records))].filter(id => byId.has(id) && !excluded.has(id)).map(id => byId.get(id)).filter(mod => !matched.has(mod))
   const members = [...counted.filter(mod => matched.has(mod) && !excluded.has(identity(idOf(mod)))), ...included]
-  const stale = [...topic.include, ...topic.exclude].filter(id => !byId.has(identity(id)))
+  const listed = [...topic.include, ...topic.exclude]
+  const current = currentIds(listed, records)
+  const stale = listed.filter((id, i) => !byId.has(current[i]))
   return { members, hits, stale }
 }
 
@@ -206,7 +220,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!topic) throw new Error(`no topic ${values.list} in ${TOPICS_PATH}`)
   const data = JSON.parse(readFileSync('data/mods.json', 'utf8'))
   const { members, hits, stale } = topicMembers(topic, data.mods)
-  const excluded = new Set(topic.exclude.map(identity))
+  const excluded = new Set(currentIds(topic.exclude, data.mods))
   const listed = new Set(listedMembers(members))
   const state = mod => excluded.has(identity(idOf(mod))) ? 'excluded' : listed.has(mod) ? 'listed' : 'off page'
   for (const { mod, pattern } of hits) console.log(`${state(mod)}\t${idOf(mod)}\t${mod.stars ?? '?'}\t${pattern}`)

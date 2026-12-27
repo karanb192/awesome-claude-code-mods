@@ -31,8 +31,8 @@ export function validate(path, cwd, roots = []) {
   return finish(spawnSync('claude', ['plugin', 'validate', path], { cwd, encoding: 'utf8', timeout: 60000 }), roots)
 }
 
-export async function validateAsync(path, cwd, roots = []) {
-  return finish(await spawnAsync('claude', ['plugin', 'validate', path], { cwd, timeout: 60000 }), roots)
+export async function validateAsync(path, cwd, roots = [], { timeout = 60000 } = {}) {
+  return finish(await spawnAsync('claude', ['plugin', 'validate', path], { cwd, timeout }), roots)
 }
 
 function finish(result, roots) {

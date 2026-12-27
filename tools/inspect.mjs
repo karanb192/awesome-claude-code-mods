@@ -16,6 +16,19 @@ const SKIP_DIRS = new Set(['node_modules', '.git'])
 
 const readJson = p => { try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return null } }
 
+// A validator run that times out or crashes says nothing about the plugin; it usually finishes when run again
+// with more time and fewer runs beside it. So it runs once more on the same checkout, one retry at a time
+// across the scan, and the first result stands only if the second does not finish either.
+let retries = Promise.resolve()
+async function validated(path, cwd, roots) {
+  const first = await validateAsync(path, cwd, roots)
+  if (first.status !== 'unknown') return first
+  const run = retries.then(() => validateAsync(path, cwd, roots, { timeout: 120000 }))
+  retries = run.catch(() => {})
+  const second = await run
+  return second.status === 'unknown' ? first : second
+}
+
 // This module and every local module it imports, so a change to any of them retires cached findings.
 export function findingsModules(entry = 'tools/inspect.mjs') {
   const pending = [entry], loaded = new Set()
@@ -114,7 +127,7 @@ export async function inspect(repo, dir, clones, claudeVersion) {
     const id = `${repo}:${rel}`
     if (seen.has(id)) continue
     seen.add(id)
-    const parsed = await validateAsync(existsSync(manifestPath) ? '.claude-plugin/plugin.json' : '.', root, roots)
+    const parsed = await validated(existsSync(manifestPath) ? '.claude-plugin/plugin.json' : '.', root, roots)
     if (parsed.status === 'unknown') unsettled = true
     const allHooks = parsed.modules.flatMap(x => x.hooks)
     const allCalls = [...new Set(parsed.modules.flatMap(x => x.calls))].sort()
@@ -131,7 +144,7 @@ export async function inspect(repo, dir, clones, claudeVersion) {
     const marketplaces = []
     for (const path of marketplacesFor(dir, root)) {
       if (!marketplaceResults.has(path)) {
-        const result = await validateAsync(path, dir, roots)
+        const result = await validated(path, dir, roots)
         marketplaceResults.set(path, { path: relative(dir, path), name: readJson(path)?.name ?? null, status: result.status, errors: result.errors })
       }
       marketplaces.push(marketplaceResults.get(path))

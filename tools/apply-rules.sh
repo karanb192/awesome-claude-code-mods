@@ -29,6 +29,7 @@ for attempt in {1..8}; do
 
   npm ci
   npm run render
+  node tools/verify-scan-pages.mjs
   npm test
   npm run test:render
   npm run lint

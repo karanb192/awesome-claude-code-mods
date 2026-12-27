@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { accessLine, assignPages, describable, formatRegistry, indexedPages, installLine, readRegistry, renderModPage, renderRedirect, scanSummary } from './pages.mjs'
+import { accessLine, assignPages, describable, formatRegistry, indexedPages, installLine, readRegistry, renderModPage, renderRedirect, renderUncounted, scanSummary, uncountedPages } from './pages.mjs'
 import { grade } from './grade.mjs'
 import { verifyScanPages } from './verify-scan-pages.mjs'
 
@@ -256,6 +256,16 @@ test('a redirect stub sends visitors and crawlers to the keeper', () => {
   assert.match(html, /<link rel="canonical" href="https:\/\/mods\.aidojo\.si\/mods\/new--name--tool\/">/)
 })
 
+test('only published paths of records filed as uncounted get an explanatory page', () => {
+  const clip = mod('a/one', 'clip'), old = mod('a/one', 'old', { kind: 'duplicate', duplicateOf: clip.id })
+  const kit = mod('A/One', 'kit', { kind: 'fixture' }), never = mod('a/one', 'never', { kind: 'catalog' })
+  const result = assign([clip], { old: { id: old.id }, kit: { id: 'a/one:kit' }, gone: { id: 'a/one:gone' } }, [clip, old, kit, never])
+  assert.deepEqual([...uncountedPages(result, [clip, old, kit, never])], [['kit', kit]])
+  const pointed = assign([clip], { kit: { id: 'a/one:kit', to: 'a--one--clip' }, 'a--one--clip': { id: clip.id } }, [clip, kit])
+  assert.equal(uncountedPages(pointed, [clip, kit]).size, 0, 'a hand-set redirect wins')
+  assert.doesNotMatch(renderUncounted({ ...kit, name: '<img src=x>' }), /<img src=x>/)
+})
+
 test('a mod page offers README badges that link back to it, and built-ins do not', () => {
   const page = renderModPage(mod('a/b', 'c'), { slug: 'a--b--c', anchor: 'a--b--c' })
   const snippet = page.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1].replace(/&#39;|&quot;|&amp;/g, m => ({ '&#39;': "'", '&quot;': '"', '&amp;': '&' })[m])
@@ -306,8 +316,15 @@ test('incomplete footprints, failures and retained records are worded for what t
     assert.ok(kept.html.includes(`Last recorded footprint, revision <code>abcdef1</code>: ${reason}`))
     assert.doesNotMatch(kept.html, /last successful/i)
   }
-  const keptPartial = scanSummary(scanned(['$.ui.open'], { footprint: { status: 'unavailable' }, validate: { status: 'unknown', errors: ['Repository could not be scanned; showing the last known footprint.'] } }))
+  const keptPartial = scanSummary(scanned(['$.ui.open'], { footprint: { status: 'unavailable' }, validate: { status: 'unknown', errors: ['Repository could not be scanned; showing the last known footprint.'] }, lastKnownValidate: { status: 'unknown', errors: [] } }))
   assert.match(text(keptPartial.html), /^In its last recorded footprint, the scan could not record a complete footprint/)
+  for (const errors of [[], ['ETIMEDOUT']]) {
+    const fresh = scanSummary(scanned(['$.ui.open'], { sourceCommit: 'abcdef1234567', footprint: { status: 'reported' }, validate: { status: 'unknown', claudeVersion: '2.1.351', errors } }))
+    assert.match(text(fresh.html), /^tool reaches L0 \(draws and remembers\) and has no validation result from the latest scan\./)
+    assert.ok(fresh.html.includes(`Validation: <code>claude plugin validate</code> gave no result in the latest scan${errors.length ? ' (ETIMEDOUT)' : ''}`))
+    assert.doesNotMatch(fresh.html + fresh.short, /last recorded|not rescanned/i)
+    assert.equal(fresh.short, 'Scan: L0 draws and remembers, not validated.')
+  }
 })
 
 test('events are counted once however many hooks share them, and generated copy has no dashes', () => {

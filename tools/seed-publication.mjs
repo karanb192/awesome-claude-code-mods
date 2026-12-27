@@ -72,8 +72,8 @@ export function appendSeeds(before, scanned, seeds, candidates, duplicates = new
     before.mods.forEach((mod, i) => {
       if (JSON.stringify(mods[i]) !== JSON.stringify(mod)) drop.set(repoOf(mods[i].duplicateOf), `reclassifies ${mod.id} as a duplicate; manual review required`)
     })
-    for (const pair of suspectDuplicates(mods)) {
-      for (const id of pair) if (addedIds.has(id)) drop.set(repoOf(id), `possible duplicate: ${pair.join(' and ')} share an owner and a name`)
+    for (const { ids, reason } of suspectDuplicates(mods)) {
+      for (const id of ids) if (addedIds.has(id)) drop.set(repoOf(id), `possible duplicate: ${ids.join(' and ')} ${reason}`)
     }
     for (const [repo, reason] of drop) {
       if (!repo || !acceptedKeys.has(key(repo))) throw new Error('Seed changes an existing duplicate decision; manual review required')

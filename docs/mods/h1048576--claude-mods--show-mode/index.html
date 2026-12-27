@@ -14,7 +14,7 @@
 <h1>show-mode</h1>
 <p class="byline">A Claude Code mod in <a href="https://github.com/h1048576/claude-mods">h1048576/claude-mods</a></p>
 <p class="lede">hidden 模式仅展示当前思考，回合结束清理临时显示，并保存文件 diff 与思考过程供回看；显式指定 off/hidden 切换</p>
-
+<p class="compatibility">review UI rewrite</p>
 <section class="summary" aria-label="Scan summary"><p class="summary-line">show-mode reaches L1 (reads) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 9</li><li>API methods referenced: 6</li><li>Access from classified calls: L1, reads: reads mod state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L1 Reads</span><span class="track" aria-label="Reach level 1: Reads"><i class="on l1"></i><i class="on l1"></i><i class=""></i><i class=""></i></span><span class="labels">reads mod state, draws</span></div>
@@ -30,8 +30,8 @@
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/h1048576/claude-mods/tree/be6350e05552793617f2413954e56411e7d6028d"><code>be6350e05552</code></a></dd>
-    </dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/h1048576/claude-mods/tree/d9fa18eade25bae2b4304c4168462b5d126d2e8f"><code>d9fa18eade25</code></a></dd>
+    <dt>UI rewrite review</dt><dd>UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call. <a href="https://github.com/h1048576/claude-mods/blob/d9fa18eade25bae2b4304c4168462b5d126d2e8f/show-mode/hooks/register.tsx#L163">show-mode/hooks/register.tsx:163</a>, <a href="https://github.com/h1048576/claude-mods/blob/d9fa18eade25bae2b4304c4168462b5d126d2e8f/show-mode/hooks/register.tsx#L222">show-mode/hooks/register.tsx:222</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 <section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">More from h1048576/claude-mods</h2><ul><li><a href="/mods/h1048576--claude-mods--codebuddy/">codebuddy</a><span>读取本机 CodeBuddy 登录信息，在底部状态区域显示剩余积分、总积分和今日用量</span></li><li><a href="/mods/h1048576--claude-mods--shell-mode/">shell-mode</a><span>用 /shell-mode 切换 Bash 模式，连续执行命令并显示颜色，退出后将输出保留在 CLI 中</span></li></ul></section>
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/h1048576--claude-mods--show-mode-reach.svg" alt="Reach badge for show-mode"> <img src="/badges/h1048576--claude-mods--show-mode-validates.svg" alt="Validation badge for show-mode"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/h1048576--claude-mods--show-mode-reach.svg)](https://mods.aidojo.si/mods/h1048576--claude-mods--show-mode/)

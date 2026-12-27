@@ -63,6 +63,41 @@ test('server cooldowns, fractional hints and exhausted quota resets override sho
   }
 })
 
+test('short server cooldowns let a throttled partition finish within the shared budget', () => {
+  // Each pair records GitHub's cooldown and the jitter from a throttled discovery run, in seconds.
+  const partitions = new Map([
+    ['flag', [[36.003, 5]]],
+    ['flag size:0..393215', [[3.579, 1]]],
+    ['flag size:0..196607', [[4.179, 1], [708.974, 5], [12.511, 1], [1, 1]]],
+    ['flag size:0..98303', [[8.802, 3], [18.008, 4]]],
+  ])
+  const waits = []
+  let jitter
+  const run = request({
+    pause: 0, wait: n => { if (n) waits.push(n) }, random: () => (jitter - 1) / 5,
+    run: query => {
+      const next = partitions.get(query).shift()
+      if (!next) return result
+      const [seconds, jitterSeconds] = next
+      jitter = jitterSeconds
+      throw failure(429, { 'retry-after': String(Math.floor(seconds)) }, `try again in ${seconds}s`)
+    },
+  })
+  for (const query of partitions.keys()) assert.deepEqual(run(query, 1), result)
+  assert.deepEqual(waits, [42, 5, 6, 714, 121, 241, 12, 23])
+})
+
+test('a missing cooldown after a short server hint restores the one-minute backoff', () => {
+  const failures = [failure(429, { 'retry-after': '3' }), failure(429), failure(429)]
+  const waits = []
+  const run = request({ pause: 0, wait: n => { if (n) waits.push(n) }, run: () => {
+    if (failures.length) throw failures.shift()
+    return result
+  } })
+  assert.deepEqual(run('flag', 1), result)
+  assert.deepEqual(waits, [4, 61, 121])
+})
+
 test('authentication and permission errors stop immediately', () => {
   for (const error of [failure(401, {}, 'Bad credentials'), failure(403, { 'x-ratelimit-remaining': '9' }, 'Resource not accessible by integration')]) {
     let calls = 0

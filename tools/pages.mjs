@@ -110,6 +110,22 @@ export function assignPages(records, registry, all, confirmedMoves = new Map()) 
   return { pages, redirects, registry: Object.fromEntries(entries) }
 }
 
+const UNCOUNTED = {
+  fixture: 'test, example or other development material',
+  catalog: 'a copy kept in a collection of other mods',
+  mirror: 'a copy of a mod built into Claude Code',
+}
+
+// Published paths whose record is still scanned but no longer counts, each with that record. Without a page
+// of their own these addresses would break when a rule refiles them; a retired record has none to describe.
+export function uncountedPages({ pages, redirects, registry }, all) {
+  const live = new Set([...pages.values(), ...redirects.keys()])
+  const filed = new Map(all.filter(mod => Object.hasOwn(UNCOUNTED, mod.kind)).map(mod => [identity(idOf(mod)), mod]))
+  return new Map(Object.entries(registry)
+    .filter(([slug, entry]) => !live.has(slug) && filed.has(identity(entry.id)))
+    .map(([slug, entry]) => [slug, filed.get(identity(entry.id))]))
+}
+
 // A page worth listing: failed mods stay in, since "fails validation" answers a search for that mod. Retained
 // records carry a footprint from an older scan, and an empty description leaves nothing to tell one page
 // from another.
@@ -183,7 +199,10 @@ const STATE_NOTE = 'the scan does not record whose state, so this does not show 
 // A retained record describes its last recorded footprint and why it was not rescanned.
 export function scanSummary(mod) {
   const name = esc(mod.name)
-  const retained = mod.validate.status === 'unknown'
+  // The scan keeps a last known result only on a record it could not check again. A record found in this scan
+  // whose validator gave no answer has a fresh footprint, so it is not worded as retained.
+  const unknown = mod.validate.status === 'unknown'
+  const retained = unknown && Boolean(mod.lastKnownValidate)
   const result = retained ? mod.lastKnownValidate : mod.validate
   // Only a retained record names a validator version: that version is fixed with its last footprint. A
   // rescanned mod names none, so a new validator release does not rewrite every page.
@@ -192,7 +211,7 @@ export function scanSummary(mod) {
   const validation = result?.status === 'passed' ? `passed <code>claude plugin validate</code>${at}`
     : result?.status === 'warnings' ? `passed <code>claude plugin validate</code> with warnings${at}`
     : result?.status === 'failed' ? `fails <code>claude plugin validate</code>${at}${result.errors?.length ? `: ${esc(firstLine(result.errors[0]))}` : ''}`
-    : 'has no recorded validation result'
+    : unknown ? 'has no validation result from the latest scan' : 'has no recorded validation result'
   const on = pinned ? ` on ${pinned}` : ''
   const shortValidation = result?.status === 'passed' ? `passes validation${on}` : result?.status === 'warnings' ? `passes validation with warnings${on}` : result?.status === 'failed' ? `fails validation${on}` : 'not validated'
   const facts = accessFacts(mod)
@@ -223,6 +242,7 @@ export function scanSummary(mod) {
     ...(complete && c.foreign.length ? [`${FOREIGN}: ${c.foreign.length} (${callList(c.foreign)}), full access unknown`] : []),
     ...(complete && c.labels.includes('reads mod state') ? [`Reads mod state: ${STATE_NOTE}`] : []),
     ...(retained ? [`Last recorded footprint${mod.sourceCommit ? `, revision <code>${esc(mod.sourceCommit.slice(0, 7))}</code>` : ''}: ${esc(mod.validate.errors[0] ?? 'not rescanned in the latest scan.')}`] : []),
+    ...(unknown && !retained ? [`Validation: <code>claude plugin validate</code> gave no result in the latest scan${mod.validate.errors[0] ? ` (${esc(firstLine(mod.validate.errors[0]))})` : ''}`] : []),
     'Static scan, not a runtime test',
   ]
   return {
@@ -336,6 +356,18 @@ export function renderRedirect(target) {
 <meta http-equiv="refresh" content="0; url=/mods/${esc(target)}/"><link rel="canonical" href="${esc(url)}"></head>
 <body><p>This mod has moved to <a href="/mods/${esc(target)}/">${esc(url)}</a>.</p></body></html>
 `
+}
+
+export function renderUncounted(mod, siblings = []) {
+  return shell({
+    title: `${mod.name}, not a listed mod | Awesome Claude Code Mods`, robots: 'noindex',
+    body: `<main class="shell mod-page" id="main">
+<h1>${esc(mod.name)} is not a listed mod.</h1>
+<p class="lede uncounted">The scan files <a href="${esc(sourceOf(mod))}">${esc(mod.path === '.' ? mod.repo : `${mod.repo}/${mod.path}`)}</a> as ${UNCOUNTED[mod.kind]}, so the collection does not count it.</p>
+${siblings.length ? `<section class="siblings" aria-labelledby="siblings-title"><h2 id="siblings-title">Mods from ${esc(mod.repo)}</h2><ul>${siblings.slice(0, 20).map(({ mod: other, slug }) => `<li><a href="/mods/${esc(slug)}/">${esc(other.name)}</a></li>`).join('')}</ul></section>` : ''}
+<p class="actions"><a href="/#directory">Browse all mods ${arrow}</a></p>
+</main>`,
+  })
 }
 
 export function renderNotFound() {

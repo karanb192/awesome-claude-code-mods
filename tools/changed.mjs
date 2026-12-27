@@ -80,15 +80,14 @@ export function describeChange(before, after) {
     else if (hasFootprint(o) && hasFootprint(m) && JSON.stringify(o.reach.labels) !== JSON.stringify(m.reach.labels) && JSON.stringify(o.calls) === JSON.stringify(m.calls)) lines.push(`${id}: access labels changed`)
     else if (JSON.stringify(o.calls) !== JSON.stringify(m.calls) || JSON.stringify(o.hooks) !== JSON.stringify(m.hooks)) lines.push(`${id}: footprint changed`)
   }
-  for (const pair of suspectDuplicates(after.mods)) lines.push(`possible duplicate: ${pair.join(' and ')} share an owner and a name; if they are one mod, add the pair to data/duplicates.txt`)
+  for (const { ids, reason } of suspectDuplicates(after.mods)) lines.push(`possible duplicate: ${ids.join(' and ')} ${reason}; if they are one mod, add the pair to data/duplicates.txt`)
   return lines
 }
 
 // The scan pull request's title and opening lines: how the counted total moved, and the few
 // changes that need a person's call before the list below them is worth reading. A record that is
 // gone, a record that looks moved inside its repository (the old path was not found and a new one
-// carries the same name), and a same-owner same-name pair this scan introduced. The scan compares
-// names, not source, so each line states what to check.
+// carries the same name), and a suspected copy this scan introduced.
 export function summarize(before, after, reviews = []) {
   const counted = data => data.mods.filter(m => m.kind === 'mod').length
   const n = value => value.toLocaleString('en-US')
@@ -119,21 +118,16 @@ export function summarize(before, after, reviews = []) {
     }
   }
   // Existing pairs stay known even when a third record joins or leaves their group.
-  const knownGroup = new Map()
-  for (const group of suspectDuplicates(before.mods)) for (const id of group) knownGroup.set(id, group)
-  for (const group of suspectDuplicates(after.mods)) {
-    for (const [i, id] of group.entries()) {
-      for (const other of group.slice(i + 1)) {
-        const key = pairKey(id, other)
-        if (moved.has(key)) continue
-        const trees = distinct.get(key)
-        if (trees) {
-          if (trees[id] === now.get(id).sourceTree && trees[other] === now.get(other).sourceTree) continue
-          decisions.push(`possible duplicate: ${id} and ${other} no longer match the trees reviewed in data/distinct-mods.json`)
-        } else if (!knownGroup.has(id) || knownGroup.get(id) !== knownGroup.get(other)) {
-          decisions.push(`possible duplicate: ${id} and ${other} share an owner and a name; record a copy in data/duplicates.txt or two distinct plugins in data/distinct-mods.json`)
-        }
-      }
+  const known = new Set(suspectDuplicates(before.mods).map(({ ids }) => pairKey(...ids)))
+  for (const { ids: [id, other], reason } of suspectDuplicates(after.mods)) {
+    const key = pairKey(id, other)
+    if (moved.has(key)) continue
+    const trees = distinct.get(key)
+    if (trees) {
+      if (trees[id] === now.get(id).sourceTree && trees[other] === now.get(other).sourceTree) continue
+      decisions.push(`possible duplicate: ${id} and ${other} no longer match the trees reviewed in data/distinct-mods.json`)
+    } else if (!known.has(key)) {
+      decisions.push(`possible duplicate: ${id} and ${other} ${reason}; record a copy in data/duplicates.txt or two distinct plugins in data/distinct-mods.json`)
     }
   }
   const was = counted(before), is = counted(after)
