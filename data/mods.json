@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-23T13:18:22.970Z",
   "claudeVersion": "2.1.357",
-  "repos": 5310,
+  "repos": 5311,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1334265,6 +1334265,211 @@
       "stars": 0,
       "pushedAt": "2026-10-22T01:18:26Z",
       "createdAt": "2026-10-22T01:09:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "samyin999/busy-clawd:.",
+      "repo": "samyin999/busy-clawd",
+      "path": ".",
+      "sourceCommit": "1b24a4048997bb7916dde8b11c4fc29436404312",
+      "sourceTree": "88ba719697a13f3e9b8598bc3f09f40a725fec5a",
+      "name": "busy-clawd",
+      "description": "A small Clawd on the message box who acts out what Claude is doing, in the desktop app and in the terminal. Changes nothing else about how Claude Code looks.",
+      "author": "samyin999",
+      "homepage": "https://github.com/samyin999/busy-clawd",
+      "url": "https://github.com/samyin999/busy-clawd",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "classic.Interrupt",
+          "matcher": {}
+        },
+        {
+          "event": "session.load",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "session.send",
+          "matcher": {}
+        },
+        {
+          "event": "session.append",
+          "matcher": {
+            "door": "notice",
+            "message has {name": "api_error}"
+          }
+        },
+        {
+          "event": "session.compact",
+          "matcher": {
+            "trigger": "manual|auto|plugin"
+          }
+        },
+        {
+          "event": "classic.StopFailure",
+          "matcher": {}
+        },
+        {
+          "event": "classic.Stop",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "?"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "wardrobe"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "exit|quit|tui"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "clawd"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Spinner",
+            "surface": "terminal"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt",
+            "surface": "terminal"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePromptList",
+            "surface": "terminal"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "BesidePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.after",
+        "$.clock.now",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.env.get",
+        "$.session.info",
+        "$.session.usage",
+        "$.session.version",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.focus",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "hooks/clawd.tsx"
+      ],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.357",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "busy-clawd",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads env vars",
+          "reads machine details",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "classic hooks",
+        "every prompt",
+        "compaction",
+        "? calls"
+      ],
+      "draws": [
+        "Pane",
+        "Spinner",
+        "AbovePrompt",
+        "AbovePromptList",
+        "BesidePrompt"
+      ],
+      "stars": 472,
+      "pushedAt": "2026-12-27T10:48:17Z",
+      "createdAt": "2026-12-25T17:10:03Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
