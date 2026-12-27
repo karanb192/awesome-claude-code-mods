@@ -9107,6 +9107,7 @@
   "samuelbirocchi--ai-tools--story-fleet": {"id":"samuelbirocchi/ai-tools:plugins/story-fleet"},
   "samuelnyamukapa--claude-code-action-inbox--action-inbox": {"id":"samuelnyamukapa/claude-code-action-inbox:."},
   "samuelpatro--claude-code-inline-images--inline-images": {"id":"samuelpatro/claude-code-inline-images:."},
+  "samyin999--busy-clawd--busy-clawd": {"id":"samyin999/busy-clawd:.","indexed":true},
   "samykantari--secret-redact--secret-redact": {"id":"samykantari/secret-redact:."},
   "sanciyuandehundan--claude-chan--quota-chan": {"id":"sanciyuandehundan/claude-chan:."},
   "sandergo90--claude-mods--grill-answers": {"id":"sandergo90/claude-mods:grill-answers"},
