@@ -779,5 +779,40 @@
     ],
     "reason": "The NUL joins an agent name and a session ID into a Map key that keeps the newest record per session. The key is not drawn. The CommandOutput hook draws its own summary or passes the original event to next(e).",
     "source": "https://github.com/michalstrnadel/agentbar-mods/blob/404712c8fa92a8195f1902dea6233b19c87db915/plugins/wrapped/hooks/scan.js#L350-L358"
+  },
+  {
+    "id": "TheSaltisHere/Hivemind:.",
+    "sourceCommit": "ab9b700e942a8d80bcf18c2f00ff6c2c85ebb832",
+    "claudeVersion": "2.1.358",
+    "warnings": [
+      {
+        "code": "ui-control-characters",
+        "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+        "evidence": [
+          {
+            "file": "parts/pet/hooks/work.ts",
+            "line": 20
+          },
+          {
+            "file": "parts/pet/hooks/work.ts",
+            "line": 128
+          },
+          {
+            "file": "parts/pet/hooks/work.ts",
+            "line": 268
+          },
+          {
+            "file": "parts/skins/hooks/markdown.ts",
+            "line": 128
+          },
+          {
+            "file": "parts/skins/hooks/svg-terminal.ts",
+            "line": 65
+          }
+        ]
+      }
+    ],
+    "reason": "Three raw regular expressions in work.ts use word boundaries to match commands. The Markdown parser restores an asterisk before returning text. The terminal formatter splits progress updates on carriage returns. None of these strings reach next() as props.text.",
+    "source": "https://github.com/TheSaltisHere/Hivemind/blob/ab9b700e942a8d80bcf18c2f00ff6c2c85ebb832/parts/skins/hooks/register.tsx#L1194-L1207"
   }
 ]
