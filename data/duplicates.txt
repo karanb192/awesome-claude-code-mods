@@ -264,3 +264,11 @@ kcsujeet/kc-claude-kit:plugins/kc-usage-band kcsujeet/kc-claude-kit:plugins/kc-s
 cephalofoil/kitt:pr-watch cephalofoil/kitt:plugin
 # claude-mods renamed review-mods to bug-review in 3938ba5ccb25f88d7b9993a4ac19ef9da2073270.
 simota/claude-mods:mods/review-mods simota/claude-mods:mods/bug-review
+# localixai/plugins moved both plugins with their hooks unchanged at b7c6521.
+localixai/plugins:plugins/awake localixai/plugins:archive/awake
+localixai/plugins:plugins/localix-loop localixai/plugins:experimental/localix-loop
+# AFKSwitch moved from the root to the marketplace's plugin directory by d8e796d.
+augbastos/afkswitch:. augbastos/afkswitch:plugin
+# Both ship the subagent-rows plugin from m3l-groundwork.
+monte3l/m3l-output-governor:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
+monte3l/m3l-plugins:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows

@@ -34,6 +34,7 @@
 111vandit111/ai-dev-team
 11Fred11/claude-mods
 11Fred11/fredj-hammami-plugins
+13zebras/claude-context-band-mod
 1619supply-sudo/token-meter
 177cubicube-star/claude-code-mods
 1cookstar2-web/prompt-polish
@@ -41,12 +42,14 @@
 1kaliel/claude-cockpit
 1upcreative/ooze-o-meter
 20alexl/windvane
+290990-collab/CLAW
 2bo/pr-inbox
 2h5/claude-mod-usage-tracker
 31mahadi/claude-watcher
 34823/remind-pane
 34823/tg-pane
 3dnow/claude-mods
+3floors/claude-mods
 404Mayank/cachebeat
 416rehman/spinlings
 48X-Dev/claude-plugins
@@ -55,6 +58,7 @@
 4innovations/epic-progress
 5dive-ai/5dive-plugins
 5omeOtherGuy/slab-deck
+66Hamidreza/claude-code-mods
 6igtree/nit-band
 7Zenox/codex-skin-mod
 851-labs/subway-surfers-claude-code-mod
@@ -77,6 +81,8 @@ Abdallah-Abdelazim/claude-code-mods
 Abdallah-Abdelazim/usage-limits-cc-mod
 AbdAlrahmanAlQaroot/claude-code-mods
 AbdelrahmanMohamed-sa3oor/react-native-code-guardian
+abdelrahmanzied/claude-muslim
+AbdoKnbGit/cc-notebook
 Abdoul-sudo/prompt-enhancer
 Abdoul-sudo/worklog
 abdu11aev-samandar/claude-prompt-autosuggest
@@ -94,6 +100,7 @@ abhaymettu/crew
 abhibansal60/claude-mods
 AbhiramDwivedi/claude-mods
 AbhiramDwivedi/claude-ops
+abmorrill4/gh-refs
 abonckus/claude-code-al-syntax
 abonckus/claude-code-file-preview
 abteenz/ops-pane
@@ -133,6 +140,7 @@ AdityaSingh-byte/agent-watch
 AdityaUmale/claude-commit-nag
 Adonis0123/sideby
 adriancoman/claude-code-mods
+adrianthedev/claude-exit-summary
 adrienbrault/claude-fix-bash-diffs
 AdrienGras/claude-session-status-mod
 AdrienGras/superpowers-statusbar
@@ -148,14 +156,17 @@ afterever/claude-mods
 afu-it/agent-theater
 agarun/say-back
 AgemameSutachi/claude-code-mods
+agentbeacon-hq/skills
 agentic-workbench/agent-quick-menu
 AGIHunt/cc-mods
 agntflw/claude-dbview
 AGregDev/claude-tokensaver
 AgriciDaniel/claude-mods-brain
+AgriciDaniel/pya
 agryu-in/swarm-autopsy-claude-mod
 Agulhas-Labs/claude-plugins
 AH-Merii/claude-plugins
+ahartzog/agent-plugins
 ahbanavi/claude-mods
 ahenaol/claude-mods
 ahl-gram/IssueDial
@@ -176,6 +187,7 @@ aieo-product/claude_qamods
 aieo-product/kaneed-dungeon-claudemod
 aikworks/claude-code-usage-meter
 Aimarmndz/vibe-gambling
+AinurFax/team-room
 aiob3/claude-grounds
 AirMile/claude-kit
 aislam23/secret-drop
@@ -223,6 +235,7 @@ AlbertKellner/claude-code-mod-task-tree
 albertzhangz10/claude-code-desktop-look-mod
 albertzhangz10/desktop-look
 Alchez/claude-mods
+ale-arc/claude-mods
 AlecsFarias/claude-team-chat
 alecspopa/ClaudeUsageMod
 Aledallas01/claude-usage-bar-mod
@@ -235,6 +248,7 @@ AlessandroAriazzi/session-band
 alessiomercurio/claude-mods
 alex2481kobe/claude-mods
 alex4o/system-one-mods
+alexander-kastil/claude-harness
 Alexander-Prime/claude-mod-todo
 Alexander-Prime/revdiff-relay
 Alexander-Tyagunov/magician
@@ -316,6 +330,7 @@ AmberWJL/live-claude-notebook
 ameforge/claude-mods
 Amel-DZRV/claude-code-auto-handoff
 ameliust/claude-mods
+ameroyer/tamaclaudchi
 amigoer/ccprogress
 amiralimardani-art/token-guardrails
 amirzak/claude-code-voice-uh-filter
@@ -331,6 +346,7 @@ amsultan2010/clawd-minecraft
 amsyeung/artifact-catalog
 an80sPWNstar/claude-mods
 an80sPWNstar/ui-mods
+Analyst-Harsh/claude-code-mods
 anant-acog/prompt-enhancer
 anantraghunath/claude-code-usage-quota-mod
 Anarkissed/Claude-comms
@@ -353,6 +369,7 @@ andrewbakercloudscale/claude-code-cost-sidebar
 AndrewDongminYoo/cc-agents-kit
 andrewstephenson-v1/mod-claude-tasks
 andrey342/foreman
+andreymudri/fleetmates
 AndreySukhanov/memento
 AndreySukhanov/summarix-telegram
 androidZzT/cc-moyu-kit
@@ -397,6 +414,7 @@ antonisPanos/claude-mods
 AntonyWiles/claude-desktop-mods
 AntPAllen/claude-mods
 Antreas-Strb/glanceflow
+anunstayblemind/claude-mods
 anzal1/hush
 aosmcleod/next-up-mod
 aott33/model-router
@@ -418,9 +436,12 @@ aqaurius6666/claude-env-badge
 aquarius-wing/copy-session-id
 arafathusayn/cc-mods
 arakx/Claude-Mods
+AranBSmith/taxtile
 AraneaDev/cassandra
 AraneaDev/claude-timestamp
+AraneaDev/kanon
 AraneaDev/knossos
+AraneaDev/minos
 AraneaDev/timestamps
 aranylap-collab/kredit-figyelo
 arasovic/claude-code-mods
@@ -431,6 +452,7 @@ aravinth01/flightplan
 ArbakovMaxim/agent-arcade
 arcadeJHS/claude-code-mods
 archcore-ai/archcore
+archid21/rightsize
 archid21/whatsnext
 arcnessai/arcdr
 ArgonQQ/sipp
@@ -442,6 +464,7 @@ Ariiima/claude-code-persian-voice
 arima12345/claude-mods
 Arin117Kaushik/claude-work-panel
 Aristere/termichy
+Aristosya/usagemax
 arjkul/claude-code-marvel-8bit
 arjkul/claude-code-muse-avatar
 Arjun0014/Control-Room-Mod
@@ -462,6 +485,7 @@ artemnovichkov/claude-code-bambu-lab
 artemnovichkov/xcode-mods
 artemvoidd/cache-timer
 arthgirard/claude-latex-render
+arthur-fontaine/cc-mod-auto-compact
 arthur-fontaine/cc-mod-auto-effort
 arthurcavallari/agy-plugin-porter
 arthurglaizal/compact-token-bar
@@ -471,6 +495,7 @@ arthurglaizal/quiet-server
 arthurglaizal/quiet-token-bar
 arthurseredaa/clawdgotchi
 arthurseredaa/herdr-pane-peek
+artiiisoot/claude-codex-review-switch
 arturogarrido/claudinho
 ArtyomITA/claude-plugins
 ArunachalamM101202/claude-mods
@@ -499,6 +524,7 @@ ashishsk93/baton-mods
 Ashley-Pettit/lgtm-flash
 Ashley-Pettit/villager-hp
 ashlrai/ashlr-plugin
+AshtonYoon/claude-config-dashboard
 asitha-w/pace
 AskTinNguyen/ather-mods
 Astoremica/ja-reply
@@ -509,7 +535,9 @@ atc-net/atc-agentic-toolkit
 atharv6f/headway
 atharv6f/waypoint
 athola/claude-night-market
+athola/night-market-flow
 athos-agent/athos
+Atlas-X-AI/hermes-kanban-watch
 Atoll92/agent-standup
 atomashevic/claude-latex-math
 atozzi-dev/model-escalator
@@ -517,6 +545,7 @@ atsusta/workspace-guard-mod
 attentionfarm/mod
 AudiChang-hub/claude-project-pm
 audichuang/jev-skill-suggestion
+audichuang/mods
 augbastos/afkswitch
 augbastos/dictate-cli
 augiefra/claude-mods
@@ -526,6 +555,7 @@ AUN-PN/pr-dashboard-mcp
 aurelienb/claudecode-mods
 Aurumdev952/claude-code-kamehameha
 Auspexlabs/usage-band
+autobelay/claude-project-scoped-mcp
 AutomatedAlchemy/clawd-matsci
 avanturer/claude-bestpractice
 avanturer/vibecode-bestway
@@ -581,6 +611,7 @@ ban-dal/claude-mods
 BannedCclo/faisca-hud
 bannzai/SecChain
 banzhe/claude-open-in-mod
+baoxingx/claude-mods
 bar-madar/claude-tokenmeter
 bardaxx/modsbook
 bardaxx/spec-flow
@@ -620,6 +651,7 @@ BeLazy167/claude-mods-skill
 BeLazy167/typesafe-mod
 Bello-online/my-mods
 ben-rogerson/claude-counter-strike
+bencsmartucph/ben-mods
 bendrucker/claude
 benelog/claude-mods
 bengous/claude-code-plugins
@@ -651,6 +683,7 @@ BhumilModi/tidepool
 bhxch/token-vault
 bigredcoder/claude-code-mod-examples
 bilal-psd/skills
+bilalmkhalil/claude-mods
 Bilel-Gh/okb
 BillyMRX1/airlock
 binaryarc/personal-mods
@@ -673,7 +706,9 @@ bllshttng/footnote
 Blockyogi/model-advisor
 blueneogeo/chris-claude-mods
 blukraken/witchbottle-mods
+bmoski8/journeymap
 bn-l/claude-autoresearch-mod
+bn7ya/maistro
 bngxyz/claude-mods
 bngxyz/codex-imagegen
 bob-park/bob-progress
@@ -715,6 +750,7 @@ bradtraversy/traversy-claude-mods
 brahim1o1/claude-turn-profiler
 BrainRev/claude-session-panels
 bramvanzonnua/token-meter-mod
+brandon-stride/needs-you
 Braydenh563/lean-workflow
 Breno-Sarcero/sql-guard
 Breno-Sarcero/usage-bar
@@ -739,6 +775,7 @@ BrowserCookies/usage-band
 Brrgg/ppd
 Brulek/spick
 brunelloalessio-dev/claude-mods
+brunob54/superpowers-orchestrator
 BrunoL0M/claude-sesiones-mod
 brunolca/claude-agents-proto-mode
 brunolca/claude-code-terminal
@@ -751,6 +788,7 @@ BuddyLim/claude-code-mod-ledger
 BuddyLim/claude-code-mod-lens
 BuddyLim/claude-code-mod-parked
 buddypia/cache-ttl-compact
+budz-works/claude-plugins
 Buer2333/route-lens
 buildbydd/ani-steer
 buildbydd/ani-steer-public
@@ -769,6 +807,7 @@ bvfusion1001/claude-mods
 bvur/mission-control
 bw0728/claude-mod-usage-meters
 ByeongbumSeo/claude-change-monitor
+byheaven/byheaven-skills
 byShrey/sage-relay
 bzatrok/ClaudeMods
 C-M-Jones/suggestion-spotlight
@@ -848,6 +887,7 @@ cch-agent/claude-mods
 cdeust/claude-mods
 cedricfarinazzo/agile-skills
 cedrus-8864/claude-mods
+celishq/trails
 Celsiusss/cargo-progress-claude-mod
 CemalMertDal/clawdcraft
 centminmod/claude-plugins
@@ -903,10 +943,12 @@ Chinsin/claude-code-mods
 chipfighter/context-attachment-manager
 ChiragSehra/claude-code-mods-interop-probe
 chittychat-studio/claude-code-mods
+chittychat-studio/replore
 choas/claude-mods
 choaticpixels/HauntedClaudeMod
 choidevhi/choitree
 choiyounggi/groundwork
+chris-erxnieves/claude-code-mods
 chris-peterson/beacon
 chrisatswift/claude-mods
 chrishan17/claude-mod-context-window
@@ -974,6 +1016,7 @@ cofoundy/dagyard
 coil398/claude-session-brief
 coindef/waitroom
 cokelaer/claude-mods
+colibird-ai/local-mcp-claude-plugin
 colin-futureflowai/FutureFlowAI_mods
 colinmccleaf/savvy-progress
 ColoMiranda/claude-mods
@@ -1018,6 +1061,7 @@ cprentice9/ccmods
 cprussin/claude-code-mods
 craftimru/status-bars
 craigmcampbell/claude-plugins
+Cranedon/pocket-recall
 craneyu/claude-paste-preview
 CrazyCoder/claude-desktop-recap
 creamcitycyber/usage-meter
@@ -1087,12 +1131,14 @@ DanielMartinezSebastian/usage-band
 danielmertens/Claude-mods
 danielpg95/modster-hunter
 DanielPodolsky/tokencraft
+danielsamotys/claude-skills-iphone-duo
 DaniilMats/inline-notes
 danilosong/knight-pane-claude
 danilpavlov/telescope-claude-code
 danishmughal/claude-code-themes
 dankelleher/claude-mod-pin-message
 Danneftw1/neon-sumi
+DannerAly/scroll-story-3d
 danniely/claude-auto-model
 DannyMac180/skills
 DannyW618/What-skills-am-i-using
@@ -1106,6 +1152,7 @@ danyuchn/pii-guard
 danzerzine/claude-council
 daominhhiep/claude-mods
 DarioFontanel/claude-code-mods
+darjss/cc-codemod
 darjss/claude-code-codemode
 darkautism/ext-agent
 DarkisuSu/Jev-Claude-Router
@@ -1147,10 +1194,12 @@ davidcoulson/crab-workshop
 davidcoulson/punch-list
 davidcoulson/session-crew
 daviddecorso/claude-mods
+davideandres95/git-issues
 davideiffert/check-it
 davidho27941/cockpit
 davidlambl/claude-extensions
 davidmclaughlinemail/jev-router
+davidmcmath/claude-mods
 davidparys/claude-mods
 davidtheproduct/your-move
 davidurco/cc-tamagotchi
@@ -1176,6 +1225,7 @@ dbroadhurst/claude-mod-todos
 dbsrjs/claude-mods
 Dcatfly/claude-desktop-statusline
 dcglanton-stack/claude-clubhouse
+dcpurnell/ClaudeMods
 dcr-lol/claude-session-mod
 dctmfoo/firstmate-mod
 DCXTribe/claude-code-think-first
@@ -1187,6 +1237,7 @@ debba/claude-mods
 decarufe/verif-prompt
 declanbx/keepwarm
 deejay-hub/sf-headless-band
+deepaksamele/ranksherlock
 deepaksinghcs14/deadeye-cc
 deepr1tester-cloud/claude-pr-tracker
 deepskyblue86/claude-markdown-mod
@@ -1220,9 +1271,13 @@ Designibl/claude-pr-bar
 designnotdrum/fast-jev-compaction-codex
 desmondlee95700/claude-mod
 desuqcafe/cc-mascot
+detroitwtf/claude-housekeeping
+devantler-tech/agent-plugins
 devbrother2024/devbrothers-mods
 devch-tech/mods-claude
+develax-official/develax-starter
 develinu/cappl-pals
+devladpopov/director-kit
 devmanucs/mods-claude
 DevMits/claude-talk
 devohmycode/ccmods
@@ -1275,6 +1330,7 @@ Djdhmf/prompt-enhancer
 djnsty23/claude-auto-dev
 DjoFE2021/paper-motion-video
 DJPalefaceSD/rostech-mods
+dk1903/model-router
 dkoh0207/compact-usage-meter
 dlportel/agent-station
 dlportel/claude-agent-station
@@ -1287,6 +1343,7 @@ dnh33/legion-mod
 dodofk/jojo-sbr-token-usage
 DogShark129/cc-taskboard
 doinkfish/claude-mods
+doITmagic/romana
 domain-centric-development/dca-marketplace
 domini-code/tests-lock
 Dominic-DK/harnist
@@ -1309,6 +1366,7 @@ dougcunha/claude-mods
 douglasaxel/time-tracker
 DouglasVulcano/claude-bonsai
 DouglasVulcano/snip
+dougtudino/claude-gestor-tokens
 dpdev69/claude-fight-hud
 dpdev69/claude-tekken-hud
 dphase/claude-mission-control
@@ -1321,6 +1379,7 @@ dricosnyman/claude-favourites
 DrishtantKaushal/AwesomeClaudeCodeMods
 drkokorev/cockpit-for-claude
 drkokorev/context-diet
+drndwarp/claude-screenshot-mod
 drnic/claude-mods
 drobins25/craft
 drolosoft/taskrail
@@ -1332,6 +1391,7 @@ dtinth/claude-code-mods
 DuaneNielsen/running-stag-pathfinder
 Dubbus/claude-fleet
 ducban/sl-mod
+dudaster/aicombase-claude-plugin
 DuffyEthan/model-router
 dukechain2333/cc-status-band
 dukechain2333/red-alert
@@ -1354,6 +1414,7 @@ Dyaromim/weekly-pace
 dycor/turn-diff
 dylan-chalkboard/helix-spinner
 dyoung418/claude-mods
+DzmitryShut/aside
 DzmitryShut/once
 e950280/hudlite
 eascendco/workbench
@@ -1399,6 +1460,7 @@ Eiyuo/Claude-Mods
 ejklock/claude-code-mode
 ejklock/claude-mermaid-render
 ejklock/claude-usage-mod
+ekcm/agent-toolkit
 ekinertac/claude-code-mods
 ekvirika/claude-code-pets
 El1teX/claude-agent-tracker
@@ -1425,6 +1487,7 @@ EmanueleNene/claude-mods
 Emasoft/mods-expert-developer-plugin
 emergentai/claude-code-rich-ui
 emerson-buoy/claude-code-mods
+emersonmccuin-pixel/auto-title
 EmilOhligs/claude-mods
 emilthaudal/claude-plugins
 emirtuncer/doom-mod
@@ -1444,11 +1507,14 @@ Enryuk3/infinity-mod-claude
 Entwining/claude-marketplace
 Entwining/mods
 EnyMan/simple-memory
+enzofrasca/dotclaude
 epaist/grill-pane
 Epommier/cm-consumption-bar
 eranltd/pixel-pet
 EranTzarum/claude-rtl-fix
 erdembircan/claude-usage-band
+ErdemDislioglu/graphpilot
+erenthedeveloper0/form-and-force
 eric-liebrecht/claude-mods
 eric1hua/claudemods-desktop-statusline
 ericalexander/dragons-door
@@ -1492,6 +1558,7 @@ ezekohon/context-meter
 ezequielcutin/claude-hud-plugin
 EzequielLech/chainguard-mcp
 EzequielLech/paygate-usdt
+ezmg/backlog-pane
 ezoushen/claude-mods
 f64991144/claude-image-preview
 fabandrade88/tamagoxtix
@@ -1537,8 +1604,11 @@ federbenjamin/cache-keepalive
 federbenjamin/dialog-timeout
 federbenjamin/morning-report
 federicoxella-space/claude-agent-monitor
+federicoxella-space/git-graph
 FeidaWang/edit-replay
 feizaodemon/claude-mods
+felipe-donoso-zenta/claude-mods
+FelipeGazapina/claude-mods
 felipeolaya-mw/pr-feedback
 Felixosk/cache-wetter
 Felixosk/cockpit-bar
@@ -1553,12 +1623,15 @@ fhoces/learning-claude-code
 fhva29/claude-code-mods
 fib1618agent/claude-mod-speckit
 fifersheep/flow
+Filhao2019/Study-Mode-for-Claude
 filip-git-git/claude-context-status
 filiptaka/connection-badge
 finalpantasy/claude-mod-hider
 finalpantasy/claude-mod-pack
+findot-ai/ant-nest
 Firefade0329/claude-code-pet
 fireinbelly/biomass-conversion-index-monitoring-system
+firmbase-be/firmbase-plugin
 five82/claude-mods
 fivefivekai666/usage-lens
 fivood/linecat
@@ -1568,6 +1641,7 @@ fixter-dev/flappy-code
 fixter-dev/session-pings
 fj/jxf-agent-plugins-mod-jxf-fancy-details-claude
 fj/jxf-agent-plugins-mod-jxf-session-title-claude
+fj/jxf-agent-plugins-mod-jxf-tmux-spinner-claude
 fjah90/token-usage-tracker
 Flam1ngFir3ball/jev-claude-router
 FlameBuster/claude-auto-allow
@@ -1587,11 +1661,14 @@ florian101010/cache-meter
 flotilla-org/katzensteg
 flowmux-ai/claude-token-panel
 FLOWVIA-Labs/flowvia-mods
+FlyinSteve/blast-radius-win
+FlyinSteve/holdpane
 FoCDoT/lavish-pages
 fonecc/skill-trigger
 FORM-BR/voz-piper
 FormFitFunction/CLAUDE-Tools-Published
 formstep/claude-mod-comment-diff
+Founderwithabs/SOLIDSFORYOU
 Fox1304/FT_Claude_Overwatch
 Fox1304/FT_Claude_PromptUpgrader
 Foz1ljon/claude-mods
@@ -1622,8 +1699,10 @@ fs666666/plan-limits
 fstandhartinger/limitpace
 fuad-daoud/relevo
 fuk-hpteam/claude-mods-jp
+FukaseDaichi/claude-kit
 FukKwang/claude-msg-timestamps
 Fuminides/cute-claude
+FunFactoryDev/land-it
 FunJim/claude-code-add-to-chat
 funkadelic/claude-secret-scrub
 Furkan-rgb/claude-config
@@ -1695,8 +1774,10 @@ genail/genail-mods
 generonishimura/ccm-where-am-i
 genoooool/claude-task-band
 geonhos/claude-code-mod
+geraldodominguez/sdd-plugin
 gergesh/claude-queue-mod
 gerricchaplin/pr-pulse
+Gerrux/claude-load
 Gersom/claude-mod-agent-radar
 Gersom/claude-mod-cache-watch
 Gersom/claude-mod-usage-meter
@@ -1725,6 +1806,7 @@ Glubin-yep/claude-cache-status
 glyphh-ai/cli-mod
 gmorubio/claude-mods
 gnehiur/claude-code-volc-tts
+Gnosis333/mod_gallery
 gnurt250394/claude-mods
 gobank01/mood-buddy
 gocks77/olavo-espera
@@ -1751,6 +1833,7 @@ gottesgerl/claude_mod_brightbuttons
 gottesgerl/claude_mod_pathbuttons
 gotzastory/my-mods
 govlog/claude-darkroom
+gpntechdev/pacenote
 gpolito/claude-code-plugins
 gpr/claude-code-mods
 grammy-jiang/claude-code-mods-knowledge
@@ -1798,6 +1881,7 @@ GuiAmaral85/claude-mod-uso-conta
 Guidin9/claude-usage-footer
 guilhermebvdm/claude-code-mods-gbvdm
 guilhermecortes/claude-mods
+guille-nat/token-bar
 GuillermoAlbert/claude-mods
 guim31/mods-guilhem
 GuitarAlchemist/claude-plugins
@@ -1818,6 +1902,7 @@ h-zahran/delivery-kit
 h1048576/claude-mods
 h1994st/rllvm
 h3h/blocks-only
+h902fb-art/claude-mods
 ha-ptt0601/cc-mods
 hacksurvivor/claude-mods
 Hactory/cong-mods
@@ -1906,6 +1991,7 @@ hereshecodes/claude-mods
 herlonventura/claude-model-squad
 herman925/925-cc-plugins
 hernandezsanti/claude-code-mods
+HerrKlicova/claude-mods
 Heuwzen/claude-runway
 hex/claude-council
 hex/claude-errands
@@ -1915,6 +2001,7 @@ HeyCubit/effortless
 heyJordanParker/cmod
 heyJordanParker/oneclaude
 hfknight/claude-mod-said
+hhchuan89/claude-model-router
 hicrandn/claude-mods
 hieuvo/claude-imgview
 HigorAlves/orc
@@ -1949,6 +2036,7 @@ hopetonp/claude-voice-mod
 Hoppin-Sorter/jev-router
 HoshimuraYuto/cc-sidecar
 howehoe/claude-mods
+Hoxiee/claude-code-mods
 HoyngM/claude-mods
 hptukurou0101-design/claude-mods-jp
 Hsiang-LinC/vault-jot
@@ -1972,6 +2060,7 @@ HuliLulu46/polish
 Humpens/claude-mods
 humvnpvrvdox777/NextSteps
 humzahkiani/prompt-polish
+husniadil/ekstend
 hussam8988/claude-mods
 huuhungn/followup-suggest
 Huuuuung/claude-usage-card
@@ -2027,6 +2116,7 @@ iansutherland75/claude-mods
 IanTerHaar/ith-mods
 ianwilson97/claude-mods
 iautom8things/bw-peek
+ibra-zhan/reazon
 Ibrahim-ElKhansa/claude-code-skills
 ibrahimkobeissy/claude-mods
 ice-lfernandes/claude-code-mods
@@ -2100,6 +2190,7 @@ Interstellar-code/claude-mnemosyne
 Interstellar-code/hal-m
 ioctlLR/claude-needs-times-too
 ioctlLR/composer-meter
+IonDen/skills
 iosifnicolae2/better-tasks
 iosifnicolae2/claude-away-keep-running
 ipartington/claude-mods
@@ -2109,6 +2200,7 @@ IrvingAguilar/claude-agent-todos
 isaac-pathlab/claude-monitor
 isaac-pathlab/claude-shell-monitor
 Isaacg1000/isaac-mods
+isAlmogK/apprentice-claude-mod
 isandrel/redact-restore
 ishuagrawal/cache-watch
 ishuagrawal/clawdhouse
@@ -2126,8 +2218,10 @@ its-coughfee/pulse-file-tree
 itsArnavPrasad/call-it
 itsArnavPrasad/pixel-office
 ItsJustLeo22/touchtree
+itsmemac/Claude-Mods
 itsomidho/clawd-statusbar
 itsomidho/clawd-tasks
+itsrahulap/claude-skill-audit
 ItsRohith-A/holdtime
 itw-creative-works/workkit
 itzArtha/claude-mods
@@ -2154,6 +2248,7 @@ jaaaackieLai/claude-mods
 jabonsolo/claude-chisme
 jack21/claude-mod-usage
 jackboykin/hermit
+jacklee981229/claude-usage-widget
 jackmel030/claude-session-notes
 jacksonlin-infra/twinline
 jacobomatadev/sancho
@@ -2176,14 +2271,18 @@ Jakobbarnwell/sticky-skills
 Jaleel-VS/qp-mod
 jalsarraf0/claudemod
 jambolo/claude-mods
+jamdesk/jamdesk-claude-plugin
 jamesbarker185/claude-mods
+jamesngdev/shipwright
 jamesnguyen1309/claude-usage
 jamesyoung-dev/claude-cache-countdown
+jami-yashwanth/claude-custom-mods
 janakirampuli/mathlete
 Jang-seungminn/usage-hud
 JansenChang/claude-terminal-translate
 JanSuthacheeva/claude-code-mods
 japan-da-man/claude-code
+jaromirsvoboda/claude-mods
 Jaroslawczyk/ClaudeModes
 JarredRbw/claude-code-bilingual-zh-en
 jarrodwatts/claude-image-view
@@ -2217,13 +2316,16 @@ jazzopaul/session-info
 jbauman-26/aeo-audit-mod
 jBeyondstars/ultracode-models
 jbug0x/credits-bar
+JCIOriente/baton
 JCK-Sabords/token-maxxing
 JCKodel/slot-guard
 JCPetrelli/tab-tag
 jctosta/agent-inbox
 jduerrmann/agent-crew
+je2020je/compact-meter
 jeffarese/shellcast
 jeffbruchado/tokeneater-mod
+jeffreyslocum1/claude-mods
 jeffyfung/claude-mods
 jeffzi/cc-heads-up
 jemsley06/reels-while-you-wait
@@ -2294,6 +2396,7 @@ jjjung0921/claude-mods
 jkf87/ide-mod
 jkm-4314/code-buddy
 jkm4314/code-buddy
+jlema0590/aikya-mods
 jlhester/claude-mods
 jlsaco/claude-context-map
 jmac122/cache-countdown
@@ -2318,6 +2421,7 @@ joeVenner/claude-code-mods
 joeVenner/mochi-crew
 johanandre/context-band
 johanmatsgard/vaken
+johantor/crew
 joharraza/claude-deck
 John-owo/claude-code-with-codex-pet
 johncasana-neo/tiktok-claude-mod
@@ -2331,6 +2435,7 @@ JohnRiceML/aidiff-gate
 johntrob14/lens-view
 jojobird6/agent-model-badge
 jomplox/cache-clock
+jonaandresen/oc-connect
 Jonah-Schep/my_claude_mods
 JonasR-Git/claude-image-preview
 jonasthim/claude
@@ -2369,6 +2474,7 @@ JoyceGu/apple-tree-mod
 joydeep-pm/agent-theater
 joydeep-pm/usage-band
 JPanna/claude-mods
+Jpgomesf/constellation
 jpguelerazevedo/claude-clean-cli
 jpisgeek/claude-mods
 jpo-oss/claude-games
@@ -2394,6 +2500,7 @@ juampymdd/claude-code-model-picker
 Juan-Gpu/mis-mods
 juanesvelez/token-counter
 JuanjoFuchs/ccburn-mod
+judgedice/judgeclaudemaudes
 judioo/claude-mods
 judybabe/claude-mods
 juhaodong/call-my-name
@@ -2455,7 +2562,9 @@ k-wolfe99/claude-context-bar
 k45sle/Claude-auto-pause
 kad1r/claude-mods
 kadaliao/claude-mods
+KaelanTesseract/kontext-waechter
 kagamiurayama/claude-code-roof-mod
+Kahl-d/jaja
 KaiC5504/clawd-bar
 KaiC5504/clawd-rpg
 kaicodedocument/claude-code-usage-bar
@@ -2513,6 +2622,7 @@ kbwmpmrp2z-beep/claude-usage-limits
 KBYSHanahira/ClaudeHanahiraUI
 KCoope/clawd-kit
 kcsujeet/kc-claude-kit
+kDomingos/claudeby-keyn
 ke11/claude-mods
 KeaneCloud/session-dashboard
 KeepGlide/askaway
@@ -2523,6 +2633,7 @@ Keksuccino/ClaudeApp-CommitPush
 kellybushing/miscic
 kelokchan/optimize-prompt
 Kelvi-Maycon/claude-code-mods
+kenanbendz/claude-clank-mod
 kenanbendz/claude-mod-luxafor
 Kenyan822/figure-view
 kernastra/claudecode
@@ -2550,6 +2661,7 @@ Khanthtutzin/subagent-crew
 khaosdoctor/claude-pr-deck
 khaosdoctor/claude-pr-list-mod
 KharimMchatta/ai-model-autoroute
+KhoaaTran/session-band
 kiankhooban/open-paths
 Kiko-42/claude-code-hist
 kikostefanov-lab/claude-code-mods
@@ -2557,12 +2669,14 @@ KilimcininKorOglu/claude-code-mods
 KIMFLIP-dev/kimflip-mods
 KimGyuBek/harness-cockpit
 kimjh0607/claude-ascii-board
+kimjisub/agent-kit
 KimSuro5773/korean-ui
 kimura-0314/claude-mod-usage-band
 kimyong6366/cc-hud
 kinetikoy/claude-mod-issue
 kingchan818/claude-code-tts
 kingchan818/jev-guard
+kingkader/claude-mods
 KingMichaelPark/claude-mods
 KingP1197/claude-mods
 KiranPothana/session-board
@@ -2590,6 +2704,7 @@ KKK12142/claude-mods
 klefix/claude-code-mods
 kleinheinczg/claude-code-agent-state-mod
 kleyson-carreira/quota-meter
+knk1313/docs-rules
 kochetkov-ma/claude-brewcode
 kodar-se/claude-kodar
 Koder-SpA/claude-mods
@@ -2640,6 +2755,7 @@ Krs7N/context-meter
 Kruhlikau/subagent-tuner
 krysmalskipl/claude-code-mods
 krystianwoj22/claude-mods
+KSEGIT/Version-Sentinel
 kshitiz-swim/claude-plugins
 ksthink/claude_mod_crawl
 KTCrisis/flux7-mods
@@ -2660,6 +2776,7 @@ kurushiba/claude-mods
 kushalBanda/claude-tldr
 kuzmany/cc-model-effort-switcher
 kuzmany/claude-code-prompt-queue
+kuzmany/mod-tour
 Kvadratni/claude-mods
 kwonsean/claude-code-paint
 kybercore/claude-bites
@@ -2685,6 +2802,8 @@ lakmadev/repo-radar
 LamAnhNguyenHTW/token-keeper
 lambdamax/claude-code-mods
 LambdaTest/kane-claude-plugin
+LambdaTest/rook-claude-plugin
+LambdaTest/rook-plugin
 Land-o-Clusters/sleight
 LastrarterotH/the-guild
 laszloprekop/claude-code-output-folders
@@ -2720,6 +2839,7 @@ lenadweb/claude-code-plugins
 Leo-BERNARD38/claude-mods
 LeoBessin/claude-roadmap-mod
 leolimaferreira/savvy-progress-office
+leomerida15/claude-live-voice
 leon-lourenco/green-ai
 leonardogub-singular/claude-repo-changes
 leonidb/claude-code-mods
@@ -2727,6 +2847,7 @@ leonqi-io/claude-code-mods
 leopiney/wolfbud-claude-mod
 Leoworkman/claude-mods
 Lerma4/claude-code-mods
+Leromem/skills-picker
 lesjeuxmathis/conso-tokens
 lesliesrussell/beadmod
 letnonesurvive/claude-code-mods
@@ -2803,6 +2924,8 @@ lover40x/claude-browser-comment-mod
 lover40x/claude-mod-local-comment
 lperezmo/cache-caffeine
 lperezmo/caffeine
+lperezmo/clawd-buddy-mod
+lperezmo/oops-retry
 lperezmo/session-nametag
 lperezmo/session-relaunch
 lperezmo/topic-filter-mod
@@ -2810,6 +2933,8 @@ lphilbrooks/subagent-audit
 lrdub/claude-code-context-meter-mod
 lrendina/claude-code-setup
 LRNZ09/claude-pomodoro-mod
+LRNZ09/pomodoro
+lslogis/claude-account-switch
 ltarar/blast-radius
 lu-llc-jp/lu-claude-mods
 lua-erissatallan/claude-mods
@@ -2849,6 +2974,7 @@ lukeismith/lukes-claudecode-mods
 Luma-Sa/claude-mods
 lumberroom/lumberroom-claude-code
 Luminous13/claude-mods
+lunagoat/deck-mod
 lunashirley/cli-mate
 lunatictaco/claude-mods
 Lunik/gmz-claude-marketplace
@@ -2856,6 +2982,7 @@ LupusMalusDeviant/claude-mods
 LupusMalusDeviant/desktop-pet
 LupusMalusDeviant/mod-box
 lurenxing628/claude-code-mod-statusline
+lutencjusz/notebooklm-plugin
 Lutifya/claude-code-mods
 luucas42/agent-flow
 luvpame/dotfiles
@@ -2879,6 +3006,7 @@ m0hamedb3ngab5ia/fast-jev-compaction
 m0s4ik/context-meter
 m2ai-portfolio/claude-mods
 M3talen/claude-trail
+m4bwav/evergreen-protocol
 m4cd4r4/clear-resume
 m4cd4r4/cornerman
 m4cd4r4/spare-cycles
@@ -2912,6 +3040,7 @@ Mahalanobis-Systems/aot-evals
 MahammadHasanli/secret-guard
 mahdava/commit-walk
 mahuebel/segmem
+majinmarco/claude-quest
 MakeItEzzz555/claude-widget-kit
 makingaipractical/brain-drain-for-claude-code
 mako-code/gobworks
@@ -2926,6 +3055,7 @@ manikosto/dock
 MankhongGarden/claude-code-mods-field-notes
 manson341349-beep/claude-desktop-mods
 manuacl/claude-mods
+manual-agent/claude-session-band
 manualofideas/claude-weekly-usage
 manuel-will/cc-source-control
 manueldelgado/manueldelgado-mods
@@ -2935,6 +3065,7 @@ Maple1222/claude-chan-dating-sim
 Mar5929/claude-toolkit
 marcelmatula/claude-mods
 marcelomiyake/prompt-dialect
+marcelomiyake/usage-hud
 Marceux-Croix/Claudeopticon
 marcinlukasik/mods
 marcinpiglowski/workbench
@@ -2967,6 +3098,7 @@ Marnel8/claude-mods-
 martijnwip/token-cost
 martin-macak/claude-code-mod-tracking
 martineserios/thebrana
+MartinOlivero/proof-first
 marulimo/ask-codex
 marulimo/claude-code-mods
 MarvelCollin/ClaudeDeck
@@ -3022,6 +3154,7 @@ maystroh/agents_mods
 Mazzeo-Marketing/MazyOS
 mbaudran/Lomo-Saltado-Claude-mod
 mboisvertdupras/hud
+mcginleyr1/claude-mods
 mcpysup-netizen/claude-ai-accounts
 mcs-dave/mcs-fusion-playwright-test-progress-mod
 mdany75/myconfig
@@ -3058,6 +3191,7 @@ mesolimbo/dash-it
 metaskills/claude-workspace-finder-mod
 metaskills/claude-workspace-typeahead-mod
 metetik/claude-code-agent-factory-view-mode
+meth0xy/promptlingo
 metraton/gaia
 mgryszko/claude-mods
 mgstegmaier/claude-plugins
@@ -3067,6 +3201,7 @@ miami1124/pusung-mods
 MicahBest/cc_mods
 MiCat-S/context-hud
 michael-berardi/ultracompress
+michael-w-pearson/coordinator-for-claude
 michaelblaess/turbo-mod
 MichaelDaenzer/claude-mod-session-stats
 MichaelDaenzer/claude-mod-usage-band
@@ -3111,6 +3246,7 @@ min050410/claude-mods-whats-agent-doing-ko
 mina-asham/claude-usage-stats
 minanyang/brain
 minchenlee/memes-mod
+MindsMaster/godot-claude-code-skills
 mindthink/zen-breath
 mingfeng6684/claude-todo-panel
 minhdevtree/claude-lens
@@ -3162,6 +3298,7 @@ mmedum/spor
 mmorearty/sticky-suggestion
 mmurakaru/cueloop
 MNaqq/watcher-loop
+mnmal-ai/synoptic
 moa-os/claude-mods
 moaazhomaid/claude-plugins
 moabualruz/rice-multi-models
@@ -3197,10 +3334,13 @@ monajjar1/claude-session-status
 moneycode11101-svg/claude-code-live-viewer
 moneymikeMD/session-band
 MongLong0214/jev-gate
+Monjil404/google-seo-rules
 monkfrodo/claude-mods
 monowu/claude-mod-sidebot
 monowu/claude-mod-token-usage
 monte3l/m3l-groundwork
+monte3l/m3l-output-governor
+monte3l/m3l-plugins
 monte3l/m3l-prompt-optimizer
 Monte9/claude-memory-mods
 Monte9/claude-mods
@@ -3208,11 +3348,14 @@ moonteek/claude-mods
 MoonZhe/usage-band
 MoriHiroshiDesu/hiroshi-claude-mods
 moritalous/claude-mods-router
+morvs-ai/morvs-plugins
 mountain-cnc-adam/mountain-cnc-claude-mods
 moxisuki/claude-ssh-tools
 moxisuki/provider-switch
 mozglo/claude-agent-hud
 mpolatcan/flowpane
+mqa8668/claude-skills
+Mr-Dazai/BeeKeeper-Kit
 mr-dzzs21/cc-skins
 mracos/claude-marketplace
 mralexivy/AutoMode
@@ -3252,6 +3395,7 @@ mucida-claude-mods/pendencias
 mucida-claude-mods/telinha-mcp
 mucida-claude-mods/warm-me
 Mucida/critical-decisions
+Mucida/warm-me
 muctebadikmen/claude-code-araclari
 muellerei/diff-fold
 muellerei/enable-todo-tools
@@ -3286,6 +3430,7 @@ MWEJ/test-grader
 mwmrs/claude-mods
 mwpark-aa/claude-terminal-mods
 mybuddyandrew/devnull-claude
+mydal-lab/hypothesis-teams
 Myrras/claude-setup
 myUdav4iik/claude-mods
 myveroai/mask-that-pass
@@ -3307,6 +3452,7 @@ nakadaharuki/mods-trade
 nakadaharuki/multichat
 nakadaharuki/parallel-pacer
 nakamura226/grass-tracker
+Nako0/devglobe-extension
 nalpari/claude-mods
 nalyk/nalyk-skills
 namdar12/claude-mods
@@ -3359,6 +3505,7 @@ necobit/claude-lupin-title
 NeedSomeFoodMr/claude-mods
 NeelAPatel/Claude-Mod-ConversationAtlas
 neemzsoul/claude-mod
+nefirim96/claude-code-mods-kit
 neilyonglu/model-ladder
 nekyialabs/claude-code-toolkit
 nekyialabs/home-clock
@@ -3369,6 +3516,7 @@ neolitec/code-buddy
 neonelemental/claude-code-board-mods
 NeonOrchard/tab-alert
 NeonOrchardLabs/tab-alert
+nereumelo/claude-plugins
 nerevar48/nerevar-mods
 NeriakTo/claude-code-agent-monitor
 nerviz-ai/nerviz
@@ -3391,6 +3539,7 @@ nexika/nexika
 nextphase-software/nextphase-mods
 nextscape/ns-mods
 Nexus-nimdA/null-radio
+Nghtmare7509/tesla-lightshow-juniper
 ngothanhluc/claude-mermaid-mod
 NgoTuong12345/claude-mod-vn-stock-watch
 NgoTuong12345/vn-stock-heatmap-claude-mod
@@ -3464,6 +3613,8 @@ nninkovic95/clawd-band
 no1cromo/claude-code-mod-for-github-issues
 noam812/arch-diagram
 noash-xrc/claude-tools
+NobleCodeSoftware/claude-pii-guard
+nocodehack/swiss-knife
 NodarDavituri/fast-compact
 nogu66/claude-code
 nogu66/claude-ide-pane
@@ -3497,12 +3648,14 @@ nozomichi00/claude-code-mods
 nrzz/claude-code-glow
 nsodhi-cmu/claude-code-graphlet
 nsodhi-cmu/claude-code-ripple
+nsozturk/ocli
 ntkode/notkode-mods
 nu0ma/query-guard
 nuko-nova-dynamics/docs-first
 nuko-nova-dynamics/lightbox
 nullphase-net/enfurbish
 numikel/cc-over
+nurcse1-maker/agents-eagle-eye
 nuromirzak/nibbl
 nuTTeLLo/claude-mods
 nvartolomei/claude-dymaxion
@@ -3513,6 +3666,7 @@ nvsravank/multirepo-diff-mod
 nvtdev/review-map
 nwilsson/claudepad
 nxhung1610/claude-odometer
+nyad-dev/dancing-claude
 o0Charly0o/drupal-mods
 oakker-myo/claude-code-mods
 oakoss/claude-plugins
@@ -3523,6 +3677,7 @@ octalide/sift
 oddessentials/unmean
 ofekbetzalel/claude-code-cli-rtl
 ofeklevy11/claude-code-hud
+offiai/claude-plugins
 OG-Matcha/tessera
 oguz-hd/claude-code-chime
 ogxo-io/plugins
@@ -3538,6 +3693,7 @@ okashiina/illa-mods
 oklahaha/deepseek-balance
 olddonkey/cache-refresher
 oleksandrkodua/qa-mods
+oleksandrtargaryen/devflow
 olilllioli287/claude-code-image-shelf
 olioskar/megamaid-claude-plugin
 oliver254/michi
@@ -3574,6 +3730,7 @@ OrenSegal/blast-shield
 orfevre-34/thinking-band
 Orfila-antoine/claude-mods
 Organized-AI/judy-mods
+orgonag/reply-links
 OrihuelaConde/cozy-clawd
 orseni/agents-office-mod
 orvn/justchat-claude-mod
@@ -3585,6 +3742,7 @@ osinelnikov/activity-dashboard
 OskarasM/workbar
 oskarinmix/claude-session-manager
 Osyanne/oficina-agentes
+Othereum/agent-desk
 ottho-nocode/claude-mod-pokemon
 Oualid0/claude-mods
 ouquoi/claude_mod_notification
@@ -3732,6 +3890,7 @@ pinkpixel-dev/dev-reader
 pinkpixel-dev/docket
 Pinutss/claude-etapes-suivantes
 piollosmash-dotcom/claude-mods
+piotrmarekc/claude-progress-bar
 Piped-Creations/agent-dimensions
 PiPercentHuman/agentjournal
 PiPercentHuman/Claude-finetune-mod
@@ -3739,7 +3898,10 @@ pixels-for-breakfast/claude-code-mods
 PiyushSinha-9/tokenmunim
 pkkid/claude-aitools
 pkkid/claude-mods
+plaffitt/claude-context-recap
 Plagemes/claude-mods
+plaktoz/agent-garage
+plaktoz/claude-mods
 plasdigital/mods-claude-code-kit-aluno
 plastic-labs/claude-honcho
 PlatinBit/autopilot-loop
@@ -3759,6 +3921,7 @@ pokhriyal-anmol/claude-token-window
 polatmurat/temsa-claude-mods
 poldap/agent-shell
 polus-1/buddy-mod
+polytheseus/sre-skills
 pomesaka/dotclaude
 pompeitech/affreschi
 pongsixtyfour/done-sound
@@ -3766,6 +3929,7 @@ pongsixtyfour/mods
 ponomr/palych
 ponomr/spasi-sohrani
 Ponpon55837/i18n-check-mods
+poops7-star/claude-mods
 pooryam92/claude-kit
 PopFlamingo/vibe-gambit
 popmechanic/ultrapowers
@@ -3791,6 +3955,7 @@ PRANAY-CHAPLOT/replaycast
 pratikbin/opensecretmask
 praveendhawan/mod-dev-flow-claude
 preisnerai/claude-mods
+prgrmrwy/session-links
 prithivrajmu/claude-docs-viewer
 pro-verstka/claude-branch-picker
 proagent-ai/claude-hangul
@@ -3819,6 +3984,7 @@ ptpmediabr/side-chat
 ptpmediabr/usage-weather
 ptrzptrz888-create/claude-mods
 ptsnac/claude-session-handoff
+pugi-io/skills
 PulseRH/claude-prompt-queue
 pupuchan1/dopa-ide
 purisia/claude-mods
@@ -3846,6 +4012,8 @@ QuantiCZ/claude-code-mods
 quaresc/cockpit
 Quiet-Wolfe/self-compact
 Quinnod345/ponder
+r-hural/evidence-echo
+R00neyj/claude-mods
 r0charm/claude-session-cleaner
 r1305/claude-mods
 r3al1tym/claude-review
@@ -3887,6 +4055,7 @@ raoofaltaher/claude-code-mods
 rapha-rodrigues/cc-esol
 raresmun/claude-mods
 rasa-mrankovic/agent-dash
+RashadAnsari/agent-memory
 rashedInt32/glass
 Rategor/claude-code-spend-guard
 rathialok901/claudemods
@@ -3899,11 +4068,13 @@ ray-amjad/claude-code-mods
 ray-manaloto/dotfiles-legacy
 ray-manaloto/knowledge-base
 raylrcheng/osmosis
+raymondware/scribe
 RaySu/usage-glance
 razorback16/cc-intelligent-ui
 razzamatazm/cache-keeper
 razzamatazm/fresh-start
 rb17080/trek-band
+rbaranov/old-school-prs
 rbartoli/agent-usage-guard
 rbinar/cli-dispatch
 rbrtcnkln1/office-space
@@ -3962,6 +4133,7 @@ rezzminator/effort-live-control
 rezzminator/forward-compaction
 rezzminator/handoff-compaction
 rezzminator/sub-agent-compact
+rezzminator/thinking-harder
 rezzminator/tool-visibility-controller
 rhealaloo45/pit-lane-claude-mods
 Riaku/claude-token-killer
@@ -3990,6 +4162,9 @@ Risdon8/push-ups
 risen372/claude-mods
 rishichawda/sensei
 RiskAverseTech/toolgate
+ritesh-firodiya/canon-band
+ritesh-firodiya/zeno
+ritesh-firodiya/zeno-ai
 rittmananalytics/wire-plugin
 RJ-Stony/claude-hangul-mods
 rjohnt/answers-claude-mod
@@ -4034,6 +4209,7 @@ rohit3a/overseer
 rohit3a/permit
 rohit3a/usage-meter
 Rohitp/claude-mods
+roi-roi61/debug-legend
 rolottr/claude-mod-meatproxy
 roma-vibe/fastdev-claude-code-mod
 roma-vibe/jev-governor
@@ -4052,6 +4228,8 @@ Ron-Nefyodov/prompt-library-mod
 Ron-Nefyodov/wrapped-mod
 ronalc90/Visual-code-Latigo-Claude
 ronanworks/claude-code-mods
+ronmiz/claude-context-meter
+ronnyschumann1983-boop/claude-mod-wetter-strom
 roshbhatia/sysinit
 rossoctl/context-guru
 rotbit/claudemods-marketplace
@@ -4111,6 +4289,7 @@ s2005/skill_state
 S3LabsAI/claude-command-center
 s4duq/roco
 s66lem/stool
+s7788/pixel-hunter
 s9t-gtr/claude-code-hist
 saadk408/stepline
 saadshahd/moo.md
@@ -4155,6 +4334,7 @@ samfrmr/barmkin-mod
 samgutentag-deepgram/claude-code-voice-mod
 SamiAbi/claude-mods
 samlevine03/crossy-code
+sammer1107/claude-stickers
 samox73/claude-code-latex
 SamRoels1/agent-deck
 samuelbirocchi/ai-tools
@@ -4232,6 +4412,7 @@ seanGSISG/ad-ldap-plugin
 seanjohnson-dev/review-layers
 seanmars/my-agent-plugins
 SeanPeppers/claude-files
+seanperkins/side-prompt
 seanrobertwright/claude-mod-events
 seanrobertwright/claude-mods
 seanyyoo/claude-code-mods
@@ -4255,6 +4436,7 @@ Sennjen/claude-sdlc
 SenorKulka/claude-mods
 SentientNr6/claude-mods
 SeongGwangJu/k-mods
+sepehr071/iran-mcp
 serafin-meshy/claude-mods
 serg-yalosovetsky/integral
 sergeiwallace/beads-ui
@@ -4278,6 +4460,7 @@ sezaakgun/cc-pr-tracker
 sfrangulov/claude-session-line
 sfrodilla/claude-code-mods
 sftinc/claude-code-model-router
+sglibiciuc/skills
 sgmonda/statusbar
 sgript-labs/claude-mods
 Sh0ckWaveZero/claude-mods
@@ -4416,6 +4599,9 @@ snedea/seasons-mod
 sneycampos/claude-pomodoro
 sngymgt/claude-mods
 snoo88071/dev-deck-mod
+Snowflake-Labs/snowflake-ai-kit
+snrgx/AI-Library
+snwlee/Nereus
 SocialChamp/socialchamp-claude-mods
 SodaSolas/claude-quota-band
 soefrey/net-connections
@@ -4436,6 +4622,7 @@ someonewithpc/claude-mod-status-light
 somethingwentwell/cc-mod-banana-game
 sonata39-star/claude-mod
 sonichi/sutando
+SonniHS/simmelsgaard-reporting-styles
 sontixyou/sushi-uchi
 soonavi/claude-mods
 Sor85/prompt-prune
@@ -4446,6 +4633,7 @@ sourabp/claude-session-bar
 sourav-das-enosis/sourav-claude-mods
 soyakaai-studio/claude-herdr-mods
 sp1e/context-meter
+spacemandev-git/fvtt-v14-skill
 spacholski1225/ai-sdlc-kit
 Spardutti/claude-mods
 SpeakingInBits/claude-mods
@@ -4465,6 +4653,7 @@ Squidsword/where-did-claude-edit
 sr-gene/claude-mod
 sr-gene/gene-claude-mods
 sreshtalluri/claude-mods
+srh051203-prog/jiaobang
 Sri-Ln/glitch
 SrPirson/cabina
 sruthik27/claude-foundry
@@ -4472,6 +4661,7 @@ srwiseman/claude-mods
 ssc327/prompt-nav
 ssenge/ClaudeVideoMod
 sshamilton/claude-mods
+sshyngys1/usage-band
 SSS135/claude-code-codex-plugin
 sssamuelll/longhaul
 sstani-bgv/claude-blast-radius
@@ -4480,8 +4670,10 @@ ST-byte441/stWorkflow
 stablyai/claude-retardmax
 stakiran/toggle-color
 StalicJi/my-mods
+stalladesign/duckboard
 stancke/stancke-mod
 standbib/claude-mods
+stanhoody/dooryard
 StanislavKozachenko/claude-mods
 stanvx/flow-stack
 starecz/karea-agentic
@@ -4491,6 +4683,7 @@ stariver2000/claude-voice-summary
 starlabs007/claude-mod-usage-tracker
 StartupBros-com/hov-marketplace
 StartupBros-com/hov-stack
+StartupBros-com/memory-dream
 stasliw/steps
 staticdreams/jev-semaphore
 Steady-Matter/spotter-pals
@@ -4500,6 +4693,7 @@ stefanoshea/diff-review
 StellaLunaSousa/triage-gate
 stelmach-systems/claude-mods
 stephen-taipei/deckhand
+stephennmiller/taskgraph-ai
 StephenSHorton/tsukumo
 SteveAnthonyFM/subagent-guard
 steven-ngle/blade-of-commits
@@ -4527,7 +4721,12 @@ suenot/claude-cache-timer
 Suksan01/agent-hq
 Sumit189/explain-claude-mod
 SummerRiversound/review-inbox
+summerz/clipring
+summerz/errfold
+summerz/goahead
+summerz/imgview
 Sumo-99/claude_wordle_mod
+Sumonta056/claude-storehouse
 sundyme/usage-line
 sunfootsoldier-suraj/session-timeline
 SungsooKwon/claude-mods-custom-box
@@ -4552,6 +4751,8 @@ swicken/tiller
 swingerman/engineer
 sxhmilyoyo/sundayhao-plugins
 syalosovetskyi-org/integral
+Sylad/cadence
+synaptiai/bdsk
 synaptik-app/synaptik
 SynchronicEros/claude-code-retro-zh
 synex1437/noctis
@@ -4566,6 +4767,7 @@ sytem643/claude-code-themes
 syunkuro123/okan-mod
 szarkans/gamble-with-claude-code
 Szewowsky/mody-claude-code
+szichedelic/tightlipped
 Szotasz/claude-mods
 T-AI-Labs/claude-code-mods
 t968rs/operator-straps
@@ -4591,6 +4793,8 @@ tamaratran/fast-jev-compaction
 tamaratran/jev-pruner
 Tamircohen28/tamirs-superpowers
 Tamlica/cooking-puzzles-mod
+tammai/sdlc
+tanabe1478/claude-stuff
 Tanish-Dev/claude-usage-band
 tanmen/claude-tanmen-plugins
 tanmen/claude-usage-bars
@@ -4617,6 +4821,7 @@ techkwon/chiikawa
 techkwon/rescene
 technologiestiftung/claude-code-usage-mod
 Tecjustica/tecjustica-mods
+TeeratP/next-steps-plus
 TeeratP/task-board
 Tejas274/claude-mods
 Tekkiiiii/the-agency
@@ -4665,14 +4870,19 @@ TheMizeGuy/clawdagotchi
 TheoGegout/claude-agent-watch
 TheoGegout/claude-unity-watch
 theonly1me/claude-code-mods
+TheOnlyFusionCube/devin-plugin-cc
 thephenyl02-creator/claude-codex-tier
 thepragmaticbear/context-zombie
+thepurvangmehta/away
 therahul-yo/clawdman
+THEROCKSSS/claude-mods
 TheSmokeDev/taskchad-os
 thespacecarlos/claude-code-matrix-mode
+thetonymaster/composition-software-engineering
 TheTsungYing/claude-cache-bar
 thevibeworks/claude-code-docs
 thewhitewizard/crypto-band
+ThiagoIrrazabal/cs2-headset-eq
 thickiran/claude-coaster-tycoon
 thickiran/claude-live-scores
 thieung/claude-mods
@@ -4685,6 +4895,7 @@ thitiwats/claude-mods
 thken3/UsageBar
 thnk2wn/trail
 thomas-dudoux/s1-auto-router
+thomas-whitaker1/decorated
 thomasreichmann/image-peek
 ThomasTartrau/charts
 thomthom/claude-usage-line
@@ -4699,6 +4910,7 @@ tichara1/ai.claude-status-panel
 Tickloop/claude-mods
 tiger3645/claude-tts
 tiger42/claude-mods
+tigerless-labs/autoharness
 Tihi321/claude-mods
 tijshuisman/claude-pixel-tunes
 tim-rayner/mods
@@ -4728,6 +4940,7 @@ tk344/token-weather-for-vscode
 tkhashi/Claude.Mod
 tkhashi/Claude.Mods
 TKHuang/herdr-claude-restart
+tksoft11/claude-code-mods-th
 tksunw/secret-guard
 tksunw/usage-reporter
 tldev/claude-roulette
@@ -4801,6 +5014,7 @@ troglodyte/claude-sqlite-mem
 trongld230289/timesheet-mod
 trongtaiz/account-swap
 tronmanx/claude-hydra
+TropinAlexey/continuum
 Trosfy/claude-klyth
 Trosfy/claude-styx
 TroyJLorents-GH/mod-squad
@@ -4809,6 +5023,7 @@ TrueShine/learn-mode
 trytofly94/handoff-compact
 tsanva/cc-discord-presence
 tsnAnh/band-boxes
+tsruu/claude-cost-bar
 tsukimiya/agmsg-inbox
 tsumugilabo/turn-progress
 Tsun-u/tsunu-pet
@@ -4863,6 +5078,7 @@ uguryildirim24/ultracode-gpt
 UlongChaS2/learn-trail-mods
 ulttla/claude-mod-repo
 umithavare/claude-mods
+umitkrkmz/ai-context-mapping
 Unayung/cc-mods-enil
 Unayung/cc-mods-youtube
 unclecode/jevshift
@@ -4896,9 +5112,11 @@ valgimeno/token-meter
 ValhalaStudio/budget-router-kit
 VAlux/claude-session-progress
 vampy/claude-last-turn-diff
+vananaHope/vanana-mods
 vancityAyush/mcp-list
 vannt-dev/token-efficient-work
 Vansitha/clawd-watch
+VANTHAR-arch/buzon
 VardhanKirti/claude-code-mods
 varla-am/cc-plugin-cozybubbles
 varunmoka7/disk-sweep
@@ -4967,6 +5185,7 @@ vinicius-sandes/crabhud
 viniciusilveira/guild-monitor
 vinkdc/roclaude
 vinta/hal-9000
+Visal-Sok/claude-mods
 visavv/claude-usage-band
 viscolex/claudex
 vishaljawahar/claude-mods
@@ -4976,10 +5195,12 @@ Vitinhu666/orquestra-mod
 vitoliu93/harness-dev-plugins
 vivi-0124/me
 VizzleTF/claude-skills
+vjsharma302001/claude-scouter-mod
 VkaZas/claude-code-mods
 VKirill/claude-lane-stack
 vladdu/claude-kit
 vladgermanyuk/Claude-babysitter
+VladimirLi/claude-code-plugins
 VladLeus/claude-mods
 vlle/job-hunt-cc
 vmallela0/cc-buddy
@@ -5001,8 +5222,10 @@ vutran-tvg/grammar-police
 vvojciech/claude-kit
 vvojciech/claude-mods
 vynnlee/mods
+VytenisDulskis/claude-usage-line
 wablevaibhav/claude-mods
 wag-me/vibeship
+wagnerporras/claude-mods
 WahiduzzamanKhan/wahid-claude-tweaks
 walangstudio/chessus
 walangstudio/conclaude
@@ -5021,6 +5244,7 @@ was865/usage-band
 wasd96040501/taskcut
 Wasif-ZA/claude-mods
 watagit/claude-code-pin
+watLr/REDhelm
 waylongo/statusline-band
 wayne930242/straw-boss
 WBLD4A/pr-radar
@@ -5032,6 +5256,8 @@ we-are-digital-architects/moodcode
 WeaponizedLego/claude-code-mods
 webdevnerdstuff/claude-session-mover
 webdevnerdstuff/claude-skin-code
+webdiego/model-router
+webdiego/redact-secrets
 weidu-tpvision/claude-mods
 weizhongl/claude-code-mods
 wellavelino/mystique
@@ -5074,10 +5300,13 @@ wisbech/molt
 wisenick1/claude-mods
 wissKa/claude-usage-meter-mod
 witkowsky/whip
+WiZaRd-228/claude_mods
 Wizard1209/rainbow-spinner
 WizardingCode-io/wizardingcode-developer-crew
 wjgoarxiv/litclaude
 wjsekrud/motive-mem
+wkielw2/warp-use-mod
+wlsdnen/claude-code-todo
 wmaq/wmaq-claude-mods
 wmayner/claude-glance
 wmkeza/claude-plugins
@@ -5114,6 +5343,7 @@ xaiksan1/modnest
 XavierYounan/claude-code-tmux-status
 xavortm/claude-mods
 XBlueSky/cortexes
+xchacha20-poly1305/bline
 XD3an/cc-notify
 xiao131/quota-line
 xiaobaaaa/translate-bridge
@@ -5213,6 +5443,7 @@ Young-in/pinboard
 youngin-abel-kim/context-gauge
 youngOman/pill-mods
 yousefmfawzy/claude-mods
+YouToco/llm-relay-audit
 ysys143/conjev
 ysys143/context-fold
 ysys143/context-harness
@@ -5220,6 +5451,7 @@ ytruong11201/claude-code-mods
 ytskmt14/coding-pet
 yu1745/claude-code-image-view
 yu1745/claude-code-pi-subagent
+yu2001-s/auto-allow
 yu381792/superlcm
 yuanruoyu515/adhd-reader-zh
 YuehengHan/my-claude-mods
@@ -5277,12 +5509,14 @@ zhuzhu0710/claude-mods
 ziedgithub/claude-code-mods
 zigansh1n/claude-focus-sidebar
 Ziggedy/claude-auto-level
+zillanest/claudzilla
 Zimoholdijk/collapse-diffs
 ziniman/ai-install-guard
 Zinzan48/claude-mods
 zirkelc/agent-history
 zirkelc/agent-journal
 zirkelc/claude-quick-actions
+zkylek1212-k/multi-agent-hub
 Zoria-Lind/behavior-enhancer-generic
 Zoria-Lind/cc-token-optimizer
 zorroshine/claude-mods
@@ -5295,6 +5529,8 @@ Ztubben/claude-code-mods
 zulfikar-ditya/claude-mods-agent-tasks
 zulfikar-ditya/claude-mods-oyen
 Zulut30/claude-mode
+zurdoar/optimizer-model-for-claude
+zurdoar/OptimizerSen6
 zviryatko/claude-spx
 zwbao/claude-code-life-coach
 zwbao/longpi-mod
@@ -5308,4 +5544,5 @@ zyx1121/music-mod
 zyx1121/secret-mod
 zyx1121/today-mod
 zz1996zz/claude-mods
+zzn199216/worldrole-mcp
 zzzpyyy/changes-dashboard
