@@ -28880,7 +28880,7 @@
       "author": "Localix Lab",
       "homepage": "https://localix.ai/plugins/awake",
       "url": "https://github.com/localixai/plugins/tree/main/plugins/awake",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -28969,7 +28969,8 @@
         "status": "passed",
         "claudeVersion": "2.1.357",
         "errors": []
-      }
+      },
+      "duplicateOf": "localixai/plugins:archive/awake"
     },
     {
       "id": "localixai/plugins:plugins/localix-loop",
@@ -28982,7 +28983,7 @@
       "author": "Localix Lab",
       "homepage": "https://localix.ai/plugins/localix-loop",
       "url": "https://github.com/localixai/plugins/tree/main/plugins/localix-loop",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./ui.tsx"
@@ -29079,7 +29080,8 @@
         "status": "passed",
         "claudeVersion": "2.1.357",
         "errors": []
-      }
+      },
+      "duplicateOf": "localixai/plugins:experimental/localix-loop"
     },
     {
       "id": "localixai/tokendoctor:plugins/awake",
@@ -349328,7 +349330,7 @@
       "author": "Augusto Bastos",
       "homepage": "https://github.com/augbastos/afkswitch",
       "url": "https://github.com/augbastos/afkswitch",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./switch.tsx"
@@ -349423,7 +349425,8 @@
         "status": "passed",
         "claudeVersion": "2.1.357",
         "errors": []
-      }
+      },
+      "duplicateOf": "augbastos/afkswitch:plugin"
     },
     {
       "id": "augbastos/afkswitch:plugin",
@@ -1108254,7 +1108257,7 @@
       "author": "Project maintainers",
       "homepage": "https://github.com/monte3l/m3l-output-governor",
       "url": "https://github.com/monte3l/m3l-output-governor/tree/main/.claude/skills/subagent-rows",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.mjs"
@@ -1108364,7 +1108367,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "monte3l/m3l-groundwork:.claude/skills/subagent-rows"
     },
     {
       "id": "monte3l/m3l-plugins:.claude/skills/subagent-rows",
@@ -1108377,7 +1108381,7 @@
       "author": "Project maintainers",
       "homepage": "https://github.com/monte3l/m3l-plugins",
       "url": "https://github.com/monte3l/m3l-plugins/tree/main/.claude/skills/subagent-rows",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.mjs"
@@ -1108487,7 +1108491,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "monte3l/m3l-groundwork:.claude/skills/subagent-rows"
     },
     {
       "id": "monte3l/m3l-prompt-optimizer:.",
