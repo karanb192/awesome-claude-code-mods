@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-27T14:53:37.245Z",
   "claudeVersion": "2.1.358",
-  "repos": 5548,
+  "repos": 5553,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1376606,6 +1376606,928 @@
       "stars": 0,
       "pushedAt": "2026-10-22T01:18:26Z",
       "createdAt": "2026-10-22T01:09:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "TheSaltisHere/Hivemind:.",
+      "repo": "TheSaltisHere/Hivemind",
+      "path": ".",
+      "sourceCommit": "ab9b700e942a8d80bcf18c2f00ff6c2c85ebb832",
+      "sourceTree": "9cf9dba10d23f959de0cd2f51c86dbca849a5f56",
+      "name": "hivemind",
+      "description": "GitHub Light or Dark window, GitHub chat style, agent dashboard and pixel pet, in one mod",
+      "author": "TheSaltisHere",
+      "homepage": "https://github.com/TheSaltisHere/Hivemind",
+      "url": "https://github.com/TheSaltisHere/Hivemind",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {
+            "cwd": "/\"^.\"/"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "hivemind"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"$\"/"
+          }
+        },
+        {
+          "event": "session.compact",
+          "matcher": {
+            "trigger": "/\"$\"/"
+          }
+        },
+        {
+          "event": "turn.step",
+          "matcher": {
+            "turnId": "/\"$\"/"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {
+            "turnId": "/\"$\"/"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {
+            "turnId": "/\"$\"/"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {
+            "reason": "/\"^(clear|resume)$\"/"
+          }
+        },
+        {
+          "event": "session.measure",
+          "matcher": {
+            "changed": "rateLimits"
+          }
+        },
+        {
+          "event": "classic.Stop",
+          "matcher": {}
+        },
+        {
+          "event": "classic.StopFailure",
+          "matcher": {
+            "error": "rate_limit"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {
+            "component": "BesidePrompt",
+            "element": "pet"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "BesidePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AskUserQuestion"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {
+            "cwd": "/\"$\"/"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "classic.SessionStart",
+          "matcher": {
+            "source": "clear|resume|fork"
+          }
+        },
+        {
+          "event": "ui.invalidate",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "config.set",
+          "matcher": {}
+        },
+        {
+          "event": "session.append",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"^mcp__hivemind__design$\"/"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "skin"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "skins-settings"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "skins-gallery"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ToolUse"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ToolGroup"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ToolResult"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "UserMessage"
+          }
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AssistantMessage"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "CommandOutput"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Spinner"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "TurnDuration"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AskUserQuestion"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {
+            "cwd": "/\"$\"/"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {
+            "cwd": "/\"^\"/"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "state.set",
+          "matcher": {
+            "plugin": "hivemind",
+            "key": "main"
+          }
+        },
+        {
+          "event": "state.set",
+          "matcher": {
+            "plugin": "hivemind",
+            "key": "gate"
+          }
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {
+            "id": "flightdeck"
+          }
+        },
+        {
+          "event": "ui.open",
+          "matcher": {
+            "id": "flightdeck"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "SessionMode"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ContextMenu"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "hivemind"
+          }
+        },
+        {
+          "event": "classic.UserPromptSubmit",
+          "matcher": {}
+        },
+        {
+          "event": "classic.SessionStart",
+          "matcher": {
+            "source": "/\"^(clear|resume|fork)$\"/"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {
+            "turnId": "/\"^\"/"
+          }
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\"^\"/"
+          }
+        },
+        {
+          "event": "session.append",
+          "matcher": {
+            "door": "response"
+          }
+        },
+        {
+          "event": "agent.spawn",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {
+            "turnId": "/\"^\"/"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "flightdeck"
+          }
+        },
+        {
+          "event": "session.start",
+          "matcher": {
+            "cwd": "/\".\"/"
+          }
+        },
+        {
+          "event": "classic.SessionStart",
+          "matcher": {
+            "source": "/\"^(?:clear|resume|fork)$\"/"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {
+            "turnId": "/\".\"/"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "/\".\"/"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.clock.sleep",
+        "$.command.register",
+        "$.command.run",
+        "$.config.list",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.process.run",
+        "$.session.cwd",
+        "$.session.id",
+        "$.session.info",
+        "$.session.surfaces",
+        "$.session.usage",
+        "$.session.version",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.theme.clear",
+        "$.theme.set",
+        "$.tool.register",
+        "$.ui.close",
+        "$.ui.copy",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.panes",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "parts/flightdeck/hooks/blink.tsx",
+        "parts/flightdeck/hooks/elapsed.tsx",
+        "parts/flightdeck/hooks/rail.tsx",
+        "parts/pet/hooks/pet.tsx"
+      ],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "hivemind-mods",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "parts/pet/hooks/work.ts",
+                "line": 20
+              },
+              {
+                "file": "parts/pet/hooks/work.ts",
+                "line": 128
+              },
+              {
+                "file": "parts/pet/hooks/work.ts",
+                "line": 268
+              },
+              {
+                "file": "parts/skins/hooks/markdown.ts",
+                "line": 128
+              },
+              {
+                "file": "parts/skins/hooks/svg-terminal.ts",
+                "line": 65
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "drives Claude",
+          "writes the clipboard",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "/\"$\"/ calls",
+        "compaction",
+        "classic hooks",
+        "every tool call",
+        "/\"^mcp__hivemind__design$\"/ calls",
+        "/\"^\"/ calls",
+        "subagent spawns",
+        "/\".\"/ calls"
+      ],
+      "draws": [
+        "BesidePrompt",
+        "AskUserQuestion",
+        "Pane",
+        "ToolUse",
+        "ToolGroup",
+        "ToolResult",
+        "UserMessage",
+        "AssistantMessage",
+        "CommandOutput",
+        "Spinner",
+        "TurnDuration",
+        "AbovePrompt",
+        "SessionMode",
+        "ContextMenu"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-12-27T01:17:10Z",
+      "createdAt": "2026-12-22T16:24:58Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "cesarnml/atlas-bar:mod",
+      "repo": "cesarnml/atlas-bar",
+      "path": "mod",
+      "sourceCommit": "80a03ae99d123fddb1c6ade42d1a193b6cd550a5",
+      "sourceTree": "e40286b47881c65eefb7e877db43820c7520a64f",
+      "name": "atlas-bar",
+      "description": "A usage bar for the Claude desktop app: context, the 5-hour limit and the weekly limit in one slim row above the prompt, with Atlas carrying the weight.",
+      "author": "CesarNML",
+      "homepage": "https://github.com/cesarnml/atlas-bar",
+      "url": "https://github.com/cesarnml/atlas-bar/tree/main/mod",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.attach",
+          "matcher": {
+            "surface": "desktop"
+          }
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "autocompact|model"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "atlasbar"
+          }
+        },
+        {
+          "event": "session.end",
+          "matcher": {
+            "reason": "clear"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.process.run",
+        "$.session.messages",
+        "$.session.surfaces",
+        "$.session.usage",
+        "$.settings.read",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "atlas-bar",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads settings",
+          "reads the transcript",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "compaction"
+      ],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-27T13:43:09Z",
+      "createdAt": "2026-12-24T01:20:25Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "Edy61/full-audit:.",
+      "repo": "Edy61/full-audit",
+      "path": ".",
+      "sourceCommit": "de5e18d310e9de3f17fa54eb431d4706aec5adc2",
+      "sourceTree": "3834fce3ce314fe5e70fe8ec545993071ce2d73a",
+      "name": "full-audit",
+      "description": "Hard, thorough audit of a whole project: feature segments, proven findings, test-first fixes, click-through, graded report. English (full-audit) and German (komplettanalyse).",
+      "author": "full-audit contributors",
+      "homepage": "https://github.com/Edy61/full-audit",
+      "url": "https://github.com/Edy61/full-audit",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./compact.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.command.run",
+        "$.prompt.submit",
+        "$.session.usage"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "full-audit",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "drives Claude"
+        ]
+      },
+      "sees": [
+        "every tool call"
+      ],
+      "draws": [],
+      "stars": 0,
+      "pushedAt": "2026-12-25T01:15:53Z",
+      "createdAt": "2026-12-22T19:01:44Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "Marcello00921/cc-quota-band:.",
+      "repo": "Marcello00921/cc-quota-band",
+      "path": ".",
+      "sourceCommit": "0dd550100e72f08bd134eaeff3a43296176ee854",
+      "sourceTree": "9ffdbb7f5f2f85fd7d454ab1ac504991ddf189ae",
+      "name": "cc-quota-band",
+      "description": "Band above the prompt: context used, last-turn growth, weekly quota and today's spend against a daily pace. Tested on Claude Code 2.1.292; mods need 2.1.287 or later.",
+      "author": "Marcello00921",
+      "homepage": "https://github.com/Marcello00921/cc-quota-band",
+      "url": "https://github.com/Marcello00921/cc-quota-band",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "quota"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.now",
+        "$.command.register",
+        "$.session.usage",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.invalidate",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "cc-quota-band",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 0,
+        "name": "draws and remembers",
+        "labels": [
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-22T18:59:45Z",
+      "createdAt": "2026-10-06T22:10:03Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "uncrooked/record:.",
+      "repo": "uncrooked/record",
+      "path": ".",
+      "sourceCommit": "473782c8ae6ea4b171d69603d3b6305753542b91",
+      "sourceTree": "720a955707c91362457cede48fe4643f05f99872",
+      "name": "uncrooked",
+      "description": "Press Record, point at what's wrong on your page in your own browser and say it. Each thing you point at arrives with its place in the code, in the chat you pressed, and what you say is written down on your own Mac. Needs the Uncrooked app for Mac.",
+      "author": "Meridian 15 Ltd.",
+      "homepage": "https://uncrooked.app",
+      "url": "https://github.com/uncrooked/record",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "record"
+          }
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "record-page"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.exists",
+        "$.fs.list",
+        "$.fs.read",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.submit",
+        "$.session.root",
+        "$.ui.invalidate",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "uncrooked",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-27T11:31:11Z",
+      "createdAt": "2026-12-26T15:58:11Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
