@@ -83131,7 +83131,7 @@
       "author": null,
       "homepage": "https://github.com/tomstagl/cctop",
       "url": "https://github.com/tomstagl/cctop/tree/main/scripts/host-probe",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -820768,7 +820768,7 @@
       "author": "Chris Vaillancourt",
       "homepage": "https://github.com/chrisvaillancourt/claude-mod-template",
       "url": "https://github.com/chrisvaillancourt/claude-mod-template",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -872575,7 +872575,7 @@
       "author": null,
       "homepage": "https://github.com/DuanWeiye/AutoHandoff_Mod",
       "url": "https://github.com/DuanWeiye/AutoHandoff_Mod/tree/main/e2e/queue_mod",
-      "kind": "mod",
+      "kind": "fixture",
       "hasManifest": true,
       "modules": [
         "./register.js"
@@ -1111907,7 +1111907,7 @@
       "author": null,
       "homepage": "https://github.com/mistif/mistif",
       "url": "https://github.com/mistif/mistif/tree/main/vendor/effortless-1.71.0",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.tsx"
@@ -1112092,7 +1112092,8 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
-      "directory": null
+      "directory": null,
+      "duplicateOf": "HeyCubit/effortless:."
     },
     {
       "id": "mitja-kleider/claude-mods:mods/bang-run",
@@ -1248541,7 +1248542,7 @@
       "author": "Sergei Wallace",
       "homepage": "https://github.com/sergeiware/beads-ui",
       "url": "https://github.com/sergeiware/beads-ui/tree/main/plugins/beads-ui",
-      "kind": "mod",
+      "kind": "duplicate",
       "hasManifest": true,
       "modules": [
         "./register.ts"
@@ -1248703,7 +1248704,8 @@
         "status": "warnings",
         "claudeVersion": "2.1.358",
         "errors": []
-      }
+      },
+      "duplicateOf": "sergeiware/magist:plugins/magist"
     },
     {
       "id": "sergeiware/beads-ui:plugins/magist",
