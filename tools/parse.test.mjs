@@ -621,6 +621,19 @@ test('the review file names removals and new suspects and clears on a clean comp
   assert.match(run({ ...base, repos: 6 }, { ...base, repos: 1 }, 2), /^scan looks partial:/)
 })
 
+test('scope standalone templates and test helpers to their exact repositories and paths', () => {
+  for (const [repo, path, other] of [
+    ['chrisvaillancourt/claude-mod-template', '.', 'plugin'],
+    ['DuanWeiye/AutoHandoff_Mod', 'e2e/queue_mod', '.'],
+    ['tomstagl/cctop', 'scripts/host-probe', 'plugin'],
+  ]) {
+    assert.equal(kindOf(repo, path), 'fixture')
+    assert.equal(kindOf(repo, other), 'mod')
+    assert.equal(kindOf('other/repo', path), 'mod')
+    assert.equal(kindOf(repo, path + '-extra'), 'mod')
+  }
+})
+
 test('only the three Local Delegate benchmark drivers are fixtures', () => {
   const repo = 'ZahiriNatZuke/local-delegate'
   const evidence = '.sdd/changes/claude-plugin-and-mods/evidence/'
