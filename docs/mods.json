@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-28T02:54:40.312Z",
   "claudeVersion": "2.1.358",
-  "repos": 5626,
+  "repos": 5627,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -1392475,6 +1392475,174 @@
       "stars": 0,
       "pushedAt": "2026-10-22T01:18:26Z",
       "createdAt": "2026-10-22T01:09:55Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "ImpGangBoss/wavedeck:.",
+      "repo": "ImpGangBoss/wavedeck",
+      "path": ".",
+      "sourceCommit": "4aa9be2e184546bd8a95080ee0bc19950965a42e",
+      "sourceTree": "439ebd206ea6f15719ca8aee168392b346a407fb",
+      "name": "wavedeck",
+      "description": "Know whether your Claude limit lasts until its reset, and when Claude is waiting for you: a live pane beside your chat with context, limits, agents, permission checks, git and the computer, in the terminal and the desktop app",
+      "author": "Vitalii Boiko",
+      "homepage": "https://github.com/ImpGangBoss/wavedeck",
+      "url": "https://github.com/ImpGangBoss/wavedeck",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "wavedeck"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Bash|PowerShell"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {}
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "?"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.audio.play",
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.process.hookEnv",
+        "$.process.run",
+        "$.session.info",
+        "$.session.surfaces",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status"
+      ],
+      "surfaceModules": [
+        "hooks/cards/clock.tsx",
+        "hooks/clock.tsx",
+        "hooks/gauge.tsx",
+        "hooks/lane.tsx",
+        "hooks/reveal.tsx",
+        "hooks/sign.tsx",
+        "hooks/surge.tsx",
+        "hooks/wave.tsx"
+      ],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "wavedeck",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads env vars",
+          "reads machine details",
+          "reads mod state",
+          "plays audio",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "compaction",
+        "every tool call",
+        "Bash|PowerShell calls"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 3,
+      "pushedAt": "2026-12-27T20:25:52Z",
+      "createdAt": "2026-12-17T21:07:17Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
