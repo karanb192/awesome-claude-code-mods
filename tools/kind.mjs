@@ -6,7 +6,7 @@
 import { readFileSync } from 'node:fs'
 
 const NOT_A_MOD = [/\/tests?\//i, /\/fixtures?\//i, /\/probes?\//i, /\/examples?\//i, /\/upstreams?\//i, /\/docs?\//i, /\/templates?\//i, /\/canary\//i, /\/bench(?:marks?)?\//i, /\/stubs?\//i]
-// These repositories keep test material outside conventional fixture folders alongside installable mods.
+// These repositories keep test material or templates outside conventional fixture folders.
 const REPO_FIXTURES = new Map([
   ['alexei-led/claude-router', /^experiments\/fork-effort-check(?:\/|$)/],
   ['andrey342/foreman', /^spike\/(?:mod|v02)(?:\/|$)/],
@@ -14,9 +14,11 @@ const REPO_FIXTURES = new Map([
   ['beasaltfish/idle-arcade', /^plugins\/(?:_probe|_shared-tests)(?:\/|$)/],
   ['capibara-html/guildflow', /^poc\/plugin(?:\/|$)/],
   ['cdeust/claude-mods', /^scripts\/replay-dispatch(?:\/|$)/],
+  ['chrisvaillancourt/claude-mod-template', /^\.$/],
   ['cookys/autopilot', /^evidence\/(?:2026-10-03-mods-spikes\/artifacts\/S4|2026-10-06-tui-band\/spike-plugin)$/],
   ['cyclopseyeteam/cyclops-fresheye', /^acceptance\/driver(?:\/|$)/],
   ['danielpg95/modster-hunter', /^spikes\/p5-39-desktop-art\/mod(?:\/|$)/],
+  ['duanweiye/autohandoff_mod', /^e2e\/queue_mod$/],
   ['gaius-codius/ostrakon', /^tools\/(?:experiments\/(?:spc|spw|spx|spx0)|gallery|mockups)(?:\/|$)/],
   ['gomelhawk/veroplugins', /^shared(?:\/|$)/],
   ['hwanyong/pane-grid', /^verification(?:\/|$)/],
@@ -39,6 +41,7 @@ const REPO_FIXTURES = new Map([
   ['synaptik-app/synaptik', /^testbench(?:\/|$)/],
   ['tatimblin/sub-human', /^scripts\/record-fixtures(?:\/|$)/],
   ['tinesoft/claude-mods', /^libs\/mod-kit(?:\/|$)/],
+  ['tomstagl/cctop', /^scripts\/host-probe$/],
   ...['xsyetopz/dotclaude', 'xsyetopz/claudetto'].map(repo => [repo, /^(?:openspec\/changes\/(?:archive\/[^/]+-)?release-2-1-319\/evidence\/tmp\/(?:probe-141\/arm-reorder|probe-17-1-lab|probe-tui\/plug)|reports\/\d{4}-\d{2}-\d{2}-research)(?:\/|$)/]),
   ['ysys143/conjev', /^experiments(?:\/|$)/],
   ['ysys143/context-harness', /^experiments(?:\/|$)/],

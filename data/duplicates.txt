@@ -272,3 +272,5 @@ augbastos/afkswitch:. augbastos/afkswitch:plugin
 # Both ship the subagent-rows plugin from m3l-groundwork.
 monte3l/m3l-output-governor:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
 monte3l/m3l-plugins:.claude/skills/subagent-rows monte3l/m3l-groundwork:.claude/skills/subagent-rows
+# mistif's CREDITS.md identifies this as an unmodified backup for comparison.
+mistif/mistif:vendor/effortless-1.71.0 HeyCubit/effortless:.
