@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-28T02:54:40.312Z",
+  "generated": "2026-12-28T08:21:47.845Z",
   "claudeVersion": "2.1.358",
-  "repos": 5627,
+  "repos": 5630,
   "mods": [
     {
       "id": "anthropics/claude-code:mods/agents-md",
@@ -13270,7 +13270,7 @@
       "draws": [
         "Pane"
       ],
-      "stars": 1144,
+      "stars": 1145,
       "pushedAt": "2026-12-22T11:22:41Z",
       "createdAt": "2026-01-15T09:26:29Z",
       "license": "GPL-3.0",
@@ -13419,7 +13419,7 @@
       "draws": [
         "Pane"
       ],
-      "stars": 1144,
+      "stars": 1145,
       "pushedAt": "2026-12-22T11:22:41Z",
       "createdAt": "2026-01-15T09:26:29Z",
       "license": "GPL-3.0",
@@ -13600,7 +13600,7 @@
       "draws": [
         "Pane"
       ],
-      "stars": 1144,
+      "stars": 1145,
       "pushedAt": "2026-12-22T11:22:41Z",
       "createdAt": "2026-01-15T09:26:29Z",
       "license": "GPL-3.0",
@@ -13743,7 +13743,7 @@
       "draws": [
         "Pane"
       ],
-      "stars": 1144,
+      "stars": 1145,
       "pushedAt": "2026-12-22T11:22:41Z",
       "createdAt": "2026-01-15T09:26:29Z",
       "license": "GPL-3.0",
@@ -20870,8 +20870,8 @@
       "id": "Atoll92/agent-standup:plugin-band",
       "repo": "Atoll92/agent-standup",
       "path": "plugin-band",
-      "sourceCommit": "545c841775697fa38e34d5c9c7645e25c6d7ffab",
-      "sourceTree": "0d6a32849464884b1f44c34903d2f0b5a5650eeb",
+      "sourceCommit": "18eca54acb24bb3c19194126b9619b196a9a5e97",
+      "sourceTree": "064571bfa6e77357296c0ab372ba759908c272a9",
       "name": "agent-standup-band",
       "description": "A line above your Claude Code prompt when another Claude Code session on this computer needs you (an approval, an answer), and a toast when one finishes its turn. Reads only the status files Claude Code keeps for its sessions; sends nothing.",
       "author": "Double Geste",
@@ -20941,7 +20941,7 @@
         "AbovePrompt"
       ],
       "stars": 486,
-      "pushedAt": "2026-12-27T05:25:29Z",
+      "pushedAt": "2026-12-28T05:30:28Z",
       "createdAt": "2026-10-10T07:48:17Z",
       "license": "MIT",
       "archived": false,
@@ -26007,8 +26007,8 @@
       "id": "gwittebolle/claude-carbon:.",
       "repo": "gwittebolle/claude-carbon",
       "path": ".",
-      "sourceCommit": "1dd97bb8bfe6698e8ba437e12011ef2cde6bdd2e",
-      "sourceTree": "dc262f2f53d20c0a7f3ffaf59bd99267257f9ac4",
+      "sourceCommit": "06b0097c2ce689b0d8190d39b5cd964e2c1cdee8",
+      "sourceTree": "f74d8d7a44b38870261ed1fe94cd9b1ee9343a64",
       "name": "claude-carbon",
       "description": "Track the carbon footprint of your Claude Code sessions, in the terminal and the Claude desktop app",
       "author": "Gaetan Wittebolle",
@@ -26146,7 +26146,7 @@
         "TurnDuration"
       ],
       "stars": 284,
-      "pushedAt": "2026-12-22T08:58:55Z",
+      "pushedAt": "2026-12-28T06:38:11Z",
       "createdAt": "2026-04-05T21:21:28Z",
       "license": "MIT",
       "archived": false,
@@ -26245,7 +26245,7 @@
       "draws": [
         "AbovePrompt"
       ],
-      "stars": 282,
+      "stars": 283,
       "pushedAt": "2026-12-24T19:07:40Z",
       "createdAt": "2026-07-09T10:32:04Z",
       "license": "Apache-2.0",
@@ -26316,7 +26316,7 @@
       "draws": [
         "AbovePrompt"
       ],
-      "stars": 281,
+      "stars": 282,
       "pushedAt": "2026-12-27T07:12:19Z",
       "createdAt": "2026-07-22T08:56:01Z",
       "license": "NOASSERTION",
@@ -29279,7 +29279,7 @@
       "surfaceModules": [],
       "validate": {
         "status": "unknown",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": [
           "Not found in this scan; retained pending weekly retirement review."
         ]
@@ -29321,7 +29321,7 @@
       "directory": null,
       "lastKnownValidate": {
         "status": "passed",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": []
       },
       "duplicateOf": "localixai/plugins:archive/awake"
@@ -29390,7 +29390,7 @@
       "surfaceModules": [],
       "validate": {
         "status": "unknown",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": [
           "Not found in this scan; retained pending weekly retirement review."
         ]
@@ -29432,7 +29432,7 @@
       "directory": null,
       "lastKnownValidate": {
         "status": "passed",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": []
       },
       "duplicateOf": "localixai/plugins:experimental/localix-loop"
@@ -29493,7 +29493,7 @@
       "surfaceModules": [],
       "validate": {
         "status": "unknown",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": [
           "Not found in this scan; retained pending weekly retirement review."
         ]
@@ -29536,7 +29536,7 @@
       "directory": null,
       "lastKnownValidate": {
         "status": "passed",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": []
       }
     },
@@ -29604,7 +29604,7 @@
       "surfaceModules": [],
       "validate": {
         "status": "unknown",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": [
           "Not found in this scan; retained pending weekly retirement review."
         ]
@@ -29647,7 +29647,7 @@
       "directory": null,
       "lastKnownValidate": {
         "status": "passed",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": []
       }
     },
@@ -31704,7 +31704,7 @@
       "draws": [
         "AbovePrompt"
       ],
-      "stars": 156,
+      "stars": 157,
       "pushedAt": "2026-12-23T15:17:19Z",
       "createdAt": "2026-10-27T14:04:16Z",
       "license": "MIT",
@@ -31716,7 +31716,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/cache-clock",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/cache-clock",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "aab2def2bd639acfe548aecb8c3694033fde22b1",
       "name": "cache-clock",
       "description": "A one-line band above the prompt: context used, and a countdown until the prompt cache goes cold",
@@ -31843,7 +31843,7 @@
         "AbovePrompt"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -31855,7 +31855,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/chief-of-staff-board",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/chief-of-staff-board",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "8101e006b3961cef81abb87031821287702baf2a",
       "name": "chief-of-staff-board",
       "description": "A side pane for a coordinator session: what is waiting on you, ready for review, in flight and handled, drawn from a JSON file your coordinator agent keeps current",
@@ -31947,7 +31947,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -31959,7 +31959,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/context-budget-bar",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/context-budget-bar",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "801fb9f0879bbf3bd418e62a0ca09f44ba4ebb07",
       "name": "context-budget-bar",
       "description": "One stacked bar above the prompt: what the context window is made of, and a pane of the biggest items",
@@ -32050,7 +32050,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32062,7 +32062,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/decision-tree",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/decision-tree",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "4ab8e1d2f86bd86601b4eb454c4b09b76a14c2fb",
       "name": "decision-tree",
       "description": "When Claude ends a reply with a question, explains the choice in a side pane and lets you explore any option, or your own, in a real forked session",
@@ -32159,7 +32159,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32171,7 +32171,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/diagram-pane",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/diagram-pane",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "c900fbd0941cf3986a8740f2cea42d9dc04f55fe",
       "name": "diagram-pane",
       "description": "A side pane that pins every diagram Claude draws, keeps a live map of the work, and lets you go into boxes and change them",
@@ -32294,7 +32294,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32306,7 +32306,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/dream-pass",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/dream-pass",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "8776d42fd3f028104424ccf17efac0d64d931679",
       "name": "dream-pass",
       "description": "A dreaming pass over Claude's memory folder: merges duplicates, rewrites stale entries, removes dead ones and tidies MEMORY.md, with a backup and undo",
@@ -32432,7 +32432,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32444,7 +32444,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/jev-skill-suggestion",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/jev-skill-suggestion",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "2d1a54ae7ed35c5ed58a051b44ccd3b1faa28a97",
       "name": "jev-skill-suggestion",
       "description": "Scores every skill against your prompt with TypeSafe Jev as you type; observe, block or steer skill loading",
@@ -32559,7 +32559,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32571,7 +32571,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/prompt-bouncer",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/prompt-bouncer",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "ee48cd2464e95826f6d79e93e667a0046c605c54",
       "name": "prompt-bouncer",
       "description": "Bounces vague prompts before Claude sees them, and suggests the project's own term",
@@ -32662,7 +32662,7 @@
       ],
       "draws": [],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32674,8 +32674,8 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/secret-box",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/secret-box",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
-      "sourceTree": "d1a741a3da42f1a6ffb1fe2e68c30168ec1129a3",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
+      "sourceTree": "1c119fba1c95bd488bdd7ef5c2dadac24123648c",
       "name": "secret-box",
       "description": "Claude can use a secret without seeing it: a masked box saves keys to .env and gives Claude a placeholder, every key a tool prints comes back as a placeholder, committing .env is refused, and a ledger lists every tool call that used a key and flags a new host",
       "author": "Ray Amjad",
@@ -32894,7 +32894,7 @@
               },
               {
                 "file": "plugins/secret-box/hooks/detect.ts",
-                "line": 1453
+                "line": 1458
               },
               {
                 "file": "plugins/secret-box/hooks/ledger.jsx",
@@ -32955,7 +32955,7 @@
         "AbovePrompt"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -32967,8 +32967,8 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/transcript-redactor",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/transcript-redactor",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
-      "sourceTree": "8aeaa660df71d439f63cfb487cc1419149c97aa9",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
+      "sourceTree": "059b3c82fe441ce2d61a08523ac9f4472c8b2067",
       "name": "transcript-redactor",
       "description": "Keeps secrets and email addresses out of the session transcript: swaps each one for a stable placeholder on the way in, and puts the real value back on the way into a tool call",
       "author": "Ray Amjad",
@@ -33048,7 +33048,7 @@
       ],
       "draws": [],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33060,7 +33060,7 @@
       "id": "ray-amjad/awesome-claude-code-function-hooks:plugins/vercel-deploy-status",
       "repo": "ray-amjad/awesome-claude-code-function-hooks",
       "path": "plugins/vercel-deploy-status",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "0d057db617fa16464118de995739450e8f64c3d2",
       "name": "vercel-deploy-status",
       "description": "Pins the Vercel deploy queue of the linked project under the prompt: every deploy queued, building or just finished, with its phase and elapsed time",
@@ -33150,7 +33150,7 @@
         "AbovePrompt"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33162,7 +33162,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/cache-clock",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/cache-clock",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "aab2def2bd639acfe548aecb8c3694033fde22b1",
       "name": "cache-clock",
       "description": "A one-line band above the prompt: context used, and a countdown until the prompt cache goes cold",
@@ -33289,7 +33289,7 @@
         "AbovePrompt"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33300,7 +33300,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/chief-of-staff-board",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/chief-of-staff-board",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "8101e006b3961cef81abb87031821287702baf2a",
       "name": "chief-of-staff-board",
       "description": "A side pane for a coordinator session: what is waiting on you, ready for review, in flight and handled, drawn from a JSON file your coordinator agent keeps current",
@@ -33392,7 +33392,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33403,7 +33403,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/context-budget-bar",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/context-budget-bar",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "801fb9f0879bbf3bd418e62a0ca09f44ba4ebb07",
       "name": "context-budget-bar",
       "description": "One stacked bar above the prompt: what the context window is made of, and a pane of the biggest items",
@@ -33494,7 +33494,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33505,7 +33505,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/decision-tree",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/decision-tree",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "4ab8e1d2f86bd86601b4eb454c4b09b76a14c2fb",
       "name": "decision-tree",
       "description": "When Claude ends a reply with a question, explains the choice in a side pane and lets you explore any option, or your own, in a real forked session",
@@ -33602,7 +33602,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33613,7 +33613,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/diagram-pane",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/diagram-pane",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "c900fbd0941cf3986a8740f2cea42d9dc04f55fe",
       "name": "diagram-pane",
       "description": "A side pane that pins every diagram Claude draws, keeps a live map of the work, and lets you go into boxes and change them",
@@ -33736,7 +33736,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33747,7 +33747,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/dream-pass",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/dream-pass",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "8776d42fd3f028104424ccf17efac0d64d931679",
       "name": "dream-pass",
       "description": "A dreaming pass over Claude's memory folder: merges duplicates, rewrites stale entries, removes dead ones and tidies MEMORY.md, with a backup and undo",
@@ -33873,7 +33873,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -33884,7 +33884,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/jev-skill-suggestion",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/jev-skill-suggestion",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "2d1a54ae7ed35c5ed58a051b44ccd3b1faa28a97",
       "name": "jev-skill-suggestion",
       "description": "Scores every skill against your prompt with TypeSafe Jev as you type; observe, block or steer skill loading",
@@ -33999,7 +33999,7 @@
         "Pane"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -34010,7 +34010,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/prompt-bouncer",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/prompt-bouncer",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "ee48cd2464e95826f6d79e93e667a0046c605c54",
       "name": "prompt-bouncer",
       "description": "Bounces vague prompts before Claude sees them, and suggests the project's own term",
@@ -34101,7 +34101,7 @@
       ],
       "draws": [],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -34112,8 +34112,8 @@
       "id": "ray-amjad/claude-code-mods:plugins/secret-box",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/secret-box",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
-      "sourceTree": "d1a741a3da42f1a6ffb1fe2e68c30168ec1129a3",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
+      "sourceTree": "1c119fba1c95bd488bdd7ef5c2dadac24123648c",
       "name": "secret-box",
       "description": "Claude can use a secret without seeing it: a masked box saves keys to .env and gives Claude a placeholder, every key a tool prints comes back as a placeholder, committing .env is refused, and a ledger lists every tool call that used a key and flags a new host",
       "author": "Ray Amjad",
@@ -34332,7 +34332,7 @@
               },
               {
                 "file": "plugins/secret-box/hooks/detect.ts",
-                "line": 1453
+                "line": 1458
               },
               {
                 "file": "plugins/secret-box/hooks/ledger.jsx",
@@ -34393,7 +34393,7 @@
         "AbovePrompt"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -34404,8 +34404,8 @@
       "id": "ray-amjad/claude-code-mods:plugins/transcript-redactor",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/transcript-redactor",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
-      "sourceTree": "8aeaa660df71d439f63cfb487cc1419149c97aa9",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
+      "sourceTree": "059b3c82fe441ce2d61a08523ac9f4472c8b2067",
       "name": "transcript-redactor",
       "description": "Keeps secrets and email addresses out of the session transcript: swaps each one for a stable placeholder on the way in, and puts the real value back on the way into a tool call",
       "author": "Ray Amjad",
@@ -34485,7 +34485,7 @@
       ],
       "draws": [],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -34496,7 +34496,7 @@
       "id": "ray-amjad/claude-code-mods:plugins/vercel-deploy-status",
       "repo": "ray-amjad/claude-code-mods",
       "path": "plugins/vercel-deploy-status",
-      "sourceCommit": "9b35aaeaf4a1bcda382be5ce63ff603f5e60d307",
+      "sourceCommit": "703069d87eebe3db48ba4a803079d6740e2dcd85",
       "sourceTree": "0d057db617fa16464118de995739450e8f64c3d2",
       "name": "vercel-deploy-status",
       "description": "Pins the Vercel deploy queue of the linked project under the prompt: every deploy queued, building or just finished, with its phase and elapsed time",
@@ -34586,7 +34586,7 @@
         "AbovePrompt"
       ],
       "stars": 147,
-      "pushedAt": "2026-12-27T02:55:39Z",
+      "pushedAt": "2026-12-28T03:42:33Z",
       "createdAt": "2026-09-05T02:54:28Z",
       "license": "MIT",
       "archived": false,
@@ -43096,156 +43096,6 @@
       "directory": null
     },
     {
-      "id": "WingedGuardian/GENesis-AGI:plugins/genesis-secret-redact",
-      "repo": "WingedGuardian/GENesis-AGI",
-      "path": "plugins/genesis-secret-redact",
-      "sourceCommit": "62ff1440e5789b19e1303b2ab57b41b34e7fb7a9",
-      "sourceTree": "1c4e4f40f35215008c8e392ef9dd48e7d4dd46f4",
-      "name": "genesis-secret-redact",
-      "description": "Keeps this install's secrets.env values out of what a Claude Code session reads and stores: tool results, transcript rows, saved large outputs and typed prompts. Needs Claude Code 2.1.287 or later (mods).",
-      "author": null,
-      "homepage": "https://github.com/WingedGuardian/GENesis-AGI",
-      "url": "https://github.com/WingedGuardian/GENesis-AGI/tree/main/plugins/genesis-secret-redact",
-      "kind": "mod",
-      "hasManifest": true,
-      "modules": [
-        "./register.js"
-      ],
-      "footprint": {
-        "status": "reported"
-      },
-      "hooks": [
-        {
-          "event": "session.start",
-          "matcher": {}
-        },
-        {
-          "event": "prompt.submit",
-          "matcher": {}
-        },
-        {
-          "event": "tool.call",
-          "matcher": {}
-        },
-        {
-          "event": "session.append",
-          "matcher": {}
-        }
-      ],
-      "calls": [
-        "$.env.get",
-        "$.fs.read",
-        "$.fs.stat",
-        "$.fs.write",
-        "$.process.run",
-        "$.session.id",
-        "$.ui.log"
-      ],
-      "surfaceModules": [],
-      "validate": {
-        "status": "warnings",
-        "claudeVersion": "2.1.358",
-        "errors": []
-      },
-      "marketplaces": [
-        {
-          "path": "plugins/.claude-plugin/marketplace.json",
-          "name": "genesis",
-          "status": "warnings",
-          "errors": []
-        }
-      ],
-      "compatibility": {
-        "runtime": "not-tested",
-        "warnings": []
-      },
-      "reach": {
-        "level": 2,
-        "name": "writes or runs",
-        "labels": [
-          "runs processes",
-          "writes files",
-          "reads files",
-          "reads env vars",
-          "draws"
-        ]
-      },
-      "sees": [
-        "every prompt",
-        "every tool call"
-      ],
-      "draws": [],
-      "stars": 107,
-      "pushedAt": "2026-12-28T02:49:58Z",
-      "createdAt": "2026-03-21T21:29:36Z",
-      "license": "MIT",
-      "archived": false,
-      "defaultBranch": "main",
-      "directory": null
-    },
-    {
-      "id": "WingedGuardian/GENesis-AGI:plugins/genesis-web-override",
-      "repo": "WingedGuardian/GENesis-AGI",
-      "path": "plugins/genesis-web-override",
-      "sourceCommit": "62ff1440e5789b19e1303b2ab57b41b34e7fb7a9",
-      "sourceTree": "cb050936e5a894b3bab41a1a38de84b4c2c1aaab",
-      "name": "genesis-web-override",
-      "description": "Answers Claude Code's built-in WebSearch with Genesis's web_search chain, falling back to the built-in on any failure. Needs CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1.",
-      "author": null,
-      "homepage": "https://github.com/WingedGuardian/GENesis-AGI",
-      "url": "https://github.com/WingedGuardian/GENesis-AGI/tree/main/plugins/genesis-web-override",
-      "kind": "mod",
-      "hasManifest": true,
-      "modules": [
-        "./register.js"
-      ],
-      "footprint": {
-        "status": "reported"
-      },
-      "hooks": [
-        {
-          "event": "tool.call",
-          "matcher": {
-            "tool": "WebSearch"
-          }
-        }
-      ],
-      "calls": [
-        "$.mcp.call",
-        "$.ui.log"
-      ],
-      "surfaceModules": [],
-      "validate": {
-        "status": "warnings",
-        "claudeVersion": "2.1.358",
-        "errors": []
-      },
-      "marketplaces": [],
-      "compatibility": {
-        "runtime": "not-tested",
-        "warnings": []
-      },
-      "reach": {
-        "level": 3,
-        "name": "network",
-        "labels": [
-          "MCP servers",
-          "draws"
-        ]
-      },
-      "sees": [
-        "WebSearch calls"
-      ],
-      "draws": [],
-      "stars": 107,
-      "pushedAt": "2026-12-28T02:49:58Z",
-      "createdAt": "2026-03-21T21:29:36Z",
-      "license": "MIT",
-      "archived": false,
-      "defaultBranch": "main",
-      "directory": null
-    },
-    {
       "id": "escapeboy/claude-code-kit:17-mods/marketplace/mods/aside",
       "repo": "escapeboy/claude-code-kit",
       "path": "17-mods/marketplace/mods/aside",
@@ -43322,7 +43172,7 @@
       "draws": [
         "Pane"
       ],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -43416,7 +43266,7 @@
         "every prompt"
       ],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -43492,7 +43342,7 @@
       },
       "sees": [],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -43577,7 +43427,7 @@
         "Bash calls"
       ],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -43743,7 +43593,7 @@
       "draws": [
         "Pane"
       ],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -43842,7 +43692,7 @@
       "draws": [
         "AbovePrompt"
       ],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -43933,7 +43783,7 @@
         "Bash calls"
       ],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -44017,7 +43867,7 @@
       },
       "sees": [],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -44080,7 +43930,7 @@
       },
       "sees": [],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -44146,7 +43996,7 @@
         "every tool call"
       ],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -44238,7 +44088,7 @@
       },
       "sees": [],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -44314,7 +44164,7 @@
         "Bash calls"
       ],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
@@ -44393,12 +44243,162 @@
         "subagent spawns"
       ],
       "draws": [],
-      "stars": 106,
+      "stars": 107,
       "pushedAt": "2026-12-18T14:40:32Z",
       "createdAt": "2026-01-04T14:58:03Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "master",
+      "directory": null
+    },
+    {
+      "id": "WingedGuardian/GENesis-AGI:plugins/genesis-secret-redact",
+      "repo": "WingedGuardian/GENesis-AGI",
+      "path": "plugins/genesis-secret-redact",
+      "sourceCommit": "62ff1440e5789b19e1303b2ab57b41b34e7fb7a9",
+      "sourceTree": "1c4e4f40f35215008c8e392ef9dd48e7d4dd46f4",
+      "name": "genesis-secret-redact",
+      "description": "Keeps this install's secrets.env values out of what a Claude Code session reads and stores: tool results, transcript rows, saved large outputs and typed prompts. Needs Claude Code 2.1.287 or later (mods).",
+      "author": null,
+      "homepage": "https://github.com/WingedGuardian/GENesis-AGI",
+      "url": "https://github.com/WingedGuardian/GENesis-AGI/tree/main/plugins/genesis-secret-redact",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "session.append",
+          "matcher": {}
+        }
+      ],
+      "calls": [
+        "$.env.get",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.fs.write",
+        "$.process.run",
+        "$.session.id",
+        "$.ui.log"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": "plugins/.claude-plugin/marketplace.json",
+          "name": "genesis",
+          "status": "warnings",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "reads files",
+          "reads env vars",
+          "draws"
+        ]
+      },
+      "sees": [
+        "every prompt",
+        "every tool call"
+      ],
+      "draws": [],
+      "stars": 107,
+      "pushedAt": "2026-12-28T02:49:58Z",
+      "createdAt": "2026-03-21T21:29:36Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "WingedGuardian/GENesis-AGI:plugins/genesis-web-override",
+      "repo": "WingedGuardian/GENesis-AGI",
+      "path": "plugins/genesis-web-override",
+      "sourceCommit": "62ff1440e5789b19e1303b2ab57b41b34e7fb7a9",
+      "sourceTree": "cb050936e5a894b3bab41a1a38de84b4c2c1aaab",
+      "name": "genesis-web-override",
+      "description": "Answers Claude Code's built-in WebSearch with Genesis's web_search chain, falling back to the built-in on any failure. Needs CLAUDE_CODE_ENABLE_FUNCTION_HOOKS=1.",
+      "author": null,
+      "homepage": "https://github.com/WingedGuardian/GENesis-AGI",
+      "url": "https://github.com/WingedGuardian/GENesis-AGI/tree/main/plugins/genesis-web-override",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "WebSearch"
+          }
+        }
+      ],
+      "calls": [
+        "$.mcp.call",
+        "$.ui.log"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "MCP servers",
+          "draws"
+        ]
+      },
+      "sees": [
+        "WebSearch calls"
+      ],
+      "draws": [],
+      "stars": 107,
+      "pushedAt": "2026-12-28T02:49:58Z",
+      "createdAt": "2026-03-21T21:29:36Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
       "directory": null
     },
     {
@@ -49139,7 +49139,7 @@
         "SessionMode",
         "Pane"
       ],
-      "stars": 83,
+      "stars": 82,
       "pushedAt": "2026-10-08T06:38:05Z",
       "createdAt": "2026-10-06T20:29:58Z",
       "license": "MIT",
@@ -52863,6 +52863,155 @@
       "directory": null
     },
     {
+      "id": "JAICHANGPARK/ASD-STE100:.",
+      "repo": "JAICHANGPARK/ASD-STE100",
+      "path": ".",
+      "sourceCommit": "10bd1e02058cae0445b2d074327761faa40dc92e",
+      "sourceTree": "7294c9224855f3c8d0ec1e95798b3f92422138d3",
+      "name": "asd-ste100",
+      "description": "ASD-STE100 (Simplified Technical English) and 80% Karpathy Mode plugin, mod, and skill for Claude Code. Enforces clean, unambiguous technical explanations.",
+      "author": "Dreamwalker",
+      "homepage": "https://github.com/JAICHANGPARK/ASD-STE100",
+      "url": "https://github.com/JAICHANGPARK/ASD-STE100",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.js"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "asd"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__asd-ste100__validate_ste"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "mcp__asd-ste100__rewrite_ste"
+          }
+        },
+        {
+          "event": "prompt.submit",
+          "matcher": {}
+        },
+        {
+          "event": "prompt.compose",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Spinner"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "ste-sheet"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.now",
+        "$.command.register",
+        "$.model.complete",
+        "$.model.fork",
+        "$.session.messages",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.tool.register",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "asd-ste100",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "lib/ste-engine.js",
+                "line": 213
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "drives Claude",
+          "reads the transcript",
+          "reads mod state",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "mcp__asd-ste100__validate_ste calls",
+        "mcp__asd-ste100__rewrite_ste calls",
+        "every prompt"
+      ],
+      "draws": [
+        "Spinner",
+        "Pane"
+      ],
+      "stars": 61,
+      "pushedAt": "2026-12-02T14:11:22Z",
+      "createdAt": "2026-10-02T07:35:47Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
       "id": "ToRvaLDz/trailhead:plugins/trailhead",
       "repo": "ToRvaLDz/trailhead",
       "path": "plugins/trailhead",
@@ -53462,155 +53611,6 @@
       "stars": 60,
       "pushedAt": "2026-12-05T19:52:53Z",
       "createdAt": "2026-11-23T22:35:19Z",
-      "license": "MIT",
-      "archived": false,
-      "defaultBranch": "main",
-      "directory": null
-    },
-    {
-      "id": "JAICHANGPARK/ASD-STE100:.",
-      "repo": "JAICHANGPARK/ASD-STE100",
-      "path": ".",
-      "sourceCommit": "10bd1e02058cae0445b2d074327761faa40dc92e",
-      "sourceTree": "7294c9224855f3c8d0ec1e95798b3f92422138d3",
-      "name": "asd-ste100",
-      "description": "ASD-STE100 (Simplified Technical English) and 80% Karpathy Mode plugin, mod, and skill for Claude Code. Enforces clean, unambiguous technical explanations.",
-      "author": "Dreamwalker",
-      "homepage": "https://github.com/JAICHANGPARK/ASD-STE100",
-      "url": "https://github.com/JAICHANGPARK/ASD-STE100",
-      "kind": "mod",
-      "hasManifest": true,
-      "modules": [
-        "./register.js"
-      ],
-      "footprint": {
-        "status": "reported"
-      },
-      "hooks": [
-        {
-          "event": "session.start",
-          "matcher": {}
-        },
-        {
-          "event": "command.run",
-          "matcher": {
-            "command": "asd"
-          }
-        },
-        {
-          "event": "tool.call",
-          "matcher": {
-            "tool": "mcp__asd-ste100__validate_ste"
-          }
-        },
-        {
-          "event": "tool.call",
-          "matcher": {
-            "tool": "mcp__asd-ste100__rewrite_ste"
-          }
-        },
-        {
-          "event": "prompt.submit",
-          "matcher": {}
-        },
-        {
-          "event": "prompt.compose",
-          "matcher": {}
-        },
-        {
-          "event": "ui.render",
-          "matcher": {
-            "component": "Spinner"
-          }
-        },
-        {
-          "event": "turn.complete",
-          "matcher": {}
-        },
-        {
-          "event": "ui.close",
-          "matcher": {}
-        },
-        {
-          "event": "ui.render",
-          "matcher": {
-            "component": "Pane",
-            "requestId": "ste-sheet"
-          }
-        }
-      ],
-      "calls": [
-        "$.clock.after",
-        "$.clock.now",
-        "$.command.register",
-        "$.model.complete",
-        "$.model.fork",
-        "$.session.messages",
-        "$.state.get",
-        "$.state.set",
-        "$.store.get",
-        "$.store.set",
-        "$.tool.register",
-        "$.ui.close",
-        "$.ui.invalidate",
-        "$.ui.log",
-        "$.ui.open",
-        "$.ui.resolve",
-        "$.ui.status",
-        "$.ui.toast"
-      ],
-      "surfaceModules": [],
-      "validate": {
-        "status": "passed",
-        "claudeVersion": "2.1.358",
-        "errors": []
-      },
-      "marketplaces": [
-        {
-          "path": ".claude-plugin/marketplace.json",
-          "name": "asd-ste100",
-          "status": "passed",
-          "errors": []
-        }
-      ],
-      "compatibility": {
-        "runtime": "not-tested",
-        "warnings": [
-          {
-            "code": "ui-control-characters",
-            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
-            "evidence": [
-              {
-                "file": "lib/ste-engine.js",
-                "line": 213
-              }
-            ]
-          }
-        ]
-      },
-      "reach": {
-        "level": 2,
-        "name": "writes or runs",
-        "labels": [
-          "drives Claude",
-          "reads the transcript",
-          "reads mod state",
-          "persists state",
-          "draws"
-        ]
-      },
-      "sees": [
-        "mcp__asd-ste100__validate_ste calls",
-        "mcp__asd-ste100__rewrite_ste calls",
-        "every prompt"
-      ],
-      "draws": [
-        "Spinner",
-        "Pane"
-      ],
-      "stars": 60,
-      "pushedAt": "2026-12-02T14:11:22Z",
-      "createdAt": "2026-10-02T07:35:47Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
@@ -55667,7 +55667,7 @@
       "id": "shalintripathi/saas-marketing-agents:plugins/campaign-board",
       "repo": "shalintripathi/saas-marketing-agents",
       "path": "plugins/campaign-board",
-      "sourceCommit": "6bf5a0715f9c0c471a23850fd3e21b003461ebaf",
+      "sourceCommit": "d6f60c987403e33d2bdaa89e85aea22e680de5b1",
       "sourceTree": "80e6571e39b9398d8d5f9442500699f0df6769f0",
       "name": "campaign-board",
       "description": "A live Claude Code pane for the saas-marketing plugin. Type /campaign-board, or run any saas-marketing skill, to see which specialists ran, each file they wrote, and every [NEEDS INPUT] marker where an agent flagged a missing fact instead of inventing one.",
@@ -55765,7 +55765,7 @@
         "Pane"
       ],
       "stars": 57,
-      "pushedAt": "2026-12-27T05:43:10Z",
+      "pushedAt": "2026-12-28T05:44:53Z",
       "createdAt": "2026-04-02T23:25:22Z",
       "license": "MIT",
       "archived": false,
@@ -62232,7 +62232,7 @@
       "surfaceModules": [],
       "validate": {
         "status": "unknown",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": [
           "Not found in this scan; retained pending weekly retirement review."
         ]
@@ -62296,7 +62296,7 @@
       "directory": null,
       "lastKnownValidate": {
         "status": "passed",
-        "claudeVersion": "2.1.357",
+        "claudeVersion": "2.1.358",
         "errors": []
       }
     },
@@ -82911,7 +82911,7 @@
         "ToolResult"
       ],
       "stars": 19,
-      "pushedAt": "2026-12-21T11:28:54Z",
+      "pushedAt": "2026-12-28T03:32:57Z",
       "createdAt": "2026-10-08T14:58:27Z",
       "license": "Apache-2.0",
       "archived": false,
@@ -94460,7 +94460,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/action-pin",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/action-pin",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "87c62c2350b42d712c8723cb2b2e05692d366587",
       "name": "action-pin",
       "description": "After an edit that adds a GitHub Actions step pinned to a tag or a branch, names the commit SHA to write instead, from the GitHub API.",
@@ -94570,7 +94570,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -94581,7 +94581,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/bash-diet",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/bash-diet",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "b8cc93210c4a54b0468431f5426c16a02eaf34d5",
       "name": "bash-diet",
       "description": "Shrinks each Bash result before the model reads it: per-command filters for git, test runners, linters, package managers, containers and file tools, the full output kept in a file.",
@@ -94699,7 +94699,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -94710,7 +94710,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/bg-tasks",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/bg-tasks",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "62748067b72e858a8d3bd1260dd60f712c21233e",
       "name": "bg-tasks",
       "description": "Shows the background shell tasks of the session in the shared sidebar with their ages, or in the transcript when the list changes, and stops one from the /bg-tasks pane.",
@@ -94840,7 +94840,7 @@
         "Pane"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -94851,7 +94851,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/cache-warm",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/cache-warm",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "dbfe856f6e75344495cfc42973d9d07dd87252c0",
       "name": "cache-warm",
       "description": "Keeps the 1-hour prompt cache warm for a window you set, or with no end in every session under always, with one cache-shared fork per idle stretch and one keep-warm message after a resume, arms a window for you after a paid cold write, and shows the cache state, the cold price and this session's cold writes.",
@@ -94969,7 +94969,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -94980,7 +94980,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/config-parse",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/config-parse",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "9e8642f809ca8fc1ed21996ab69697788984e8cf",
       "name": "config-parse",
       "description": "Parses each JSON, YAML, TOML or .env file an Edit or Write touches, notes a parse error at once instead of at the next build, and says so again when a later edit fixes it.",
@@ -95088,7 +95088,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95099,7 +95099,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/context-restore",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/context-restore",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "3762cc52c6fe356c13ea78be8243d6dcc75a82da",
       "name": "context-restore",
       "description": "Hands a skill or command call the current text of its file when the file changed on disk after the session loaded it, and hands the model a rules file or the global CLAUDE.md that changed on disk.",
@@ -95215,7 +95215,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95226,7 +95226,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/dep-sentinel",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/dep-sentinel",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "9b9716c6dbc1389149e8eee2c603e9228d45c027",
       "name": "dep-sentinel",
       "description": "Checks each package the model installs against its registry and OSV.dev, and stops a missing, brand-new, look-alike, outdated or vulnerable one, naming the latest version.",
@@ -95318,7 +95318,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95329,7 +95329,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/desk-notify",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/desk-notify",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "59e764bb2979c0974cb8acaa61ab8d63d021c3a6",
       "name": "desk-notify",
       "description": "Sends a desktop notification when a question, a plan or a permission prompt waits for your answer, and when a turn ends or fails.",
@@ -95426,7 +95426,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95437,7 +95437,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/diagram-render",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/diagram-render",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "e4514223bd0ae787145bfd65d1936937228408cf",
       "name": "diagram-render",
       "description": "Renders the mermaid blocks of the model's replies with an installed mmdc after each turn and draws each picture under its reply.",
@@ -95522,7 +95522,7 @@
         "AssistantMessage"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95533,7 +95533,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/effort-auto",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/effort-auto",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "cb1ca265f1f8765ccb3316f839b6f681fb4541f8",
       "name": "effort-auto",
       "description": "Has a small model rate how hard each prompt is and runs that turn and its subagents at the matching effort, within the levels you allow, on the models whose prompt cache survives an effort change.",
@@ -95630,7 +95630,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95641,7 +95641,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/env-sync",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/env-sync",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "9bc7dc0539705620e712edaf5cc823b73271182e",
       "name": "env-sync",
       "description": "After each commit the model makes, names the env variables its added lines read that .env.example lacks, with the file and line of each.",
@@ -95737,7 +95737,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95748,7 +95748,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/error-poke",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/error-poke",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "79ee65086809a5cd8b56d27a4550f898256ec8d0",
       "name": "error-poke",
       "description": "Sends one continue prompt after a turn an API error killed, so the half-done work carries on instead of the session going idle, at most 99 times in a row by default.",
@@ -95843,7 +95843,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95854,7 +95854,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/git-commit",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/git-commit",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "d0220b695fbf5c761c03eb84713f6875ed469bb7",
       "name": "git-commit",
       "description": "Ships a commit skill and holds every Bash git commit to it: a commit the skill did not open, a blanket git add, a signature trailer, a secret, an ignored path, or a push or branch change nobody asked for is stopped before git runs.",
@@ -95976,7 +95976,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -95987,7 +95987,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/idle-art",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/idle-art",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "0281e53cdacd28e3f3d1d34c2ebb8616a2858860",
       "name": "idle-art",
       "description": "Draws an ASCII animation above the prompt while the model works: matrix rain, fire, an aquarium, a cat, or a GIF of your own imported as a character clip for every project. Display only: nothing reaches the model.",
@@ -96086,7 +96086,7 @@
         "AbovePrompt"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96097,7 +96097,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/limit-watch",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/limit-watch",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "7f13738dae6eb3f9674e86f3fd8353cd0301ba86",
       "name": "limit-watch",
       "description": "Shows the subscription usage limits, the per-model weekly ones such as Fable's included, in the shared sidebar with a reset countdown and a projection, or in the transcript when their state changes, opens a /limit-watch pane, gives the model a tool that reads them, logs once when a limit passes 80% and 95%, tells the model when one passes 80%, 90% and 95%, and stops sampling entirely with /limit-watch off.",
@@ -96237,7 +96237,7 @@
         "Pane"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96248,7 +96248,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/lockfile-sync",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/lockfile-sync",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "f1543da83f2d2b658fad4ac60dbb73303728ebe8",
       "name": "lockfile-sync",
       "description": "After each commit the model makes, names the manifests whose dependencies it changed without their lockfile (npm, Composer, Cargo, Go, Python, Bundler, Dart, Mix).",
@@ -96344,7 +96344,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96355,7 +96355,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/memory-save",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/memory-save",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "c60b4691669e53c74768f0482d412055e6dede9d",
       "name": "memory-save",
       "description": "Loads MEMORY.md into the session and saves project learnings to it after every turn through a tool-less fork in the background, without blocking the stop.",
@@ -96451,7 +96451,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96462,7 +96462,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/mod-doctor",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/mod-doctor",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "ffd821a0ff9add69dae7f2690650e2f903778026",
       "name": "mod-doctor",
       "description": "Names each installed plugin, of every marketplace, whose local clone already offers a newer version, with the claude plugin update command that closes the gap.",
@@ -96549,7 +96549,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96560,7 +96560,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/pin-note",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/pin-note",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "2e021609e37e078d7a1abb71c9d2eb75b5d3a953",
       "name": "pin-note",
       "description": "Keeps the notes you pin with /pin-note for the whole session and sends them to the model again, word for word, after each compaction and /clear. Off until /pin-note on.",
@@ -96629,7 +96629,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96640,7 +96640,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/plan-split",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/plan-split",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "31b3f131e6593eccc50db112e4d0dfb03ed5f2de",
       "name": "plan-split",
       "description": "Runs the main loop on one model in plan mode and on another in every other mode, switched by itself, set with /plan-split and off until /plan-split on.",
@@ -96732,7 +96732,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96743,7 +96743,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/probe-runner",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/probe-runner",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "9a73cce4e373d035360cd2e6f98ab9454209b39e",
       "name": "probe-runner",
       "description": "For mod development: runs a live check of plugins in a fresh Claude Code session in tmux, types the steps one by one, collects the pane and the transcript, then removes what the session left behind.",
@@ -96833,7 +96833,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96844,7 +96844,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/prompt-deck",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/prompt-deck",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "3d5b09e267d2ad75cc6225d2862669c1b0b9fc75",
       "name": "prompt-deck",
       "description": "Learns the short prompts you send often in this project and draws them, with the ones you pin by hand, above the prompt; with the prompt box empty, a digit key sends one at once.",
@@ -96928,7 +96928,7 @@
         "AbovePrompt"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -96939,7 +96939,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/prompt-time",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/prompt-time",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "bfc40deb3ba3289812027e50ecdf286a3d1fb94d",
       "name": "prompt-time",
       "description": "Draws the time under each of your messages and each text block of the model's replies, also for a resumed session. Display only: nothing reaches the model.",
@@ -97033,7 +97033,7 @@
         "AssistantMessage"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97044,8 +97044,8 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/sage-memory",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/sage-memory",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
-      "sourceTree": "a4382407adb2ded3a3bc4c0b2cf5060f9e06e423",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
+      "sourceTree": "c6f161c5153aead11e0a9fcb14fe744bd8f5f883",
       "name": "sage-memory",
       "description": "Keeps project and global memories in SQLite through a shared local daemon, hands the model the global rules at each context start, the trigger rules at every matching event and the entries that match its file tool calls, Bash commands, prompts and subagent tasks, and saves new ones with a haiku consolidator after each main-loop turn.",
       "author": "Kerem Gok",
@@ -97248,7 +97248,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97259,7 +97259,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/self-command",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/self-command",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "7168afc1336b3c4f4ade2aa1bc3354385127bf59",
       "name": "self-command",
       "description": "For mod development: lets the model run a slash command in its own session, such as /reload-plugins after a plugin update, and read the output as the next prompt.",
@@ -97349,7 +97349,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97360,7 +97360,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/session-watch",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/session-watch",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "45d339b2d75956e3f7b3945165cea9dd024e3815",
       "name": "session-watch",
       "description": "Shows this session's state in the sidebar: context fill, token totals, cost, model and effort, the Claude Code version, the other sessions of this machine, and the git branch and status.",
@@ -97482,7 +97482,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97493,7 +97493,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/shot-inline",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/shot-inline",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "bb472235477bccc65a9f0105f961526cded387ee",
       "name": "shot-inline",
       "description": "Draws each PNG or JPG the model saves or reads under its tool row: pixels in kitty, Ghostty and iTerm2, quadrant block cells in every other terminal.",
@@ -97610,7 +97610,7 @@
         "ToolUse"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97621,7 +97621,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/sidebar",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/sidebar",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "6ea3065dadd2146507fa33628fa0fb9765a73411",
       "name": "sidebar",
       "description": "Opens one shared pane beside the transcript and draws the sections, lines and buttons every other mod writes into it through $.sidebar; each stream entry is stamped with its time and kept in a per-project log the next session takes back.",
@@ -97755,7 +97755,7 @@
         "Pane"
       ],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97766,7 +97766,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/slash-chain",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/slash-chain",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "7393eacfc47ef824ccd7aacda5e8db892afbe5ad",
       "name": "slash-chain",
       "description": "Runs slash commands joined with && one after another, waits for each command's turn, pane or dialog to end, and stops the chain at a command that failed or a turn that ended without an answer.",
@@ -97895,7 +97895,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -97906,7 +97906,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/sql-concat-watch",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/sql-concat-watch",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "2a6f898e8afc1b9ff64907adee5a1bdee1dab333",
       "name": "sql-concat-watch",
       "description": "After an edit that builds SQL by joining or interpolating strings, names each line, so the model passes the values as query parameters.",
@@ -98014,7 +98014,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -98025,7 +98025,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/subagent-ledger",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/subagent-ledger",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "aca61c80948543c131c87a9b51ae00167639d48d",
       "name": "subagent-ledger",
       "description": "Shows each subagent of the session with its turns, time, model and tokens, the costliest first, yellow while it runs and green once it answered, and marks one that passed the token limit.",
@@ -98116,7 +98116,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -98127,7 +98127,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:plugins/task-poke",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "plugins/task-poke",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "e14dd9a86cc4ad10b748ada99af1c4e5848d009c",
       "name": "task-poke",
       "description": "Submits a continue prompt while the task list has unfinished tasks, at most 99 times in a row by default, and turns the task tools on for every model unless CLAUDE_CODE_ENABLE_TODO_TOOLS is set.",
@@ -98230,7 +98230,7 @@
       ],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -98241,7 +98241,7 @@
       "id": "KilimcininKorOglu/claude-code-mods:templates/mod",
       "repo": "KilimcininKorOglu/claude-code-mods",
       "path": "templates/mod",
-      "sourceCommit": "247d7a1397c5cf4fc0c851f0f55065610f9ff6d7",
+      "sourceCommit": "b5919fdd0dd5e72b1f3521b01ef6e09bcbf4d97d",
       "sourceTree": "25b2a5e4d30fb188c110d184f2a34003c9131bad",
       "name": "MOD_NAME",
       "description": "MOD_DESCRIPTION",
@@ -98286,7 +98286,7 @@
       "sees": [],
       "draws": [],
       "stars": 15,
-      "pushedAt": "2026-12-26T12:58:31Z",
+      "pushedAt": "2026-12-28T06:38:44Z",
       "createdAt": "2026-09-18T16:50:16Z",
       "license": "MIT",
       "archived": false,
@@ -113044,8 +113044,8 @@
       "id": "vadympetryshyn/effort-pilot:plugin",
       "repo": "vadympetryshyn/effort-pilot",
       "path": "plugin",
-      "sourceCommit": "ad2f47f9c72f2e83c05806624b718e18b94882f2",
-      "sourceTree": "f38c2e19beabd7d318a08cb77dff635a5c8ac521",
+      "sourceCommit": "3f5824f51b4452b67b67588efd0b13ce922173cc",
+      "sourceTree": "238b85078206b5e7455653bc27b107b71d4fb995",
       "name": "effort-pilot",
       "description": "The right reasoning effort for every turn: plans high, building medium, questions low, picked by a Haiku classifier. Switch the model or the effort by saying it (\"switch me to Sonnet at medium\"). The model is never changed unless you ask for one or set a plan-mode model, and the prompt cache is kept: where effort is a whole-request setting (Claude 4.x, Fable 5, or Bedrock and Vertex before Claude Code 2.1.347), it stands aside.",
       "author": "Vadym Petryshyn",
@@ -113245,7 +113245,7 @@
         "AbovePrompt"
       ],
       "stars": 11,
-      "pushedAt": "2026-12-27T03:03:02Z",
+      "pushedAt": "2026-12-28T03:01:34Z",
       "createdAt": "2026-11-02T17:19:28Z",
       "license": "MIT",
       "archived": false,
@@ -116201,8 +116201,8 @@
       "id": "mmurakaru/cueloop:.",
       "repo": "mmurakaru/cueloop",
       "path": ".",
-      "sourceCommit": "9e1e591354630ec953b2804dba255a6ed87f9f27",
-      "sourceTree": "ff39cd3546a73a1fb4ee0e4a1f2955111738c3a0",
+      "sourceCommit": "67610f0bf18a7e2c81a1826ca3130e113cee6995",
+      "sourceTree": "76c6e57bb511859f5c21ca16b7358647b70503cd",
       "name": "cueloop",
       "description": "Claude Mod for cueloop Threads: plan, reply, prototype, diff, review, and refine",
       "author": "cueloop",
@@ -116272,7 +116272,7 @@
       ],
       "draws": [],
       "stars": 10,
-      "pushedAt": "2026-12-27T14:22:48Z",
+      "pushedAt": "2026-12-28T07:41:49Z",
       "createdAt": "2026-07-26T09:42:47Z",
       "license": "Apache-2.0",
       "archived": false,
@@ -140674,8 +140674,8 @@
       "id": "SummerRiversound/review-inbox:.",
       "repo": "SummerRiversound/review-inbox",
       "path": ".",
-      "sourceCommit": "be7a783f95ed1731b337ebac294f595f0b3c23ef",
-      "sourceTree": "68b05a4eb135d29bb24f1e4420b4f5e6398e22c6",
+      "sourceCommit": "a282175a394a56080d73e55b2c8e9339640b5f77",
+      "sourceTree": "8f3095d20957986a6933a1e60f1d4a7b09c830df",
       "name": "review-inbox",
       "description": "Review GitHub pull requests while you code: Claude can review each one for you as your pending review and summarizes it, with your own PRs and issues in a drawer",
       "author": "SummerRiversound",
@@ -140849,7 +140849,7 @@
         "Pane"
       ],
       "stars": 10,
-      "pushedAt": "2026-12-24T05:13:17Z",
+      "pushedAt": "2026-12-28T05:57:52Z",
       "createdAt": "2026-10-07T04:40:05Z",
       "license": "MIT",
       "archived": false,
@@ -161023,7 +161023,7 @@
       "id": "sxhmilyoyo/sundayhao-plugins:debrief",
       "repo": "sxhmilyoyo/sundayhao-plugins",
       "path": "debrief",
-      "sourceCommit": "7f2a1ef0078cb04ce5a3009023f6423c63fed9d3",
+      "sourceCommit": "ff420368b1b362a6e5c2ebc894dbca9ba9d5d401",
       "sourceTree": "d5005d82c8356bcf3e4a4e587c76196fc860727c",
       "name": "debrief",
       "description": "A debrief block closes substantial turns; the band above the prompt draws the latest one as a card, with Copy and Pin, and a \"me, on your word\" step is a draft prompt.",
@@ -161111,7 +161111,7 @@
         "AbovePrompt"
       ],
       "stars": 8,
-      "pushedAt": "2026-12-27T04:22:22Z",
+      "pushedAt": "2026-12-28T05:58:02Z",
       "createdAt": "2026-01-19T05:53:07Z",
       "license": "Apache-2.0",
       "archived": false,
@@ -238226,7 +238226,7 @@
         "Pane"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -238318,7 +238318,7 @@
         "AbovePrompt"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -238405,7 +238405,7 @@
         "Pane"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -238555,7 +238555,7 @@
         "Pane"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -238636,7 +238636,7 @@
         "Pane"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -238732,7 +238732,7 @@
         "PromptHint"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -238821,7 +238821,7 @@
         "AbovePrompt"
       ],
       "stars": 4,
-      "pushedAt": "2026-12-26T23:57:06Z",
+      "pushedAt": "2026-12-28T04:01:14Z",
       "createdAt": "2026-10-10T13:00:41Z",
       "license": "MIT",
       "archived": false,
@@ -271540,7 +271540,7 @@
       ],
       "draws": [],
       "stars": 4,
-      "pushedAt": "2026-12-25T20:39:16Z",
+      "pushedAt": "2026-12-28T07:46:23Z",
       "createdAt": "2026-03-21T07:01:57Z",
       "license": "MIT",
       "archived": false,
@@ -302956,6 +302956,174 @@
       "directory": null
     },
     {
+      "id": "ImpGangBoss/wavedeck:.",
+      "repo": "ImpGangBoss/wavedeck",
+      "path": ".",
+      "sourceCommit": "4aa9be2e184546bd8a95080ee0bc19950965a42e",
+      "sourceTree": "439ebd206ea6f15719ca8aee168392b346a407fb",
+      "name": "wavedeck",
+      "description": "Know whether your Claude limit lasts until its reset, and when Claude is waiting for you: a live pane beside your chat with context, limits, agents, permission checks, git and the computer, in the terminal and the desktop app",
+      "author": "Vitalii Boiko",
+      "homepage": "https://github.com/ImpGangBoss/wavedeck",
+      "url": "https://github.com/ImpGangBoss/wavedeck",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.end",
+          "matcher": {}
+        },
+        {
+          "event": "session.measure",
+          "matcher": {}
+        },
+        {
+          "event": "session.compact",
+          "matcher": {}
+        },
+        {
+          "event": "session.state",
+          "matcher": {}
+        },
+        {
+          "event": "turn.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.step",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "tool.check",
+          "matcher": {}
+        },
+        {
+          "event": "tool.call",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "wavedeck"
+          }
+        },
+        {
+          "event": "tool.call",
+          "matcher": {
+            "tool": "Bash|PowerShell"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {}
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "?"
+          }
+        }
+      ],
+      "calls": [
+        "$.agent.list",
+        "$.audio.play",
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.process.hookEnv",
+        "$.process.run",
+        "$.session.info",
+        "$.session.surfaces",
+        "$.session.usage",
+        "$.state.get",
+        "$.state.set",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.invalidate",
+        "$.ui.log",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.status"
+      ],
+      "surfaceModules": [
+        "hooks/cards/clock.tsx",
+        "hooks/clock.tsx",
+        "hooks/gauge.tsx",
+        "hooks/lane.tsx",
+        "hooks/reveal.tsx",
+        "hooks/sign.tsx",
+        "hooks/surge.tsx",
+        "hooks/wave.tsx"
+      ],
+      "validate": {
+        "status": "passed",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "wavedeck",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "reads env vars",
+          "reads machine details",
+          "reads mod state",
+          "plays audio",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [
+        "compaction",
+        "every tool call",
+        "Bash|PowerShell calls"
+      ],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 3,
+      "pushedAt": "2026-12-27T20:25:52Z",
+      "createdAt": "2026-12-17T21:07:17Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
       "id": "isandrel/redact-restore:.",
       "repo": "isandrel/redact-restore",
       "path": ".",
@@ -305922,8 +306090,8 @@
       "id": "just-every/12ui-plugin:.",
       "repo": "just-every/12ui-plugin",
       "path": ".",
-      "sourceCommit": "7102d861c0d1789381ba3fb2a100ed2952a1c720",
-      "sourceTree": "dad95ea3a5bc4a2a3f6a55991f157f3105461fa3",
+      "sourceCommit": "68859053c0b994d44994b9c081599d10fd91194a",
+      "sourceTree": "34949ec1b4928c2d02ecfcb8310a844c7f6d94de",
       "name": "12ui-design",
       "description": "Draft interface options with 12ui in Claude Code, choose an image, and turn it into editable code. Open the Design workspace on request to explore and edit options.",
       "author": "12ui",
@@ -306018,7 +306186,7 @@
         "AbovePrompt"
       ],
       "stars": 3,
-      "pushedAt": "2026-12-24T08:55:21Z",
+      "pushedAt": "2026-12-28T05:49:36Z",
       "createdAt": "2026-08-14T01:00:20Z",
       "license": "MIT",
       "archived": false,
@@ -306029,7 +306197,7 @@
       "id": "kadaliao/claude-mods:ambience",
       "repo": "kadaliao/claude-mods",
       "path": "ambience",
-      "sourceCommit": "c9b9850e3f836fbd570ab1d7de13fdb10254486f",
+      "sourceCommit": "b65405da04a2c9d923da464bc86b07e4f8a5df14",
       "sourceTree": "88be5ad37c47ae09c2afd83cf9cb219fc45fc836",
       "name": "ambience",
       "description": "Sounds for what Claude does (commands, edits, tests, commits, a finished turn), a notification after a long turn, and a live tally of the turn's work under the prompt",
@@ -306121,7 +306289,7 @@
       ],
       "draws": [],
       "stars": 3,
-      "pushedAt": "2026-12-24T05:45:02Z",
+      "pushedAt": "2026-12-28T08:02:57Z",
       "createdAt": "2026-10-13T07:54:24Z",
       "license": "MIT",
       "archived": false,
@@ -306132,8 +306300,8 @@
       "id": "kadaliao/claude-mods:danmaku",
       "repo": "kadaliao/claude-mods",
       "path": "danmaku",
-      "sourceCommit": "c9b9850e3f836fbd570ab1d7de13fdb10254486f",
-      "sourceTree": "7f9dcf0e641e7b59a8a82fcdfa648610d09086ac",
+      "sourceCommit": "b65405da04a2c9d923da464bc86b07e4f8a5df14",
+      "sourceTree": "2e0aa1de30cff2f6a5d0693d89546bd7b9adc906",
       "name": "danmaku",
       "description": "Bilibili-style bullet comments that fly across a few lanes above the prompt as Claude works: heckles about what it does, philosophers' lines that fit the moment, or philosophers heckling it, in Chinese, English or both",
       "author": "kadaliao",
@@ -306203,7 +306371,7 @@
         "hooks/screen.tsx"
       ],
       "validate": {
-        "status": "warnings",
+        "status": "passed",
         "claudeVersion": "2.1.358",
         "errors": []
       },
@@ -306240,7 +306408,7 @@
         "AbovePrompt"
       ],
       "stars": 3,
-      "pushedAt": "2026-12-24T05:45:02Z",
+      "pushedAt": "2026-12-28T08:02:57Z",
       "createdAt": "2026-10-13T07:54:24Z",
       "license": "MIT",
       "archived": false,
@@ -306251,8 +306419,8 @@
       "id": "kadaliao/claude-mods:open-file",
       "repo": "kadaliao/claude-mods",
       "path": "open-file",
-      "sourceCommit": "c9b9850e3f836fbd570ab1d7de13fdb10254486f",
-      "sourceTree": "3d1f994a739968c92b7950a93f0e8e13d74be87b",
+      "sourceCommit": "b65405da04a2c9d923da464bc86b07e4f8a5df14",
+      "sourceTree": "f16df697be532f70508e6a7e98ffc42c7ec006e4",
       "name": "open-file",
       "description": "Click a file path in Claude's replies to open the file in a pane on the right, one tab per file, scrolled to the line the path names; a picture opens fitted to the pane, and turns with a click; owner/repo#123 links to the host the repository is on",
       "author": "kadaliao",
@@ -306314,7 +306482,7 @@
       ],
       "surfaceModules": [],
       "validate": {
-        "status": "warnings",
+        "status": "passed",
         "claudeVersion": "2.1.358",
         "errors": []
       },
@@ -306363,7 +306531,7 @@
         "Pane"
       ],
       "stars": 3,
-      "pushedAt": "2026-12-24T05:45:02Z",
+      "pushedAt": "2026-12-28T08:02:57Z",
       "createdAt": "2026-10-13T07:54:24Z",
       "license": "MIT",
       "archived": false,
@@ -306374,8 +306542,8 @@
       "id": "kadaliao/claude-mods:peek",
       "repo": "kadaliao/claude-mods",
       "path": "peek",
-      "sourceCommit": "c9b9850e3f836fbd570ab1d7de13fdb10254486f",
-      "sourceTree": "aa05ddd491f438e6df856c8dda51d244082b9104",
+      "sourceCommit": "b65405da04a2c9d923da464bc86b07e4f8a5df14",
+      "sourceTree": "0cf827f6a931672f9f554fae372e9de1f2c9162d",
       "name": "peek",
       "description": "Deprecated: Claude Code 2.1.353 and later draws image thumbnails itself in fullscreen. See the pictures Claude looks at: under each Read or screenshot in the conversation, and under each prompt you paste a picture into, a small thumbnail, large under ctrl+o or with a click on its zoom button in fullscreen, drawn with the terminal's own pictures",
       "author": "kadaliao",
@@ -306453,7 +306621,7 @@
       ],
       "surfaceModules": [],
       "validate": {
-        "status": "warnings",
+        "status": "passed",
         "claudeVersion": "2.1.358",
         "errors": []
       },
@@ -306491,7 +306659,7 @@
         "ToolGroup"
       ],
       "stars": 3,
-      "pushedAt": "2026-12-24T05:45:02Z",
+      "pushedAt": "2026-12-28T08:02:57Z",
       "createdAt": "2026-10-13T07:54:24Z",
       "license": "MIT",
       "archived": false,
@@ -306502,7 +306670,7 @@
       "id": "kadaliao/claude-mods:prompt-en",
       "repo": "kadaliao/claude-mods",
       "path": "prompt-en",
-      "sourceCommit": "c9b9850e3f836fbd570ab1d7de13fdb10254486f",
+      "sourceCommit": "b65405da04a2c9d923da464bc86b07e4f8a5df14",
       "sourceTree": "ff919e14618542146a89840fca4308d6702bf890",
       "name": "prompt-en",
       "description": "English under each prompt: a translation when you write in another language, corrections or other ways to say it when you write in English, and a vocabulary book to review them, in the terminal or on your phone. Or the same in Japanese",
@@ -306623,7 +306791,7 @@
         "UserMessage"
       ],
       "stars": 3,
-      "pushedAt": "2026-12-24T05:45:02Z",
+      "pushedAt": "2026-12-28T08:02:57Z",
       "createdAt": "2026-10-13T07:54:24Z",
       "license": "MIT",
       "archived": false,
@@ -306634,8 +306802,8 @@
       "id": "kadaliao/claude-mods:statusline",
       "repo": "kadaliao/claude-mods",
       "path": "statusline",
-      "sourceCommit": "c9b9850e3f836fbd570ab1d7de13fdb10254486f",
-      "sourceTree": "09ea851f10d4f99f23383fa01ac8cf3772ac2143",
+      "sourceCommit": "b65405da04a2c9d923da464bc86b07e4f8a5df14",
+      "sourceTree": "8a4e129ad1967ff3b08854be7d57d3fece1b39c2",
       "name": "statusline",
       "description": "A two-row status band: model, folder, git branch, context window, tokens, cache rate, API cost, tokens/s and TTFT",
       "author": "kadaliao",
@@ -306710,7 +306878,7 @@
       ],
       "surfaceModules": [],
       "validate": {
-        "status": "warnings",
+        "status": "passed",
         "claudeVersion": "2.1.358",
         "errors": []
       },
@@ -306748,7 +306916,7 @@
         "AbovePrompt"
       ],
       "stars": 3,
-      "pushedAt": "2026-12-24T05:45:02Z",
+      "pushedAt": "2026-12-28T08:02:57Z",
       "createdAt": "2026-10-13T07:54:24Z",
       "license": "MIT",
       "archived": false,
@@ -385523,7 +385691,7 @@
         "Pane"
       ],
       "stars": 2,
-      "pushedAt": "2026-12-27T03:23:19Z",
+      "pushedAt": "2026-12-28T03:24:46Z",
       "createdAt": "2026-10-06T11:37:22Z",
       "license": "NOASSERTION",
       "archived": false,
@@ -385860,7 +386028,7 @@
         "Pane"
       ],
       "stars": 2,
-      "pushedAt": "2026-12-27T03:23:19Z",
+      "pushedAt": "2026-12-28T03:24:46Z",
       "createdAt": "2026-10-06T11:37:22Z",
       "license": "NOASSERTION",
       "archived": false,
@@ -567182,8 +567350,8 @@
       "id": "Gary0302/connect:.",
       "repo": "Gary0302/connect",
       "path": ".",
-      "sourceCommit": "3a29c18f4a9d5ff87bd8c41b80bafcd99c0940eb",
-      "sourceTree": "1aca63a30626efde6e586b3afcf559daa9971ade",
+      "sourceCommit": "ba5aafcb07195ef130c00ea85113f76a4b5bdde5",
+      "sourceTree": "5322d5181fdc915ba13e17fe1ef0699f85216632",
       "name": "connect",
       "description": "Talk to OpenAI Codex, and the Antigravity CLI, from inside Claude Code. Persistent threads on a shared Codex daemon, with cost-aware routing.",
       "author": "Gary",
@@ -567253,7 +567421,7 @@
       ],
       "draws": [],
       "stars": 1,
-      "pushedAt": "2026-10-19T07:11:15Z",
+      "pushedAt": "2026-12-28T03:20:11Z",
       "createdAt": "2026-09-30T21:05:20Z",
       "license": "MIT",
       "archived": false,
@@ -587950,7 +588118,7 @@
         "Pane"
       ],
       "stars": 1,
-      "pushedAt": "2026-12-26T16:02:30Z",
+      "pushedAt": "2026-12-28T06:53:13Z",
       "createdAt": "2026-10-11T18:27:59Z",
       "license": "MIT",
       "archived": false,
@@ -639020,6 +639188,103 @@
       "directory": null
     },
     {
+      "id": "pawanptu/dev-decide:plugin-graph",
+      "repo": "pawanptu/dev-decide",
+      "path": "plugin-graph",
+      "sourceCommit": "6b8a5e1511d6185be67da028e3f12e5f2d4b5bf9",
+      "sourceTree": "5807632185fee1cf70936ab3422c279925c7561a",
+      "name": "dev-decide-graph",
+      "description": "A side panel with dev-decide's decision graph: which agent or skill was suggested for which kind of task, what Claude really used, and how long each step took. Open it with /dev-decide-graph.",
+      "author": "pawanptu",
+      "homepage": "https://github.com/pawanptu/dev-decide",
+      "url": "https://github.com/pawanptu/dev-decide/tree/main/plugin-graph",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "dev-decide-graph"
+          }
+        },
+        {
+          "event": "ui.close",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane",
+            "requestId": "dev-decide-graph"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.config.list",
+        "$.http.fetch",
+        "$.process.run",
+        "$.session.root",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "dev-decide",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 3,
+        "name": "network",
+        "labels": [
+          "network",
+          "runs processes",
+          "reads settings",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "Pane"
+      ],
+      "stars": 1,
+      "pushedAt": "2026-10-31T10:49:11Z",
+      "createdAt": "2026-10-24T16:50:23Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
       "id": "pazimor/marketplace:plugins/agents-info",
       "repo": "pazimor/marketplace",
       "path": "plugins/agents-info",
@@ -673787,7 +674052,7 @@
         "AbovePrompt"
       ],
       "stars": 1,
-      "pushedAt": "2026-10-17T20:56:04Z",
+      "pushedAt": "2026-12-28T08:03:45Z",
       "createdAt": "2026-10-17T17:50:02Z",
       "license": "MIT",
       "archived": false,
@@ -814471,8 +814736,8 @@
       "id": "cesarnml/atlas-bar:mod",
       "repo": "cesarnml/atlas-bar",
       "path": "mod",
-      "sourceCommit": "80a03ae99d123fddb1c6ade42d1a193b6cd550a5",
-      "sourceTree": "e40286b47881c65eefb7e877db43820c7520a64f",
+      "sourceCommit": "6f50e9cf41a97e3bcdc9157476ce6cbecf4f6541",
+      "sourceTree": "6c845a0ca6f73cb4a31bc5ad32721a8a35e256ae",
       "name": "atlas-bar",
       "description": "A usage bar for the Claude desktop app: context, the 5-hour limit and the weekly limit in one slim row above the prompt, with Atlas carrying the weight.",
       "author": "CesarNML",
@@ -814526,9 +814791,9 @@
           }
         },
         {
-          "event": "session.end",
+          "event": "ui.render",
           "matcher": {
-            "reason": "clear"
+            "component": "CommandOutput"
           }
         },
         {
@@ -814544,6 +814809,9 @@
         "$.clock.now",
         "$.command.register",
         "$.process.run",
+        "$.prompt.fill",
+        "$.prompt.read",
+        "$.session.id",
         "$.session.messages",
         "$.session.surfaces",
         "$.session.usage",
@@ -814578,8 +814846,10 @@
         "name": "writes or runs",
         "labels": [
           "runs processes",
+          "writes the prompt box",
           "reads settings",
           "reads the transcript",
+          "reads the prompt box",
           "reads mod state",
           "persists state",
           "draws"
@@ -814589,10 +814859,11 @@
         "compaction"
       ],
       "draws": [
+        "CommandOutput",
         "AbovePrompt"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-27T13:43:09Z",
+      "pushedAt": "2026-12-28T06:28:24Z",
       "createdAt": "2026-12-24T01:20:25Z",
       "license": "MIT",
       "archived": false,
@@ -847163,8 +847434,8 @@
       "id": "dathdka/claude-code-progess-mod:.",
       "repo": "dathdka/claude-code-progess-mod",
       "path": ".",
-      "sourceCommit": "90c4398656bd231dcf39b694cefa106f4c8f159c",
-      "sourceTree": "e28a8c806b274778cb533321a556f59849518812",
+      "sourceCommit": "81b1f0c6a30a360e6ca972e6256c30f6f9a50772",
+      "sourceTree": "5e18afb8a5c9174969780e0a90c78fe5d5be31f4",
       "name": "task-progress",
       "description": "Pane tracking the session's todo/task list with a progress bar and a citadel scene whose windows light as tasks finish",
       "author": null,
@@ -847498,7 +847769,7 @@
         "AbovePrompt"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-25T10:41:31Z",
+      "pushedAt": "2026-12-28T07:07:59Z",
       "createdAt": "2026-10-14T06:52:42Z",
       "license": null,
       "archived": false,
@@ -949992,6 +950263,86 @@
       "directory": null
     },
     {
+      "id": "hs-shell/dotbugi-mcp:plugin",
+      "repo": "hs-shell/dotbugi-mcp",
+      "path": "plugin",
+      "sourceCommit": "2b301c9b99bbb3a23088c99995384409fabc446d",
+      "sourceTree": "bdbb79268040b46dee12aa52cb8e31e6db149b0f",
+      "name": "dotbugi",
+      "description": "한성대학교 LMS(learn.hansung.ac.kr) MCP 서버와 입력창 위 STT 진행률 표시",
+      "author": "6-keem",
+      "homepage": "https://github.com/hs-shell/dotbugi-mcp#readme",
+      "url": "https://github.com/hs-shell/dotbugi-mcp/tree/main/plugin",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.tsx"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.every",
+        "$.clock.now",
+        "$.env.get",
+        "$.fs.read",
+        "$.state.get",
+        "$.state.set",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "dotbugi",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "reads files",
+          "reads env vars",
+          "reads mod state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-23T03:49:01Z",
+      "createdAt": "2026-10-23T18:16:40Z",
+      "license": "Apache-2.0",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
       "id": "hu-ghazal/Ghazal-Dev-Tools:adaptive-effort",
       "repo": "hu-ghazal/Ghazal-Dev-Tools",
       "path": "adaptive-effort",
@@ -960513,9 +960864,11 @@
         "client/tasks.ts"
       ],
       "validate": {
-        "status": "warnings",
+        "status": "unknown",
         "claudeVersion": "2.1.358",
-        "errors": []
+        "errors": [
+          "Not found in this scan; retained pending weekly retirement review."
+        ]
       },
       "marketplaces": [
         {
@@ -960579,6 +960932,180 @@
       "archived": false,
       "defaultBranch": "main",
       "duplicateOf": "sergeiware/beads-ui:plugins/beads-ui",
+      "directory": null,
+      "lastKnownValidate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      }
+    },
+    {
+      "id": "iconosys/beads-ui:plugins/magist",
+      "repo": "iconosys/beads-ui",
+      "path": "plugins/magist",
+      "sourceCommit": "154b704aa3b2976a5c63fef9f466231511b7bf61",
+      "sourceTree": "0302eadb511eb995bece9045cead71030c58946a",
+      "name": "magist",
+      "description": "A Beads task board for the Claude Code TUI: /show-magist opens a pane over the Beads store the session's work lives in, and a band above the prompt counts the session's tasks.",
+      "author": "Sergei Wallace",
+      "homepage": "https://github.com/iconosys/beads-ui",
+      "url": "https://github.com/iconosys/beads-ui/tree/main/plugins/magist",
+      "kind": "duplicate",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "show-magist|bu"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {
+            "id": "beads|beads-confirm"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {
+            "requestId": "beads"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.info",
+        "$.settings.read",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.focus",
+        "$.ui.invalidate",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "client/hello.ts",
+        "client/tasks.ts"
+      ],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "magist",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/magist/core/src/config.ts",
+                "line": 110
+              },
+              {
+                "file": "plugins/magist/core/src/cost.ts",
+                "line": 138
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 139
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 143
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-28T08:10:28Z",
+      "createdAt": "2026-10-14T23:09:52Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "duplicateOf": "sergeiware/magist:plugins/magist",
       "directory": null
     },
     {
@@ -979074,7 +979601,7 @@
         "SessionMode"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-27T01:19:34Z",
+      "pushedAt": "2026-12-28T06:12:48Z",
       "createdAt": "2026-10-10T10:48:59Z",
       "license": "CC0-1.0",
       "archived": false,
@@ -979302,7 +979829,7 @@
         "SessionMode"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-27T01:19:34Z",
+      "pushedAt": "2026-12-28T06:12:48Z",
       "createdAt": "2026-10-10T10:48:59Z",
       "license": "CC0-1.0",
       "archived": false,
@@ -1020919,8 +1021446,8 @@
       "id": "KBYSHanahira/ClaudeHanahiraUI:.",
       "repo": "KBYSHanahira/ClaudeHanahiraUI",
       "path": ".",
-      "sourceCommit": "b63877bdd2e885ea4849579a7a6c5e2b0740ee39",
-      "sourceTree": "93f2d4bcb35a7d77478b4e99959b57bb4d0cf220",
+      "sourceCommit": "b5a3739c7e297e900bd9f3336ba343ae20dd4ac5",
+      "sourceTree": "1e677030db38c6db656dda92abde400d6ba7be94",
       "name": "hanahira-claude-ui",
       "description": "Hanahira UI: a status band above the prompt (context, limits, spend, tokens per second, agents)",
       "author": "Hanahira",
@@ -1020976,13 +1021503,7 @@
         {
           "event": "tool.call",
           "matcher": {
-            "tool": "Bash"
-          }
-        },
-        {
-          "event": "tool.call",
-          "matcher": {
-            "tool": "Monitor"
+            "tool": "Bash|Monitor|mcp__terminal__run_in_terminal"
           }
         },
         {
@@ -1021093,11 +1021614,19 @@
               },
               {
                 "file": "hooks/guard.ts",
-                "line": 137
+                "line": 151
               },
               {
                 "file": "hooks/guard.ts",
-                "line": 148
+                "line": 162
+              },
+              {
+                "file": "hooks/mode.ts",
+                "line": 189
+              },
+              {
+                "file": "hooks/mode.ts",
+                "line": 381
               }
             ]
           }
@@ -1021123,8 +1021652,7 @@
         "compaction",
         "Skill calls",
         "subagent spawns",
-        "Bash calls",
-        "Monitor calls",
+        "Bash|Monitor|mcp__terminal__run_in_terminal calls",
         "every tool call"
       ],
       "draws": [
@@ -1021135,7 +1021663,7 @@
         "Pane"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-25T01:44:56Z",
+      "pushedAt": "2026-12-28T07:47:14Z",
       "createdAt": "2026-10-15T08:36:32Z",
       "license": "NOASSERTION",
       "archived": false,
@@ -1247459,9 +1247987,11 @@
         "client/tasks.ts"
       ],
       "validate": {
-        "status": "warnings",
+        "status": "unknown",
         "claudeVersion": "2.1.358",
-        "errors": []
+        "errors": [
+          "Not found in this scan; retained pending weekly retirement review."
+        ]
       },
       "marketplaces": [
         {
@@ -1247525,6 +1248055,180 @@
       "archived": false,
       "defaultBranch": "main",
       "duplicateOf": "sergeiware/beads-ui:plugins/beads-ui",
+      "directory": null,
+      "lastKnownValidate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      }
+    },
+    {
+      "id": "sergeiwallace/beads-ui:plugins/magist",
+      "repo": "sergeiwallace/beads-ui",
+      "path": "plugins/magist",
+      "sourceCommit": "154b704aa3b2976a5c63fef9f466231511b7bf61",
+      "sourceTree": "0302eadb511eb995bece9045cead71030c58946a",
+      "name": "magist",
+      "description": "A Beads task board for the Claude Code TUI: /show-magist opens a pane over the Beads store the session's work lives in, and a band above the prompt counts the session's tasks.",
+      "author": "Sergei Wallace",
+      "homepage": "https://github.com/sergeiwallace/beads-ui",
+      "url": "https://github.com/sergeiwallace/beads-ui/tree/main/plugins/magist",
+      "kind": "duplicate",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "show-magist|bu"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {
+            "id": "beads|beads-confirm"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {
+            "requestId": "beads"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.info",
+        "$.settings.read",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.focus",
+        "$.ui.invalidate",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "client/hello.ts",
+        "client/tasks.ts"
+      ],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "magist",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/magist/core/src/config.ts",
+                "line": 110
+              },
+              {
+                "file": "plugins/magist/core/src/cost.ts",
+                "line": 138
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 139
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 143
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-28T08:10:28Z",
+      "createdAt": "2026-10-14T23:09:52Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "duplicateOf": "sergeiware/magist:plugins/magist",
       "directory": null
     },
     {
@@ -1247927,9 +1248631,11 @@
         "client/tasks.ts"
       ],
       "validate": {
-        "status": "warnings",
+        "status": "unknown",
         "claudeVersion": "2.1.358",
-        "errors": []
+        "errors": [
+          "Not found in this scan; retained pending weekly retirement review."
+        ]
       },
       "marketplaces": [
         {
@@ -1247992,6 +1248698,180 @@
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
+      "directory": null,
+      "lastKnownValidate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      }
+    },
+    {
+      "id": "sergeiware/beads-ui:plugins/magist",
+      "repo": "sergeiware/beads-ui",
+      "path": "plugins/magist",
+      "sourceCommit": "154b704aa3b2976a5c63fef9f466231511b7bf61",
+      "sourceTree": "0302eadb511eb995bece9045cead71030c58946a",
+      "name": "magist",
+      "description": "A Beads task board for the Claude Code TUI: /show-magist opens a pane over the Beads store the session's work lives in, and a band above the prompt counts the session's tasks.",
+      "author": "Sergei Wallace",
+      "homepage": "https://github.com/sergeiware/beads-ui",
+      "url": "https://github.com/sergeiware/beads-ui/tree/main/plugins/magist",
+      "kind": "duplicate",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "show-magist|bu"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {
+            "id": "beads|beads-confirm"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {
+            "requestId": "beads"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.info",
+        "$.settings.read",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.focus",
+        "$.ui.invalidate",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "client/hello.ts",
+        "client/tasks.ts"
+      ],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "magist",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/magist/core/src/config.ts",
+                "line": 110
+              },
+              {
+                "file": "plugins/magist/core/src/cost.ts",
+                "line": 138
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 139
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 143
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-28T08:10:28Z",
+      "createdAt": "2026-10-14T23:09:52Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "duplicateOf": "sergeiware/magist:plugins/magist",
       "directory": null
     },
     {
@@ -1248287,6 +1249167,174 @@
       "stars": 0,
       "pushedAt": "2026-12-26T16:00:20Z",
       "createdAt": "2026-10-14T23:09:57Z",
+      "license": "MIT",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
+    },
+    {
+      "id": "sergeiware/magist:plugins/magist",
+      "repo": "sergeiware/magist",
+      "path": "plugins/magist",
+      "sourceCommit": "154b704aa3b2976a5c63fef9f466231511b7bf61",
+      "sourceTree": "0302eadb511eb995bece9045cead71030c58946a",
+      "name": "magist",
+      "description": "A Beads task board for the Claude Code TUI: /show-magist opens a pane over the Beads store the session's work lives in, and a band above the prompt counts the session's tasks.",
+      "author": "Sergei Wallace",
+      "homepage": "https://github.com/sergeiware/magist",
+      "url": "https://github.com/sergeiware/magist/tree/main/plugins/magist",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./register.ts"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "show-magist|bu"
+          }
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "ui.close",
+          "matcher": {
+            "id": "beads|beads-confirm"
+          }
+        },
+        {
+          "event": "ui.focus",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AbovePrompt"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "Pane"
+          }
+        },
+        {
+          "event": "ui.message",
+          "matcher": {
+            "requestId": "beads"
+          }
+        },
+        {
+          "event": "ui.fault",
+          "matcher": {
+            "requestId": "beads"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.clock.every",
+        "$.clock.now",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.list",
+        "$.fs.read",
+        "$.fs.write",
+        "$.process.run",
+        "$.process.spawn",
+        "$.prompt.submit",
+        "$.session.cwd",
+        "$.session.info",
+        "$.settings.read",
+        "$.store.get",
+        "$.store.set",
+        "$.ui.close",
+        "$.ui.focus",
+        "$.ui.invalidate",
+        "$.ui.notify",
+        "$.ui.open",
+        "$.ui.resolve",
+        "$.ui.toast"
+      ],
+      "surfaceModules": [
+        "client/hello.ts",
+        "client/tasks.ts"
+      ],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "magist",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": [
+          {
+            "code": "ui-control-characters",
+            "message": "UI hook source contains control-character strings. Review any values passed to next() as rewritten props.text; the scanner does not trace whether these strings reach that call.",
+            "evidence": [
+              {
+                "file": "plugins/magist/core/src/config.ts",
+                "line": 110
+              },
+              {
+                "file": "plugins/magist/core/src/cost.ts",
+                "line": 138
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 139
+              },
+              {
+                "file": "plugins/magist/core/src/views/detail.ts",
+                "line": 143
+              }
+            ]
+          }
+        ]
+      },
+      "reach": {
+        "level": 2,
+        "name": "writes or runs",
+        "labels": [
+          "runs processes",
+          "writes files",
+          "drives Claude",
+          "reads files",
+          "reads env vars",
+          "reads settings",
+          "reads machine details",
+          "persists state",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AbovePrompt",
+        "Pane"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-28T08:10:28Z",
+      "createdAt": "2026-10-14T23:09:52Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
@@ -1278711,8 +1279759,8 @@
       "id": "StanislavKozachenko/claude-mods:plugins/ci-budget",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/ci-budget",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
-      "sourceTree": "67df971b415d997757774702dedf81f9777ff2b1",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
+      "sourceTree": "153b76523898bcefdb6d53809171691597ed722b",
       "name": "ci-budget",
       "description": "Keeps GitHub Actions spend in sight: the month's minutes and cost for the repo's organisation or account, GitHub budgets, cache and artifacts, risky workflows as they are written, and runs that hang",
       "author": "Stanislav Kozachenko",
@@ -1278734,7 +1279782,7 @@
         {
           "event": "tool.call",
           "matcher": {
-            "tool": "Bash"
+            "tool": "Bash|Monitor"
           }
         },
         {
@@ -1278748,6 +1279796,10 @@
           "matcher": {
             "tool": "Edit"
           }
+        },
+        {
+          "event": "session.load",
+          "matcher": {}
         },
         {
           "event": "command.run",
@@ -1278797,13 +1279849,13 @@
         ]
       },
       "sees": [
-        "Bash calls",
+        "Bash|Monitor calls",
         "Write calls",
         "Edit calls"
       ],
       "draws": [],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1278814,8 +1279866,8 @@
       "id": "StanislavKozachenko/claude-mods:plugins/context-bar",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/context-bar",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
-      "sourceTree": "86bf23a18b08f91ba848a25fe8c5e14100877c08",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
+      "sourceTree": "c0081ac585e2ee3f671e903a4c9920e85e0f9014",
       "name": "context-bar",
       "description": "Shows the context window as a stacked bar above the prompt, one colour per /context category; /context-bar toggles it",
       "author": "Stanislav Kozachenko",
@@ -1278901,7 +1279953,7 @@
         "AbovePrompt"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1278912,8 +1279964,8 @@
       "id": "StanislavKozachenko/claude-mods:plugins/guard",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/guard",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
-      "sourceTree": "ef7afc335688e1518e7687241052c2edb5869d98",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
+      "sourceTree": "0dec6534be981e5ac062f5ab895b487ef520c70d",
       "name": "guard",
       "description": "Blocks destructive shell commands and access to secret files before they run, in Bash and PowerShell, anywhere in a compound command",
       "author": "Stanislav Kozachenko",
@@ -1278935,7 +1279987,7 @@
         {
           "event": "tool.call",
           "matcher": {
-            "tool": "Bash"
+            "tool": "Bash|Monitor"
           }
         },
         {
@@ -1279003,7 +1280055,7 @@
         ]
       },
       "sees": [
-        "Bash calls",
+        "Bash|Monitor calls",
         "Read calls",
         "Edit calls",
         "Write calls",
@@ -1279012,7 +1280064,7 @@
       ],
       "draws": [],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1279023,7 +1280075,7 @@
       "id": "StanislavKozachenko/claude-mods:plugins/notify",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/notify",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
       "sourceTree": "d6200a23955cbe693cfb345cc1551a0bbbafd550",
       "name": "notify",
       "description": "Notifications that say what happened: a long turn finished (with its answer), a permission prompt or a question waiting, an Actions budget running low; on the desktop and, through Claude Code push, on your phone",
@@ -1279122,7 +1280174,7 @@
       ],
       "draws": [],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1279133,8 +1280185,8 @@
       "id": "StanislavKozachenko/claude-mods:plugins/redact",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/redact",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
-      "sourceTree": "8997baa34907eceb01a5a8d18c2ca9acb581ce72",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
+      "sourceTree": "2e1c5902291547f9c31a62a9a9a1a56296fbbca5",
       "name": "redact",
       "description": "Keeps secrets that tools print (keys, tokens, passwords, private keys) out of what the model reads and the next request sends",
       "author": "Stanislav Kozachenko",
@@ -1279154,6 +1280206,10 @@
           "matcher": {}
         },
         {
+          "event": "session.load",
+          "matcher": {}
+        },
+        {
           "event": "session.append",
           "matcher": {}
         },
@@ -1279165,6 +1280221,7 @@
         }
       ],
       "calls": [
+        "$.clock.after",
         "$.command.register",
         "$.state.get",
         "$.state.set",
@@ -1279193,7 +1280250,7 @@
       "sees": [],
       "draws": [],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1279204,7 +1280261,7 @@
       "id": "StanislavKozachenko/claude-mods:plugins/tint",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/tint",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
       "sourceTree": "74a2d09f1c3837a74bbcb2793bc27148ce8ed4f4",
       "name": "tint",
       "description": "Tints the desktop app's backdrop by project and branch: a calm hue of its own for each repository, a warning glow on main, release branches and production folders",
@@ -1279263,7 +1280320,7 @@
       "sees": [],
       "draws": [],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1279274,8 +1280331,8 @@
       "id": "StanislavKozachenko/claude-mods:plugins/turn-stats",
       "repo": "StanislavKozachenko/claude-mods",
       "path": "plugins/turn-stats",
-      "sourceCommit": "a480efb7926ef8e921b8dfb8965a2c4ec3acc014",
-      "sourceTree": "9f2be8b9d6e65c13fb66d61b4088979988c201fe",
+      "sourceCommit": "6e4e0907849edc80e15acd26d811aad15f7a75d2",
+      "sourceTree": "c680ecd525ad89f0d86988dc96d6bc5a76969d21",
       "name": "turn-stats",
       "description": "Adds what a turn did to its 'Worked for' line: tool calls by tool, failures, files changed and cost",
       "author": "Stanislav Kozachenko",
@@ -1279292,6 +1280349,10 @@
       "hooks": [
         {
           "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "session.load",
           "matcher": {}
         },
         {
@@ -1279353,7 +1280414,7 @@
         "TurnDuration"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-25T03:12:01Z",
+      "pushedAt": "2026-12-28T08:12:45Z",
       "createdAt": "2026-10-05T06:44:22Z",
       "license": "MIT",
       "archived": false,
@@ -1349148,7 +1350209,7 @@
         "Pane"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-22T20:12:10Z",
+      "pushedAt": "2026-12-28T06:07:24Z",
       "createdAt": "2026-06-05T07:30:58Z",
       "license": "MIT",
       "archived": false,
@@ -1349247,7 +1350308,7 @@
         "Pane"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-22T20:12:10Z",
+      "pushedAt": "2026-12-28T06:07:24Z",
       "createdAt": "2026-06-05T07:30:58Z",
       "license": "MIT",
       "archived": false,
@@ -1349355,7 +1350416,7 @@
         "Pane"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-22T20:12:10Z",
+      "pushedAt": "2026-12-28T06:07:24Z",
       "createdAt": "2026-06-05T07:30:58Z",
       "license": "MIT",
       "archived": false,
@@ -1349472,7 +1350533,7 @@
         "Pane"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-22T20:12:10Z",
+      "pushedAt": "2026-12-28T06:07:24Z",
       "createdAt": "2026-06-05T07:30:58Z",
       "license": "MIT",
       "archived": false,
@@ -1349576,7 +1350637,7 @@
         "Pane"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-22T20:12:10Z",
+      "pushedAt": "2026-12-28T06:07:24Z",
       "createdAt": "2026-06-05T07:30:58Z",
       "license": "MIT",
       "archived": false,
@@ -1392475,174 +1393536,6 @@
       "stars": 0,
       "pushedAt": "2026-10-22T01:18:26Z",
       "createdAt": "2026-10-22T01:09:55Z",
-      "license": "MIT",
-      "archived": false,
-      "defaultBranch": "main",
-      "directory": null
-    },
-    {
-      "id": "ImpGangBoss/wavedeck:.",
-      "repo": "ImpGangBoss/wavedeck",
-      "path": ".",
-      "sourceCommit": "4aa9be2e184546bd8a95080ee0bc19950965a42e",
-      "sourceTree": "439ebd206ea6f15719ca8aee168392b346a407fb",
-      "name": "wavedeck",
-      "description": "Know whether your Claude limit lasts until its reset, and when Claude is waiting for you: a live pane beside your chat with context, limits, agents, permission checks, git and the computer, in the terminal and the desktop app",
-      "author": "Vitalii Boiko",
-      "homepage": "https://github.com/ImpGangBoss/wavedeck",
-      "url": "https://github.com/ImpGangBoss/wavedeck",
-      "kind": "mod",
-      "hasManifest": true,
-      "modules": [
-        "./register.tsx"
-      ],
-      "footprint": {
-        "status": "reported"
-      },
-      "hooks": [
-        {
-          "event": "session.start",
-          "matcher": {}
-        },
-        {
-          "event": "session.end",
-          "matcher": {}
-        },
-        {
-          "event": "session.measure",
-          "matcher": {}
-        },
-        {
-          "event": "session.compact",
-          "matcher": {}
-        },
-        {
-          "event": "session.state",
-          "matcher": {}
-        },
-        {
-          "event": "turn.start",
-          "matcher": {}
-        },
-        {
-          "event": "turn.step",
-          "matcher": {}
-        },
-        {
-          "event": "turn.complete",
-          "matcher": {}
-        },
-        {
-          "event": "tool.check",
-          "matcher": {}
-        },
-        {
-          "event": "tool.call",
-          "matcher": {}
-        },
-        {
-          "event": "command.run",
-          "matcher": {
-            "command": "wavedeck"
-          }
-        },
-        {
-          "event": "tool.call",
-          "matcher": {
-            "tool": "Bash|PowerShell"
-          }
-        },
-        {
-          "event": "ui.message",
-          "matcher": {}
-        },
-        {
-          "event": "ui.fault",
-          "matcher": {}
-        },
-        {
-          "event": "ui.render",
-          "matcher": {
-            "component": "Pane",
-            "requestId": "?"
-          }
-        }
-      ],
-      "calls": [
-        "$.agent.list",
-        "$.audio.play",
-        "$.clock.after",
-        "$.clock.every",
-        "$.clock.now",
-        "$.command.register",
-        "$.process.hookEnv",
-        "$.process.run",
-        "$.session.info",
-        "$.session.surfaces",
-        "$.session.usage",
-        "$.state.get",
-        "$.state.set",
-        "$.store.get",
-        "$.store.set",
-        "$.ui.close",
-        "$.ui.invalidate",
-        "$.ui.log",
-        "$.ui.notify",
-        "$.ui.open",
-        "$.ui.resolve",
-        "$.ui.status"
-      ],
-      "surfaceModules": [
-        "hooks/cards/clock.tsx",
-        "hooks/clock.tsx",
-        "hooks/gauge.tsx",
-        "hooks/lane.tsx",
-        "hooks/reveal.tsx",
-        "hooks/sign.tsx",
-        "hooks/surge.tsx",
-        "hooks/wave.tsx"
-      ],
-      "validate": {
-        "status": "passed",
-        "claudeVersion": "2.1.358",
-        "errors": []
-      },
-      "marketplaces": [
-        {
-          "path": ".claude-plugin/marketplace.json",
-          "name": "wavedeck",
-          "status": "passed",
-          "errors": []
-        }
-      ],
-      "compatibility": {
-        "runtime": "not-tested",
-        "warnings": []
-      },
-      "reach": {
-        "level": 2,
-        "name": "writes or runs",
-        "labels": [
-          "runs processes",
-          "reads env vars",
-          "reads machine details",
-          "reads mod state",
-          "plays audio",
-          "persists state",
-          "draws"
-        ]
-      },
-      "sees": [
-        "compaction",
-        "every tool call",
-        "Bash|PowerShell calls"
-      ],
-      "draws": [
-        "Pane"
-      ],
-      "stars": 3,
-      "pushedAt": "2026-12-27T20:25:52Z",
-      "createdAt": "2026-12-17T21:07:17Z",
       "license": "MIT",
       "archived": false,
       "defaultBranch": "main",
