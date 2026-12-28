@@ -267,6 +267,8 @@ simota/claude-mods:mods/review-mods simota/claude-mods:mods/bug-review
 # localixai/plugins moved both plugins with their hooks unchanged at b7c6521.
 localixai/plugins:plugins/awake localixai/plugins:archive/awake
 localixai/plugins:plugins/localix-loop localixai/plugins:experimental/localix-loop
+# The author renamed the Beads UI repository and plugin to Magist in 5ca5773.
+sergeiware/beads-ui:plugins/beads-ui sergeiware/magist:plugins/magist
 # AFKSwitch moved from the root to the marketplace's plugin directory by d8e796d.
 augbastos/afkswitch:. augbastos/afkswitch:plugin
 # Both ship the subagent-rows plugin from m3l-groundwork.
