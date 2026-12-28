@@ -1196,6 +1196,7 @@
   "ImTotem--claude-code-mods--session-rail": {"id":"ImTotem/claude-code-mods:plugins/session-rail"},
   "ImTotem--claude-code-mods--todo-stack": {"id":"ImTotem/claude-code-mods:plugins/todo-stack"},
   "ImTotem--claude-code-mods--usage-rail": {"id":"ImTotem/claude-code-mods:plugins/usage-rail"},
+  "ImpGangBoss--wavedeck--wavedeck": {"id":"ImpGangBoss/wavedeck:.","indexed":true},
   "IndjiWR--auto-clear-context--auto-clear-context": {"id":"IndjiWR/auto-clear-context:mod"},
   "Intai--story-flow--story-flow": {"id":"Intai/story-flow:plugins/story-flow","indexed":true},
   "IntelliNorge--auto-model--auto-model": {"id":"IntelliNorge/auto-model:."},
