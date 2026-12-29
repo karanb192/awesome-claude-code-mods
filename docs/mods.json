@@ -1390275,6 +1390275,108 @@
       "archived": false,
       "defaultBranch": "main",
       "directory": null
+    },
+    {
+      "id": "Yeachan-Heo/oh-my-claudecode:.",
+      "repo": "Yeachan-Heo/oh-my-claudecode",
+      "path": ".",
+      "sourceCommit": "de08a313f6b4f57187a307ade260b7a240169434",
+      "sourceTree": "bcbff0fe6ded3c475ee66d0d5cfa406d8279fcb1",
+      "name": "oh-my-claudecode",
+      "description": "Multi-agent orchestration system for Claude Code",
+      "author": "oh-my-claudecode contributors",
+      "homepage": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "kind": "mod",
+      "hasManifest": true,
+      "modules": [
+        "./message-ref-ui.mjs"
+      ],
+      "footprint": {
+        "status": "reported"
+      },
+      "hooks": [
+        {
+          "event": "session.start",
+          "matcher": {}
+        },
+        {
+          "event": "turn.complete",
+          "matcher": {}
+        },
+        {
+          "event": "command.run",
+          "matcher": {
+            "command": "msg-id"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "AssistantMessage"
+          }
+        },
+        {
+          "event": "ui.render",
+          "matcher": {
+            "component": "ContextMenu"
+          }
+        }
+      ],
+      "calls": [
+        "$.clock.after",
+        "$.command.register",
+        "$.env.get",
+        "$.fs.read",
+        "$.fs.stat",
+        "$.prompt.fill",
+        "$.session.info",
+        "$.session.messages",
+        "$.ui.invalidate",
+        "$.ui.resolve"
+      ],
+      "surfaceModules": [],
+      "validate": {
+        "status": "warnings",
+        "claudeVersion": "2.1.358",
+        "errors": []
+      },
+      "marketplaces": [
+        {
+          "path": ".claude-plugin/marketplace.json",
+          "name": "omc",
+          "status": "passed",
+          "errors": []
+        }
+      ],
+      "compatibility": {
+        "runtime": "not-tested",
+        "warnings": []
+      },
+      "reach": {
+        "level": 1,
+        "name": "reads",
+        "labels": [
+          "writes the prompt box",
+          "reads files",
+          "reads env vars",
+          "reads machine details",
+          "reads the transcript",
+          "draws"
+        ]
+      },
+      "sees": [],
+      "draws": [
+        "AssistantMessage",
+        "ContextMenu"
+      ],
+      "stars": 41467,
+      "pushedAt": "2026-12-29T23:31:34Z",
+      "createdAt": "2026-01-09T03:36:29Z",
+      "license": "NOASSERTION",
+      "archived": false,
+      "defaultBranch": "main",
+      "directory": null
     }
   ]
 }
