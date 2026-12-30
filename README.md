@@ -47,6 +47,7 @@ Eight picks for everyday tasks. Check each mod's platform requirements and acces
 - [prompt-rail](https://github.com/oikon48/prompt-rail) - Adds a strip of past prompts to hover over and reread, with click-to-jump navigation in the terminal. [Demo](https://github.com/oikon48/prompt-rail/blob/main/docs/demo.gif).
 - [busy-clawd](https://github.com/samyin999/busy-clawd) - Shows Clawd acting out commands and edits beside the prompt. A tiny helper appears when a subagent starts. On Claude Code 2.1.334+, use a local session in the desktop Code tab or a fullscreen terminal at least 15 rows tall. [Access](https://mods.aidojo.si/mods/samyin999--busy-clawd--busy-clawd/). [Demo](https://github.com/samyin999/busy-clawd/blob/1b24a4048997bb7916dde8b11c4fc29436404312/docs/terminal.gif).
 - [lot-map](https://github.com/alexeyw/lot-map) - Draws a live map beside the chat where each tool call, model request and hook sends a pulse to one of ten stations, with a ring that fills as the context window does. The drawn map needs the desktop app or VS Code; a terminal shows the same activity as text. [Demo](https://github.com/alexeyw/lot-map/blob/main/docs/demo.gif).
+- [ReMynd](https://remyndai.com) - macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default.
 
 Flightdeck's README also links to this catalogue.
 
