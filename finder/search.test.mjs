@@ -1,10 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadSnapshot, buildIndex, search, getMod, InputError, MAX_LIMIT, REFRESH_AFTER_MS, MAX_STALE_MS } from './search.mjs'
 import { parseValidateOutput } from '../tools/parse.mjs'
 import { grade, visibility } from '../tools/grade.mjs'
@@ -343,6 +343,72 @@ test('a broken download never replaces a good cache, and with no cache it is an 
 })
 
 const published = fileURLToPath(new URL('../docs/mods.json', import.meta.url))
+
+test('auto serves the JS results without a usable module, strict Rust reports the failure', async t => {
+  const dir = cache(t)
+  for (const file of ['search.mjs', 'install.mjs']) copyFileSync(new URL(file, import.meta.url), join(dir, file))
+  const finder = await import(pathToFileURL(join(dir, 'search.mjs')))
+  const params = { query: 'cache', without: ['network'] }
+  const expected = search(buildIndex(DATA, {}, 'js'), params)
+  for (const broken of [false, true]) {
+    if (broken) writeFileSync(join(dir, 'engine.wasm'), 'incomplete')
+    const auto = finder.buildIndex(DATA, {}, 'auto')
+    assert.equal(auto.engine, 'js')
+    assert.deepEqual(finder.search(auto, params), expected)
+    assert.throws(() => finder.buildIndex(DATA, {}, 'rust'), broken ? WebAssembly.CompileError : { code: 'ENOENT' })
+  }
+  assert.throws(() => buildIndex(DATA, {}, 'invalid'), /MOD_FINDER_ENGINE/)
+})
+
+const needsRust = existsSync(new URL('./engine.wasm', import.meta.url)) ? false : 'build engine.wasm first'
+
+test('a query failure switches auto to JS for this snapshot only', { skip: needsRust }, t => {
+  const log = t.mock.method(Math, 'log', () => { throw new Error('scorer failed') })
+  const auto = buildIndex(DATA, {}, 'auto')
+  log.mock.restore()
+  assert.equal(auto.engine, 'rust')
+  const params = { query: 'review', limit: 2 }
+  assert.deepEqual(search(auto, params), search(buildIndex(DATA, {}, 'js'), params))
+  assert.equal(auto.engine, 'js')
+  assert.equal(buildIndex(DATA, {}, 'auto').engine, 'rust')
+})
+
+test('Rust and JS agree on complete pages, access holds and suggestions', { skip: needsRust }, () => {
+  const data = { ...DATA, mods: [...DATA.mods,
+    mod('x/repeat:cache', { description: 'cache cache meter', draws: ['cache'], directory: true }),
+    mod('x/hook:cache', { hooks: [{ event: 'tool.call', matcher: { tool: '?' } }] }),
+    mod('x/odd:cache', { reach: { level: 1, labels: ['other: $.unknown'] } }),
+    mod('x/partial:cache', { footprint: { status: 'unavailable' }, reach: { level: null, minimumLevel: 2 } }),
+    mod('x/builtin:cache', { kind: 'builtin', description: 'status-line costs', stars: 30 }),
+  ] }
+  const js = buildIndex(data, {}, 'js'), rust = buildIndex(data, {}, 'rust')
+  assert.equal(rust.engine, 'rust')
+  for (const query of ['', 'find a mod', 'PR', 'review reviews', 'pull-requests diff', 'CACHE meter',
+    'status line cost', 'monitor quota', 'cache unknown', 'pane', 'écho\ncache', 'zzzz']) {
+    for (const filter of [{}, { max_reach: 0 }, { max_reach: 1, include_unverified: true }, { max_reach: 2 },
+      { max_reach: 3 }, { without: ['network', 'every tool call'] }, { without: ['every prompt'], include_unverified: true },
+      { repo: 'H/PACK' }, { verified_only: true }, { in_anthropic_directory: true }]) {
+      let cursor = null
+      do {
+        const params = { query, ...filter, limit: 2, cursor }
+        const page = search(js, params)
+        assert.deepEqual(search(rust, params), page, JSON.stringify(params))
+        cursor = page.next_cursor
+      } while (cursor)
+    }
+  }
+  for (const id of ['i/copy:mods/review-desk', 'CACHE', 'x/missing:review']) assert.deepEqual(getMod(rust, id), getMod(js, id))
+})
+
+test('Rust and JS agree on the published snapshot', { skip: needsRust || !existsSync(published) }, () => {
+  const data = JSON.parse(readFileSync(published, 'utf8'))
+  const js = buildIndex(data, {}, 'js'), rust = buildIndex(data, {}, 'rust')
+  for (const params of [{ query: 'PR review', cursor: '20' }, { query: 'prompt cache monitor', without: ['network'] },
+    { query: 'cost tokens', max_reach: 1 }, { query: 'sound alert', without: ['every tool call'] },
+    { query: 'guard', max_reach: 3 }, { query: 'status line', verified_only: true }]) {
+    assert.deepEqual(search(rust, params), search(js, params), JSON.stringify(params))
+  }
+})
 
 test('answers from the published snapshot stay small', { skip: !existsSync(published) }, () => {
   const real = buildIndex(JSON.parse(readFileSync(published, 'utf8')))
