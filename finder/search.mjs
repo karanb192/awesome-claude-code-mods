@@ -203,23 +203,32 @@ export function buildIndex(data, revision = {}, engine = process.env.MOD_FINDER_
   const byLowerId = new Map(data.mods.map(m => [m.id.toLowerCase(), m]))
   if (!['auto', 'rust', 'js'].includes(engine)) throw new Error('MOD_FINDER_ENGINE must be auto, rust or js')
   const index = { data, revision, searchable, byId, byLowerId }
-  function useJS() {
+  function useJS(error) {
+    if (error && error.code !== 'ENOENT') index.fallbackError = error.message
     index.engine = 'js'
     index.match = jsIndex(searchable)
     return index
   }
   if (engine === 'js') return useJS()
-  try {
-    const match = rustIndex(searchable)
-    index.engine = 'rust'
-    index.match = engine === 'rust' ? match : (terms, keep) => {
-      try { return match(terms) } catch { return useJS().match(terms, keep) }
-    }
-    return index
-  } catch (error) {
+  let match
+  try { match = rustIndex(searchable) } catch (error) {
     if (engine === 'rust') throw error
-    return useJS()
+    return useJS(error)
   }
+  index.engine = 'rust'
+  index.match = (terms, keep) => {
+    try {
+      match ??= rustIndex(searchable)
+      return match(terms)
+    } catch (error) {
+      // A trap skips Rust destructors and can leave the instance borrowed.
+      // Strict mode reports this error and rebuilds on the next query.
+      match = null
+      if (engine === 'rust') throw error
+      return useJS(error).match(terms, keep)
+    }
+  }
+  return index
 }
 
 export function snapshotInfo(index) {

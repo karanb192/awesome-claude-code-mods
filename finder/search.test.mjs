@@ -354,6 +354,7 @@ test('auto serves the JS results without a usable module, strict Rust reports th
     if (broken) writeFileSync(join(dir, 'engine.wasm'), 'incomplete')
     const auto = finder.buildIndex(DATA, {}, 'auto')
     assert.equal(auto.engine, 'js')
+    assert.equal(Boolean(auto.fallbackError), broken)
     assert.deepEqual(finder.search(auto, params), expected)
     assert.throws(() => finder.buildIndex(DATA, {}, 'rust'), broken ? WebAssembly.CompileError : { code: 'ENOENT' })
   }
@@ -373,6 +374,16 @@ test('constructor is a search word and never switches the active engine', () => 
   }
 })
 
+test('strict Rust reports a scoring failure and rebuilds for the next query', { skip: needsRust }, t => {
+  const log = t.mock.method(Math, 'log', () => { throw new Error('scorer failed') })
+  const rust = buildIndex(DATA, {}, 'rust')
+  log.mock.restore()
+  const params = { query: 'review', without: ['network'] }
+  assert.throws(() => search(rust, params), /scorer failed/)
+  assert.deepEqual(search(rust, params), search(buildIndex(DATA, {}, 'js'), params))
+  assert.equal(rust.engine, 'rust')
+})
+
 test('a query failure switches auto to JS for this snapshot only', { skip: needsRust }, t => {
   const log = t.mock.method(Math, 'log', () => { throw new Error('scorer failed') })
   const auto = buildIndex(DATA, {}, 'auto')
@@ -381,6 +392,7 @@ test('a query failure switches auto to JS for this snapshot only', { skip: needs
   const params = { query: 'review', limit: 2 }
   assert.deepEqual(search(auto, params), search(buildIndex(DATA, {}, 'js'), params))
   assert.equal(auto.engine, 'js')
+  assert.equal(auto.fallbackError, 'scorer failed')
   assert.equal(buildIndex(DATA, {}, 'auto').engine, 'rust')
 })
 
