@@ -362,6 +362,17 @@ test('auto serves the JS results without a usable module, strict Rust reports th
 
 const needsRust = existsSync(new URL('./engine.wasm', import.meta.url)) ? false : 'build engine.wasm first'
 
+test('constructor is a search word and never switches the active engine', () => {
+  const data = { ...DATA, mods: [mod('a/tools:constructor')] }
+  for (const engine of needsRust ? ['js'] : ['js', 'rust', 'auto']) {
+    const ix = buildIndex(data, {}, engine)
+    const before = ix.engine
+    assert.deepEqual(ids(search(ix, { query: 'constructor' })), ['a/tools:constructor'])
+    assert.equal(search(ix, { query: 'constructor', repo: 'b/other' }).total, 0)
+    assert.equal(ix.engine, before)
+  }
+})
+
 test('a query failure switches auto to JS for this snapshot only', { skip: needsRust }, t => {
   const log = t.mock.method(Math, 'log', () => { throw new Error('scorer failed') })
   const auto = buildIndex(DATA, {}, 'auto')

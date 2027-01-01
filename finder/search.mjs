@@ -143,7 +143,16 @@ function jsIndex(mods) {
   const df = new Map()
   for (const doc of docs) for (const term of new Set(Object.values(doc.fields).flatMap(f => [...f]))) df.set(term, (df.get(term) ?? 0) + 1)
   const index = { docs, df }
-  return terms => docs.map(d => ({ mod: d.mod, ...score(index, d, terms) })).filter(r => r.score > 0)
+  return (terms, keep) => {
+    const matches = []
+    for (const doc of docs) {
+      const kept = keep(doc.mod)
+      if (!kept) continue
+      const hit = score(index, doc, terms)
+      if (hit.score > 0) matches.push({ mod: doc.mod, kept, ...hit })
+    }
+    return matches
+  }
 }
 
 function rustIndex(mods) {
@@ -203,8 +212,8 @@ export function buildIndex(data, revision = {}, engine = process.env.MOD_FINDER_
   try {
     const match = rustIndex(searchable)
     index.engine = 'rust'
-    index.match = engine === 'rust' ? match : terms => {
-      try { return match(terms) } catch { return useJS().match(terms) }
+    index.match = engine === 'rust' ? match : (terms, keep) => {
+      try { return match(terms) } catch { return useJS().match(terms, keep) }
     }
     return index
   } catch (error) {
@@ -359,7 +368,7 @@ export function search(index, params) {
   const p = normalizeSearch(params)
   const seen = new Set()
   const terms = raw(p.query).map(word => ({ word, term: stem(word) })).filter(t => !seen.has(t.term) && seen.add(t.term))
-    .map(t => ({ ...t, alternatives: SYNONYMS[t.term] ?? [] }))
+    .map(t => ({ ...t, alternatives: Object.hasOwn(SYNONYMS, t.term) ? SYNONYMS[t.term] : [] }))
   const reachFilter = p.maxReach !== null && p.maxReach < 3
   const callFilter = reachFilter || p.without.some(label => ACCESS.includes(label))
   const accessFilter = callFilter || p.without.length > 0
@@ -384,9 +393,10 @@ export function search(index, params) {
     return true
   }
   const held = { unverified: 0, unclassified: 0, unclear: 0 }
-  const matches = terms.length ? index.match(terms) : index.searchable.map(mod => ({ mod, score: 0, matched: [] }))
-  let ranked = matches.filter(({ mod }) => {
-    const kept = keep(mod)
+  // JS can skip scoring excluded docs. Rust only returns text hits. Count
+  // held matches here, after both paths have applied the coverage threshold.
+  const matches = terms.length ? index.match(terms, keep) : index.searchable.map(mod => ({ mod, score: 0, matched: [] }))
+  let ranked = matches.filter(({ mod, kept = keep(mod) }) => {
     if (kept && kept !== true) held[kept]++
     return kept === true
   })
