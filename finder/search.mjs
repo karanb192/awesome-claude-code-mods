@@ -131,24 +131,86 @@ const words = text => raw(text).map(stem)
 
 const FIELDS = { name: 4, repo: 2, description: 1, access: 1 }
 
-// Builds the searchable view once per snapshot. Community mods and built-ins are searchable; duplicates,
-// catalogue copies and fixtures stay reachable by ID so an old or copied ID still resolves.
-export function buildIndex(data, revision = {}) {
-  const searchable = data.mods.filter(m => m.kind === 'mod' || m.kind === 'builtin')
-  const docs = searchable.map(m => {
-    const fields = {
-      name: new Set(words(m.name)),
-      repo: new Set(words(m.repo)),
-      description: new Set(words(m.description)),
-      access: new Set(words([...(m.reach?.labels ?? []).filter(l => !l.startsWith('other: ')), ...(m.sees ?? []), ...(m.draws ?? []), ...(m.hooks ?? []).map(h => h.event)].join(' '))),
-    }
-    return { mod: m, fields }
-  })
+function fields(m) {
+  const access = [...(m.reach?.labels ?? []).filter(l => !l.startsWith('other: ')), ...(m.sees ?? []), ...(m.draws ?? []), ...(m.hooks ?? []).map(h => h.event)]
+  return { name: words(m.name), repo: words(m.repo), description: words(m.description), access: words(access.join(' ')) }
+}
+
+function jsIndex(mods) {
+  const docs = mods.map(mod => ({
+    mod, fields: Object.fromEntries(Object.entries(fields(mod)).map(([k, tokens]) => [k, new Set(tokens)])),
+  }))
   const df = new Map()
   for (const doc of docs) for (const term of new Set(Object.values(doc.fields).flatMap(f => [...f]))) df.set(term, (df.get(term) ?? 0) + 1)
+  const index = { docs, df }
+  return terms => docs.map(d => ({ mod: d.mod, ...score(index, d, terms) })).filter(r => r.score > 0)
+}
+
+function rustIndex(mods) {
+  const names = Object.keys(FIELDS).sort((a, b) => FIELDS[b] - FIELDS[a])
+  const bytes = readFileSync(new URL('./engine.wasm', import.meta.url))
+  let query, results
+  const { exports: wasm } = new WebAssembly.Instance(new WebAssembly.Module(bytes), { finder: {
+    host_log: Math.log,
+    result(doc, score) { results.push({ mod: mods[doc], score, matched: [] }) },
+    explain(term, candidate, field) {
+      const { word, alternatives } = query[term]
+      const label = candidate ? `${word}~${alternatives[candidate - 1]}` : word
+      results.at(-1).matched.push(`${label} (${names[field]})`)
+    },
+  } })
+  if (!wasm.search_v1) throw new Error('incompatible finder engine')
+  // Only normalized [a-z0-9] tokens cross this boundary. Spaces separate
+  // tokens and newlines separate query terms with their alternatives.
+  function write(text) {
+    const offset = wasm.input(text.length)
+    Buffer.from(wasm.memory.buffer, offset, text.length).write(text, 'ascii')
+  }
+  mods.forEach((mod, doc) => {
+    const tokens = fields(mod)
+    names.forEach((name, field) => {
+      write(tokens[name].join(' '))
+      wasm.add_field(doc, field, FIELDS[name])
+    })
+  })
+  return terms => {
+    query = terms
+    results = []
+    write(terms.map(t => [t.term, ...t.alternatives].join(' ')).join('\n'))
+    try {
+      wasm.search_v1()
+      return results
+    } finally {
+      query = results = undefined
+    }
+  }
+}
+
+// Builds the searchable view once per snapshot. Community mods and built-ins are searchable; duplicates,
+// catalogue copies and fixtures stay reachable by ID so an old or copied ID still resolves.
+export function buildIndex(data, revision = {}, engine = process.env.MOD_FINDER_ENGINE || 'auto') {
+  const searchable = data.mods.filter(m => m.kind === 'mod' || m.kind === 'builtin')
   const byId = new Map(data.mods.map(m => [m.id, m]))
   const byLowerId = new Map(data.mods.map(m => [m.id.toLowerCase(), m]))
-  return { data, revision, docs, df, byId, byLowerId }
+  if (!['auto', 'rust', 'js'].includes(engine)) throw new Error('MOD_FINDER_ENGINE must be auto, rust or js')
+  const index = { data, revision, searchable, byId, byLowerId }
+  function useJS() {
+    index.engine = 'js'
+    index.match = jsIndex(searchable)
+    return index
+  }
+  if (engine === 'js') return useJS()
+  try {
+    const match = rustIndex(searchable)
+    index.engine = 'rust'
+    index.match = engine === 'rust' ? match : terms => {
+      try { return match(terms) } catch { return useJS().match(terms) }
+    }
+    return index
+  } catch (error) {
+    if (engine === 'rust') throw error
+    return useJS()
+  }
 }
 
 export function snapshotInfo(index) {
@@ -322,10 +384,12 @@ export function search(index, params) {
     return true
   }
   const held = { unverified: 0, unclassified: 0, unclear: 0 }
-  let ranked = index.docs.map(d => ({ d, kept: keep(d.mod) })).filter(({ kept }) => kept)
-    .map(({ d, kept }) => ({ mod: d.mod, kept, ...(terms.length ? score(index, d, terms) : { score: 0, matched: [] }) }))
-  if (terms.length) ranked = ranked.filter(r => r.score > 0)
-  ranked = ranked.filter(r => r.kept === true || (held[r.kept]++, false))
+  const matches = terms.length ? index.match(terms) : index.searchable.map(mod => ({ mod, score: 0, matched: [] }))
+  let ranked = matches.filter(({ mod }) => {
+    const kept = keep(mod)
+    if (kept && kept !== true) held[kept]++
+    return kept === true
+  })
   const heldTotal = held.unverified + held.unclassified + held.unclear
   ranked.sort((a, b) => b.score - a.score || (b.mod.stars ?? 0) - (a.mod.stars ?? 0) || a.mod.id.localeCompare(b.mod.id))
   // One big pack should not fill a page: past two hits per repository, the rest move behind other repositories.
