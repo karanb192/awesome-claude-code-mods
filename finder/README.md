@@ -1,6 +1,6 @@
 # Mod finder
 
-Ask Claude for a Claude Code mod and get matches from the catalogue, with what each one can access and a link to its source. The 9 MB catalogue stays on disk and never enters the model's context.
+Ask Claude for a Claude Code mod and get matches from the catalogue, with what each one can access and a link to its source. The finder caches the catalogue on disk and sends only the results to the model.
 
 ## In Claude Code (MCP)
 
@@ -72,6 +72,30 @@ node finder/find-mods.mjs get tomstagl/cctop:plugin
 ```
 
 Output is JSON. Add `--pretty` to indent it.
+
+## Optional Rust search
+
+The plugin runs with Node alone. In a source checkout, you can build the [Rust index and scorer](engine.rs) as WebAssembly. Run these commands from the repository root with a recent stable Rust toolchain and rustup installed.
+
+```sh
+rustup target add wasm32-unknown-unknown
+rustc --edition 2021 --target wasm32-unknown-unknown --crate-type cdylib -O -C strip=symbols finder/engine.rs -o finder/engine.wasm
+MOD_FINDER_ENGINE=rust node finder/find-mods.mjs search "cache monitor" --without network
+```
+
+The CLI and both MCP transports use the [same engine selection](search.mjs). Set `MOD_FINDER_ENGINE` in the process environment. For example, `MOD_FINDER_ENGINE=rust node finder/server.mjs` starts a stdio server that waits for requests on standard input.
+
+| Value | Behavior |
+| --- | --- |
+| `auto` (default) | Load the local module if present. If loading, indexing or scoring fails, use JavaScript for that snapshot. |
+| `rust` | Require the module and report errors. After a scoring failure, the next text search rebuilds the index. |
+| `js` | Use JavaScript even when the module exists. |
+
+The build writes `finder/engine.wasm` beside the scripts. Git ignores it. Rebuild after source updates and restart running servers. The finder never downloads a binary or runs a compiler.
+
+Rust indexes normalized words and scores text matches. JavaScript handles query parsing, access filters, tie breaks, repository limits, paging and ID lookup. Searches without query words skip scoring. Each CLI invocation builds a fresh index. MCP reuses its index until the snapshot refreshes.
+
+After building, run `MOD_FINDER_ENGINE=rust node --test finder/search.test.mjs finder/server.test.mjs` with Node 22 or later. The [comparison tests](search.test.mjs) check both engines against the same data. Without the build, the default test run skips the Rust comparisons. [Pull request checks](../.github/workflows/nightly.yml) build the module and run the finder tests again in strict Rust mode when finder code changes.
 
 ## Search options
 

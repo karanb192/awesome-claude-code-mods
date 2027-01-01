@@ -121,6 +121,15 @@ jobs:
           if git diff --name-only "$PR_BASE" HEAD | grep -qE '^(tools/|finder/|package\.json|package-lock\.json|\.github/)'; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Test the finder with Rust required
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$PR_BASE" HEAD -- 'finder/*.rs' 'finder/*.mjs'; then exit 0; fi
+          rustup target add wasm32-unknown-unknown --toolchain stable
+          rustc +stable --edition 2021 --target wasm32-unknown-unknown --crate-type cdylib -O -C strip=symbols -D warnings finder/engine.rs -o finder/engine.wasm
+          MOD_FINDER_ENGINE=rust node --test finder/search.test.mjs finder/server.test.mjs
       - run: npx playwright install --with-deps chromium
         if: github.event_name != 'pull_request' || steps.code.outputs.changed == 'true'
       - run: npm run test:render
