@@ -24,15 +24,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>classic hooks, every prompt, every skill, every tool call, ExitPlanMode calls, EnterPlanMode calls, Skill calls, Agent calls, subagent spawns</dd>
-    <dt>Hooks</dt><dd><code>session.start, classic.SessionStart, session.end, command.run {command=effort-pilot}, command.run {command=effort}, ui.key {component=Prompt, action=chat:increaseEffort|chat:decreaseEffort}, command.run {command=model}, prompt.submit, skill.prompt, classic.UserPromptSubmit, tool.call, classic.PostToolUse, tool.call {tool=ExitPlanMode}, tool.call {tool=EnterPlanMode}, tool.call {tool=Skill}, tool.call {tool=Agent}, agent.spawn, turn.start, turn.step, turn.complete, ui.render {component=Pane, requestId=?}, ui.render {component=AbovePrompt}</code></dd>
+    <dt>Observed events</dt><dd>classic hooks, every prompt, every skill, every tool call, ExitPlanMode calls, EnterPlanMode calls, Skill calls, ToolSearch calls, Agent calls, subagent spawns</dd>
+    <dt>Hooks</dt><dd><code>session.start, classic.SessionStart, session.end, command.run {command=effort-pilot}, command.run {command=effort}, ui.key {component=Prompt, action=chat:increaseEffort|chat:decreaseEffort}, command.run {command=model}, prompt.submit, skill.prompt, classic.UserPromptSubmit, tool.call, classic.PostToolUse, tool.call {tool=ExitPlanMode}, tool.call {tool=EnterPlanMode}, tool.call {tool=Skill}, tool.call {tool=ToolSearch}, tool.call {tool=Agent}, agent.spawn, turn.start, turn.step, turn.complete, ui.render {component=Pane, requestId=?}, ui.render {component=AbovePrompt}</code></dd>
     <dt>API calls</dt><dd><code>$.clock.after, $.clock.now, $.command.register, $.env.get, $.fs.exists, $.fs.list, $.fs.read, $.fs.write, $.model.complete, $.session.append, $.session.authorize, $.session.id, $.session.messages, $.session.model, $.session.root, $.session.version, $.state.get, $.state.set, $.ui.close, $.ui.log, $.ui.open, $.ui.resolve, $.ui.status, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/vadympetryshyn/effort-pilot/tree/3f5824f51b4452b67b67588efd0b13ce922173cc"><code>3f5824f51b44</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/vadympetryshyn/effort-pilot/blob/3f5824f51b4452b67b67588efd0b13ce922173cc/.claude-plugin/marketplace.json">effort-pilot</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/vadympetryshyn/effort-pilot/tree/e8be706cbdb3281a52633de3bea0dd2e8807d5cd"><code>e8be706cbdb3</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/vadympetryshyn/effort-pilot/blob/e8be706cbdb3281a52633de3bea0dd2e8807d5cd/.claude-plugin/marketplace.json">effort-pilot</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/vadympetryshyn--effort-pilot--effort-pilot-reach.svg" alt="Reach badge for effort-pilot"> <img src="/badges/vadympetryshyn--effort-pilot--effort-pilot-validates.svg" alt="Validation badge for effort-pilot"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/vadympetryshyn--effort-pilot--effort-pilot-reach.svg)](https://mods.aidojo.si/mods/vadympetryshyn--effort-pilot--effort-pilot/)

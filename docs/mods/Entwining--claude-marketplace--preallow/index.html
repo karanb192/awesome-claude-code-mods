@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/Entwining/claude-marketplace">Entwining/claude-marketplace</a></p>
 <p class="lede">Reviews tool calls blocked by Claude Code's auto-mode classifier and allows those your task authorizes.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">preallow reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 3</li><li>API methods referenced: 20</li><li>Access from classified calls: L2, writes or runs: runs processes, writes files, drives Claude, reads files, reads env vars, reads the transcript, persists state</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">preallow reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 20</li><li>Access from classified calls: L2, writes or runs: runs processes, writes files, drives Claude, reads files, reads env vars, reads the transcript, persists state</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install preallow --marketplace Entwining/claude-marketplace</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, writes files, drives Claude, reads files, reads env vars, reads the transcript, persists state</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every prompt, AskUserQuestion calls, every tool call</dd>
-    <dt>Hooks</dt><dd><code>prompt.submit, tool.judge, tool.call {tool=AskUserQuestion}, tool.call</code></dd>
+    <dt>Observed events</dt><dd>every prompt, AskUserQuestion calls</dd>
+    <dt>Hooks</dt><dd><code>turn.complete, prompt.submit, tool.judge, tool.call {tool=AskUserQuestion}, session.append {door=tool-result, message.content has {is_error=true}}</code></dd>
     <dt>API calls</dt><dd><code>$.clock.now, $.clock.sleep, $.env.get, $.fs.exists, $.fs.list, $.fs.read, $.fs.stat, $.fs.write, $.model.complete, $.model.fork, $.process.run, $.session.cwd, $.session.id, $.session.messages, $.session.usage, $.session.version, $.store.delete, $.store.get, $.store.keys, $.store.set</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/Entwining/claude-marketplace/tree/7306dc7a9eacf8d54bc98e84a06b40d64606c8a8"><code>7306dc7a9eac</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/Entwining/claude-marketplace/blob/7306dc7a9eacf8d54bc98e84a06b40d64606c8a8/.claude-plugin/marketplace.json">entwining-claude-marketplace</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/Entwining/claude-marketplace/tree/715e07e31d31d41ed6a13b18c9a78c951be799b0"><code>715e07e31d31</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/Entwining/claude-marketplace/blob/715e07e31d31d41ed6a13b18c9a78c951be799b0/.claude-plugin/marketplace.json">entwining-claude-marketplace</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/Entwining--claude-marketplace--preallow-reach.svg" alt="Reach badge for preallow"> <img src="/badges/Entwining--claude-marketplace--preallow-validates.svg" alt="Validation badge for preallow"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/Entwining--claude-marketplace--preallow-reach.svg)](https://mods.aidojo.si/mods/Entwining--claude-marketplace--preallow/)

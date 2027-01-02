@@ -23,15 +23,15 @@
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
 <dl>
 
-    <dt>Observed events</dt><dd>every prompt, every tool call, Bash calls</dd>
-    <dt>Hooks</dt><dd><code>prompt.submit, session.receive, tool.call, tool.call {tool=Bash}, session.start, command.run {command=actions-pane}, ui.render {component=ContextMenu}, tool.call {tool=Bash}, ui.render {component=Pane, requestId=actions-pane}</code></dd>
+    <dt>Observed events</dt><dd>every prompt, every tool call, TaskStop calls, Bash calls</dd>
+    <dt>Hooks</dt><dd><code>prompt.submit, session.receive, tool.call, tool.call {tool=TaskStop}, tool.call {tool=Bash}, session.start, command.run {command=actions-pane}, ui.render {component=ContextMenu}, tool.call {tool=Bash}, ui.render {component=Pane, requestId=actions-pane}</code></dd>
     <dt>API calls</dt><dd><code>$.clock.every, $.clock.now, $.clock.sleep, $.command.register, $.env.get, $.http.fetch, $.process.run, $.prompt.submit, $.state.get, $.state.set, $.tool.call, $.tool.list, $.ui.log, $.ui.open, $.ui.panes, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/ippoan/gh-actions-live/tree/bb0a0a3dfed6993209e16f97c26ac56ed6f45eb1"><code>bb0a0a3dfed6</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/ippoan/gh-actions-live/blob/bb0a0a3dfed6993209e16f97c26ac56ed6f45eb1/.claude-plugin/marketplace.json">gh-actions-live</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/ippoan/gh-actions-live/tree/f7265b751bee27b0867851df8aeeee66c5ecc7da"><code>f7265b751bee</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/ippoan/gh-actions-live/blob/f7265b751bee27b0867851df8aeeee66c5ecc7da/.claude-plugin/marketplace.json">gh-actions-live</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/ippoan--gh-actions-live--pr-bridge-watch-reach.svg" alt="Reach badge for pr-bridge-watch"> <img src="/badges/ippoan--gh-actions-live--pr-bridge-watch-validates.svg" alt="Validation badge for pr-bridge-watch"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/ippoan--gh-actions-live--pr-bridge-watch-reach.svg)](https://mods.aidojo.si/mods/ippoan--gh-actions-live--pr-bridge-watch/)
