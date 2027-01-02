@@ -15,9 +15,9 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/bitranox/bitranox-skills">bitranox/bitranox-skills</a></p>
 <p class="lede">Bitranox skill collection: software-engineering workflow skills (planning, debugging, code review, clean architecture, language and tool references, humanizing) plus a self-improvement loop that captures session learnings into memory and CLAUDE.md, and PostToolUse hooks that validate JSON/YAML/XML edits and flag AI-writing tells in prose, feeding issues back for correction.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">bitranox reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 2</li><li>API methods referenced: 4</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, reads env vars</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">bitranox reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 2</li><li>API methods referenced: 5</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, reads files, reads env vars</li><li>Static scan, not a runtime test</li></ul></section>
 <section class="install-hint" aria-labelledby="install-title"><h2 id="install-title">Install hint</h2><div class="command"><pre><code>/plugin install bitranox --marketplace bitranox/bitranox-skills</code></pre><button type="button" class="copy" data-copy hidden>Copy</button></div><p>From the repository's own marketplace. Confirm the plugin name in the repository's README before installing. Mods need Claude Code 2.1.287 or later.</p></section><script>for(const b of document.querySelectorAll('[data-copy]')){b.hidden=false;b.onclick=()=>{const code=b.previousElementSibling,select=()=>{getSelection().selectAllChildren(code);b.textContent='Selected'};try{navigator.clipboard.writeText(code.textContent).then(()=>{b.textContent='Copied'},select)}catch{select()}}}</script>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, drives Claude, reads env vars</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, drives Claude, reads files, reads env vars</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/bitranox/bitranox-skills/tree/master/plugins/bitranox">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#bitranox--bitranox-skills--bitranox">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
@@ -25,13 +25,13 @@
 
     <dt>Observed events</dt><dd>? calls</dd>
     <dt>Hooks</dt><dd><code>session.start, tool.call {tool=?}</code></dd>
-    <dt>API calls</dt><dd><code>$.env.get, $.process.run, $.session.id, $.tool.register</code></dd>
+    <dt>API calls</dt><dd><code>$.env.get, $.fs.exists, $.process.run, $.session.id, $.tool.register</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/bitranox/bitranox-skills/tree/26efaa6525db4b0b705fb5255a890285a00aadff"><code>26efaa6525db</code></a></dd>
-    <dt>Marketplace passed</dt><dd><a href="https://github.com/bitranox/bitranox-skills/blob/26efaa6525db4b0b705fb5255a890285a00aadff/.claude-plugin/marketplace.json">bitranox-skills</a></dd></dl>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/bitranox/bitranox-skills/tree/c55597957e2330391e4100ad060c9816a8e20b4d"><code>c55597957e23</code></a></dd>
+    <dt>Marketplace passed</dt><dd><a href="https://github.com/bitranox/bitranox-skills/blob/c55597957e2330391e4100ad060c9816a8e20b4d/.claude-plugin/marketplace.json">bitranox-skills</a></dd></dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
 <section class="badge-snippet" aria-labelledby="badge-title"><h2 id="badge-title">Badge for your README</h2><p><img src="/badges/bitranox--bitranox-skills--bitranox-reach.svg" alt="Reach badge for bitranox"> <img src="/badges/bitranox--bitranox-skills--bitranox-validates.svg" alt="Validation badge for bitranox"></p><p>Authors can show the latest scan result in their README. Each badge links to this page.</p><pre><code>[![reach](https://raw.githubusercontent.com/karanb192/awesome-claude-code-mods/main/badges/bitranox--bitranox-skills--bitranox-reach.svg)](https://mods.aidojo.si/mods/bitranox--bitranox-skills--bitranox/)

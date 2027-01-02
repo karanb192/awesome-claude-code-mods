@@ -15,9 +15,9 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/chris-peterson/beacon">chris-peterson/beacon</a></p>
 <p class="lede">At-a-glance awareness across concurrent Claude Code sessions: a status panel above the Claude Code prompt, a CLI and browser dashboard on any terminal, and painted iTerm2 chrome.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">beacon reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 10</li><li>Access from classified calls: L2, writes or runs: runs processes, reads env vars, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">beacon reaches L2 (writes or runs) and passed <code>claude plugin validate</code> with warnings.</p><ul><li>Events hooked: 5</li><li>API methods referenced: 11</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, reads env vars, persists state, draws</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
-<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, reads env vars, persists state, draws</span></div>
+<div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, drives Claude, reads env vars, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed with warnings</span></div></div>
 <p class="actions"><a class="source" href="https://github.com/chris-peterson/beacon">View the source on GitHub <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="/#chris-peterson--beacon--beacon">Back to the list</a></p>
 <section class="record" aria-labelledby="record-title"><h2 id="record-title">What the scan recorded</h2>
@@ -25,12 +25,12 @@
 
     <dt>Observed events</dt><dd>Only what it hooks</dd>
     <dt>Hooks</dt><dd><code>session.start, session.end, turn.start, turn.complete, ui.render {component=SessionMode}, ui.render {component=AbovePrompt}</code></dd>
-    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.process.hookEnv, $.process.run, $.session.id, $.session.root, $.ui.ask, $.ui.invalidate, $.ui.resolve, $.ui.toast</code></dd>
+    <dt>API calls</dt><dd><code>$.clock.after, $.clock.every, $.command.run, $.process.hookEnv, $.process.run, $.session.id, $.session.root, $.ui.ask, $.ui.invalidate, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed with warnings</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/chris-peterson/beacon/tree/344cc40afea9e778b30d8ea58a9f9693cb5631e3"><code>344cc40afea9</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/chris-peterson/beacon/tree/91bd38244c3c542297b2c6ad967fc89ba1c235f7"><code>91bd38244c3c</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
